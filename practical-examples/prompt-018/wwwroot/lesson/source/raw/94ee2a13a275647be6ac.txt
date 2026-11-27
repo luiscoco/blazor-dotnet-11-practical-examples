@@ -1,0 +1,30 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 018</PageTitle>
+<h1>Detect component rendering location and interactivity at runtime</h1>
+@using Microsoft.AspNetCore.Components.Web
+<section class="lab-evidence">
+    <h2>Where is this component executing?</h2>
+    <dl>
+        <dt>Renderer</dt>
+        <dd data-testid="renderer">@RendererInfo.Name</dd>
+        <dt>Interactive</dt>
+        <dd>@RendererInfo.IsInteractive</dd>
+        <dt>OperatingSystem.IsBrowser()</dt>
+        <dd data-testid="is-browser">@OperatingSystem.IsBrowser()</dd>
+        <dt>Assigned mode</dt>
+        <dd>@(AssignedRenderMode?.GetType().Name??"Inherited")</dd>
+    </dl>
+    <button @onclick="Handle" disabled="@(!RendererInfo.IsInteractive)">Handle an event in this renderer</button>
+    <p>Events: @events</p>
+    <p>@last</p>
+</section>
+@code {
+    private int events;
+    private string last = "Waiting for interactive activation";
+    private void Handle()
+    {
+        events++;
+        last = $"Event {events} handled by {RendererInfo.Name} at {DateTimeOffset.UtcNow:O}";
+    }
+}

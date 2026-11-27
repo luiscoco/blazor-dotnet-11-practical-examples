@@ -1,0 +1,37 @@
+@page "/"
+
+<PageTitle>Lesson 110</PageTitle>
+<h1>Implement server-side revalidation for untrusted form submissions</h1>
+@inject QuoteService Quotes
+<EditForm Model="Model" FormName="quote" OnValidSubmit="Save" OnInvalidSubmit="Rejected">
+    <DataAnnotationsValidator DisableClientValidation="true"/>
+    <label>Seats <InputNumber @bind-Value="Model!.Seats"/>
+    </label>
+    <label>Untrusted client total <input type="number" name="clientTotal" value="0"/>
+    </label>
+    <ValidationSummary/>
+    <button type="submit" formnovalidate>Send directly to server validation</button>
+</EditForm>
+<section class="lab-evidence">
+    <p role="status">@message</p>@if(quote is not null){<p>Server price: @quote.UnitPrice.ToString("C")</p>
+    <p>Server total: @quote.Total.ToString("C")</p>}<p>The client total is not part of the trusted input model and is ignored.</p>
+</section>
+@code {
+    [SupplyParameterFromForm]
+    private Registration? Model { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+    private Quote? quote;
+    private string message = "Waiting for a POST";
+    private void Save()
+    {
+        quote = Quotes.Calculate(Model!.Seats);
+        message = "The server validated seats and calculated its own price";
+    }
+
+    private void Rejected()
+    {
+        quote = null;
+        message = "Server validation rejected the model";
+    }
+}

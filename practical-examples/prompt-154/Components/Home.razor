@@ -1,0 +1,79 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 154</PageTitle>
+<h1>Organize data access behind an application service</h1>
+@inject CatalogService Catalog
+<label>Product <input @bind="name"/>
+</label>
+<label>Price <input type="number" step="0.01" @bind="price"/>
+</label>
+<button @onclick="Add">Add product</button>
+<label>Search <input @bind="query"/>
+</label>
+<button @onclick="Search">Search</button>
+<output>@message</output>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Version</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>@foreach(var row in products){<tr>
+            <td>@row.Name</td>
+            <td>@row.Price.ToString("C")</td>
+            <td>@row.Version</td>
+            <td>
+                <button @onclick="() => Discount(row)">Discount</button>
+                <button @onclick="() => Delete(row.Id)">Soft delete</button>
+            </td>
+        </tr>}</tbody>
+</table>
+<button @onclick="Previous" disabled="@(page==0)">Previous</button>
+<button @onclick="Next">Next</button>
+@code {
+    private Product[] products = [];
+    private string name = "Notebook", query = "", message = "";
+    private decimal price = 9m;
+    private int page;
+    protected override async Task OnInitializedAsync() => await Load();
+    private async Task Load() => products = await Catalog.All(query, page);
+    private async Task Add()
+    {
+        await Catalog.Add(name, price);
+        await Load();
+    }
+
+    private async Task Discount(Product row)
+    {
+        row.Price *= .9m;
+        message = await Catalog.Update(row) ? "Saved" : "Conflict: reload before retrying.";
+        await Load();
+    }
+
+    private async Task Delete(int id)
+    {
+        await Catalog.Delete(id);
+        await Load();
+    }
+
+    private async Task Search()
+    {
+        page = 0;
+        await Load();
+    }
+
+    private async Task Previous()
+    {
+        page = Math.Max(0, page - 1);
+        await Load();
+    }
+
+    private async Task Next()
+    {
+        page++;
+        await Load();
+    }
+}

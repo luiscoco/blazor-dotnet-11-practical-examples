@@ -1,0 +1,26 @@
+@inject INativeActions Native
+@inject FieldNotes Notes
+@inject ISyncService Sync
+<h1>Native offline outbox</h1>
+<p>Save a local note, then synchronize its durable queued operation with the real configured endpoint.</p>
+<p>@Native.Device</p>
+<label>Note <textarea @bind="note"/>
+</label>
+<button @onclick="Save">Save local note</button>
+<button @onclick="Flush">Synchronize queued notes</button>
+<output>@message</output>
+@code {
+    private string note = "", message = "";
+    protected override async Task OnInitializedAsync() => note = await Notes.Load();
+    private async Task Save()
+    {
+        await Notes.Save(note);
+        await Sync.Queue(note);
+        message = "Saved locally";
+    }
+
+    private async Task Flush() => message = await Sync.Flush();
+    private async Task Copy() => message = await Native.Copy(note);
+    private async Task Pick() => message = await Native.Pick();
+    private async Task Locate() => message = await Native.Locate();
+}

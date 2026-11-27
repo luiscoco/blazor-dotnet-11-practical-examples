@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Example</RootNamespace>
+    <UserSecretsId>blazor-course-144</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Contracts/**;Client/**"/>
+    <Content Remove="Contracts/**;Client/**"/>
+    <None Remove="Contracts/**;Client/**"/>
+    <ProjectReference Include="Contracts/Contracts.csproj"/>
+  </ItemGroup>
+</Project>

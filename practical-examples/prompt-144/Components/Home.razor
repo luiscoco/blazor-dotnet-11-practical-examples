@@ -1,0 +1,72 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 144</PageTitle>
+<h1>Share typed request and response contracts between client and server</h1>
+@using System.Net.Http.Json
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<p class="lab-intro">Requests go to this application's real Minimal API. Inspect the response before loading again.</p>
+<label>Product name <input @bind="name"/>
+</label>
+<label>Price <input type="number" @bind="price"/>
+</label>
+<button @onclick="Load">GET products</button>
+<button @onclick="Create">POST</button>
+<button @onclick="Put">PUT first</button>
+<button @onclick="Patch">PATCH first</button>
+<button @onclick="Delete">DELETE first</button>
+<output role="status">@status</output>
+<Course.Learning.CodeBlock Code="@(body)" Language="json" Class="lab-code" />
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>@foreach(var p in products){<tr>
+            <td>@p.Id</td>
+            <td>@p.Name</td>
+            <td>@p.Price</td>
+        </tr>}</tbody>
+</table>
+@code {
+    private Product[] products = [];
+    private string name = "Notebook", body = "", status = "Ready";
+    private decimal price = 9;
+    private HttpClient Client()
+    {
+        var c = Clients.CreateClient("products");
+        c.BaseAddress = new Uri(Nav.BaseUri);
+        return c;
+    }
+
+    private async Task Request(HttpMethod method, string path, object? value = null)
+    {
+        try
+        {
+            using var client = Client();
+            using var request = new HttpRequestMessage(method, path);
+            if (value is not null)
+                request.Content = JsonContent.Create(value);
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            using var response = await client.SendAsync(request);
+            body = await response.Content.ReadAsStringAsync();
+            status = $"{method} {path} → {(int)response.StatusCode} {response.ReasonPhrase} in {timer.ElapsedMilliseconds} ms; {response.Content.Headers.ContentType}";
+            if (method == HttpMethod.Get && response.IsSuccessStatusCode)
+                products = System.Text.Json.JsonSerializer.Deserialize<Product[]>(body, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)) ?? [];
+        }
+        catch (HttpRequestException ex)
+        {
+            status = ex.Message;
+        }
+    }
+
+    private Task Load() => Request(HttpMethod.Get, "api/products");
+    private Task Create() => Request(HttpMethod.Post, "api/products", new ProductInput(name, price));
+    private Task Put() => products.Length == 0 ? Load() : Request(HttpMethod.Put, $"api/products/{products[0].Id}", new ProductInput(name, price));
+    private Task Patch() => products.Length == 0 ? Load() : Request(HttpMethod.Patch, $"api/products/{products[0].Id}", new ProductInput(name, price));
+    private Task Delete() => products.Length == 0 ? Load() : Request(HttpMethod.Delete, $"api/products/{products[0].Id}");
+    private Task Failure() => Request(HttpMethod.Get, "api/failure");
+}

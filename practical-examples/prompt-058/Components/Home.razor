@@ -1,0 +1,9 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 058</PageTitle>
+<h1>Stop event propagation between nested components</h1>
+<div class="panel" @onclick="() => parent++">Parent clicks: @parent <button @onclick="() => child++" @onclick:stopPropagation="true">Child clicks: @child</button>
+</div>
+@code {
+    private int parent, child;
+}

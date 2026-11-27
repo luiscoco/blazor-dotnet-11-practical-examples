@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 203</PageTitle>
+<h1>Reduce unnecessary component parameter updates</h1>
+<button @onclick="()=>revision++">Render parent (@revision)</button>
+<button @onclick="()=>value++">Change primitive (@value)</button>
+<div class="lab-columns">
+    <PrimitiveProbe Value="value"/>
+    <ObjectProbe Value="model"/>
+</div>
+<p>Rendering the parent with an unchanged primitive can skip its child. A complex object is conservatively treated as potentially changed.</p>
+@code {
+    private int revision, value;
+    private readonly object model = new();
+}

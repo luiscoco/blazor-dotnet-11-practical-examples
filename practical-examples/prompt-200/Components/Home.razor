@@ -1,0 +1,22 @@
+@page "/"
+
+<PageTitle>Lesson 200</PageTitle>
+<h1>Implement an IHostedService in Blazor WebAssembly</h1>
+@implements IDisposable
+@inject TickState Ticks
+<p>A real BackgroundService registered in the WebAssembly DI container publishes a tick every two seconds.</p>
+<dl>
+    <dt>Execution location</dt>
+    <dd>@(OperatingSystem.IsBrowser()?"Browser WebAssembly":"Server")</dd>
+    <dt>Ticks received</dt>
+    <dd>@Ticks.Count</dd>
+    <dt>Last tick UTC</dt>
+    <dd>@Ticks.LastTick?.ToString("O")</dd>
+</dl>
+<button @onclick="()=>clicks++">Ordinary UI events: @clicks</button>
+@code {
+    private int clicks;
+    protected override void OnInitialized() => Ticks.Changed += Refresh;
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => Ticks.Changed -= Refresh;
+}

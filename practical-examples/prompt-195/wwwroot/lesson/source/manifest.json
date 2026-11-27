@@ -1,0 +1,92 @@
+[
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "86af18c238e8359e0f4bfcc8cd59af27807a7ba6dc54518deb162ffb72b19d4c"
+  },
+  {
+    "file": "Components/App.razor",
+    "url": "4e3b12b04516a79b59a6.html",
+    "language": "Razor / C#",
+    "sha256": "8cc488cf278c305a104a12e55e6f416cdf7d3e603b5c5ce1828b7333b58cfaab"
+  },
+  {
+    "file": "Components/Home.razor",
+    "url": "94ee2a13a275647be6ac.html",
+    "language": "Razor / C#",
+    "sha256": "bea6a6913056902b3b5b0cefef0d62becaa80c3deb421fb41c2155f437ac3216"
+  },
+  {
+    "file": "Components/Routes.razor",
+    "url": "20a10b3bc34e44bf0647.html",
+    "language": "Razor / C#",
+    "sha256": "14137f630bd5660ee855f5b19cfe6edfd4e145a17208b1f1195d3a35e0821627"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "85845e8ae0db2f64e9d6f49bdfa39c6e58383066eb8e9725f2a3959767923526"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Program.cs",
+    "url": "0b69b473fe937040615d.html",
+    "language": "C#",
+    "sha256": "3373e84cb1d0b13af6304c6ea2d0fa6c01aa1e113496b688d416b7fd0295373c"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "b98ca696ef7cb03671044164baca5d6ad7af6d97077a9f1aad9eff20de481a0c"
+  },
+  {
+    "file": "WorkshopHub.cs",
+    "url": "8d1046ddbd523578e04b.html",
+    "language": "C#",
+    "sha256": "eb371c038147786e70a4d0e8f7cceec5949f485d9c731f89eea9dbf569f2dbc9"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "e50977a1d2f3e6ac37d219f78dc3c1c752369e6a17033c62de513953dfbfee39"
+  },
+  {
+    "file": "wwwroot/chat.js",
+    "url": "d107ef3259be7c17a623.html",
+    "language": "JavaScript",
+    "sha256": "255ca92113c0294ce7a19e756d0539f5a0f708b6c040eba6edbb951cc913f89c"
+  }
+]

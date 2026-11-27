@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 065</PageTitle>
+<h1>Create navigation menus using NavLink and active-link matching</h1>
+<nav aria-label="Workshop navigation">
+    <NavLink href="/" Match="NavLinkMatch.All">Catalog (exact match)</NavLink>
+    <NavLink href="/workshops/1">Workshop 1</NavLink>
+    <NavLink href="/workshops/2">Workshop 2</NavLink>
+</nav>
+<p>The selected link has an active style. The catalog uses Match.All so it is not selected on every child URL.</p>

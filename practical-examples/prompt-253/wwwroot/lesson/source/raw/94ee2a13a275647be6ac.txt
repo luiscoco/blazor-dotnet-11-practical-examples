@@ -1,0 +1,12 @@
+@page "/"
+
+<PageTitle>Lesson 253</PageTitle>
+<h1>Deploy a standalone Blazor WebAssembly app to Azure Static Web Apps</h1>
+@inject IJSRuntime JS
+<p>Publish the standalone browser app, then deploy the wwwroot artifact using the included real hosting configuration.</p>
+<button @onclick="Inspect">Inspect deployed origin</button>
+<Course.Learning.CodeBlock Code="@(info)" Language="json" />
+@code {
+    private string info = "";
+    private async Task Inspect() => info = await JS.InvokeAsync<string>("courseHosting.inspect");
+}

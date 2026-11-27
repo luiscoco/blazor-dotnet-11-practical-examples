@@ -1,0 +1,15 @@
+@page "/booking"
+@rendermode InteractiveServer
+<h2>Interactive booking island</h2>
+<p>Bookings: @booked · Renderer: @RendererInfo.Name</p>
+<button @onclick="Book">Book a seat</button>
+<p>Last event: @last</p>
+@code {
+    private int booked;
+    private string last = "No event";
+    private void Book()
+    {
+        booked++;
+        last = DateTimeOffset.UtcNow.ToString("O");
+    }
+}

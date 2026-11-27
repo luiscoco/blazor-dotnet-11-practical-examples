@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 213</PageTitle>
+<h1>Test user interactions and EventCallback events</h1>
+<section class="lab-evidence">
+    <h2>Book a seat</h2>
+    <p>The EventCallback reports the updated count to its consumer.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<BookingCounter Capacity="3"/>
+<BookingForm/>

@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Layout/MainLayout.razor.css</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Layout/MainLayout.razor.css</h1><p>Prompt 171 · CSS · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/f17735e282a7efe1401b.txt" download="MainLayout.razor.css">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-css"><span class="tok-p">.</span><span class="tok-nc">page</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">relative</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">flex</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">flex-direction</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">column</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-nt">main</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">flex</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">sidebar</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">linear-gradient</span><span class="tok-p">(</span><span class="tok-mi">180</span><span class="tok-kt">deg</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-nb">rgb</span><span class="tok-p">(</span><span class="tok-mi">5</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">39</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">103</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-kt">%</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mh">#3a0647</span><span class="tok-w"> </span><span class="tok-mi">70</span><span class="tok-kt">%</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mh">#f7f7f7</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border-bottom</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-kc">solid</span><span class="tok-w"> </span><span class="tok-mh">#d6d5d5</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">justify-content</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">flex-end</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">3.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">flex</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">align-items</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">center</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-nt">a</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">btn-link</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">white-space</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">nowrap</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">margin-left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">1.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">text-decoration</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-nt">a</span><span class="tok-p">:</span><span class="tok-nd">hover</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">btn-link</span><span class="tok-p">:</span><span class="tok-nd">hover</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">text-decoration</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">underline</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-nt">a</span><span class="tok-p">:</span><span class="tok-nd">first-child</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">overflow</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">hidden</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">text-overflow</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">ellipsis</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">media</span><span class="tok-w"> </span><span class="tok-o">(</span><span class="tok-nt">max-width</span><span class="tok-o">:</span><span class="tok-w"> </span><span class="tok-nt">640</span><span class="tok-p">.</span><span class="tok-nc">98px</span><span class="tok-o">)</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">justify-content</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">space-between</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-nt">a</span><span class="tok-o">,</span>
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">btn-link</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">margin-left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">media</span><span class="tok-w"> </span><span class="tok-o">(</span><span class="tok-nt">min-width</span><span class="tok-o">:</span><span class="tok-w"> </span><span class="tok-nt">641px</span><span class="tok-o">)</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">page</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">flex-direction</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">row</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">sidebar</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">250</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">100</span><span class="tok-kt">vh</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">sticky</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">sticky</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">z-index</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-p">.</span><span class="tok-nc">auth</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-nt">a</span><span class="tok-p">:</span><span class="tok-nd">first-child</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">flex</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">text-align</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">right</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-o">,</span>
+<span class="tok-w">  </span><span class="tok-nt">article</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">padding-left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">2</span><span class="tok-kt">rem</span><span class="tok-w"> </span><span class="tok-cp">!important</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">padding-right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">1.5</span><span class="tok-kt">rem</span><span class="tok-w"> </span><span class="tok-cp">!important</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">blazor-error-ui</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">color-scheme</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">light</span><span class="tok-w"> </span><span class="tok-n">only</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">background</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">lightyellow</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">bottom</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">box-shadow</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-w"> </span><span class="tok-mi">-1</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-mi">2</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.2</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-k">box-sizing</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">border-box</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">padding</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.6</span><span class="tok-kt">rem</span><span class="tok-w"> </span><span class="tok-mf">1.25</span><span class="tok-kt">rem</span><span class="tok-w"> </span><span class="tok-mf">0.7</span><span class="tok-kt">rem</span><span class="tok-w"> </span><span class="tok-mf">1.25</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">fixed</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">100</span><span class="tok-kt">%</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">z-index</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1000</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">blazor-error-ui</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">dismiss</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">cursor</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">pointer</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">absolute</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.75</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

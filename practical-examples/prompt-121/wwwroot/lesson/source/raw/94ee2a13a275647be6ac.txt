@@ -1,0 +1,6 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 121</PageTitle>
+<h1>Build a shared state container using dependency injection</h1>
+<SeatPicker/>
+<CartSummary/>

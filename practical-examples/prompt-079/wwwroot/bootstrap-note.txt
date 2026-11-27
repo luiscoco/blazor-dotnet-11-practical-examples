@@ -1,0 +1,1 @@
+Bootstrap is loaded from jsDelivr. For offline use download the pinned CSS into wwwroot and change the link.

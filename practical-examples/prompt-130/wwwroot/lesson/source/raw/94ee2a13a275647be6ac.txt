@@ -1,0 +1,18 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 130</PageTitle>
+<h1>Restore interactive Server component state after circuit pause and resume</h1>
+<label>Draft seat list <input @bind="Draft"/>
+</label>
+<p>Persistent draft: @Draft</p>
+<p>Pause/resume applies to this circuit, not a full page reload.</p>
+<section class="lab-evidence">
+    <h2>Browser-owned circuit controls</h2>
+    <button type="button" data-circuit-action="pause">Pause circuit</button>
+    <button type="button" data-circuit-action="resume">Resume circuit</button>
+    <p id="circuit-browser-status" role="status">Connected; controls run in the browser</p>
+</section>
+@code {
+    [PersistentState]
+    public string? Draft { get; set; }
+}

@@ -1,0 +1,1 @@
+EditForm supports DataAnnotationsValidator. Server revalidation is authoritative. SupplyParameterFromForm and FormName support static SSR forms. Never trust browser validation alone.

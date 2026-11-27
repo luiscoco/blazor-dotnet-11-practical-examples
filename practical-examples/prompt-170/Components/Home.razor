@@ -1,0 +1,22 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 170</PageTitle>
+<h1>Implement InitialItemIndex and ScrollToItemAsync</h1>
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+<div style="height:420px;overflow:auto">
+    <Virtualize Items="items" Context="item" InitialItemIndex="100" @ref="list">
+        <article @key="item.Id">
+            <strong>@item.Id</strong> @item.Text</article>
+    </Virtualize>
+</div>
+<button @onclick="Jump">Jump to item 200</button>
+@code {
+    private record Item(int Id, string Text);
+    private List<Item> items = Enumerable.Range(1, 10000).Select(i => new Item(i, $"Workshop activity {i}")).ToList();
+    private Virtualize<Item>? list;
+    private async Task Jump()
+    {
+        if (list is not null)
+            await list.ScrollToItemAsync(200);
+    }
+}

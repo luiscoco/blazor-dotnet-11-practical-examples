@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 274</PageTitle>
+<h1>Configure browser startup using WithBrowserOptions and ConfigureBrowser</h1>
+<ConfigureBrowser Options="requestOptions"/>
+<p>Global browser logging uses Warning; this request supplies its own browser options.</p>
+<button @onclick="() => count++">Clicks @count</button>
+@code {
+    private int count;
+    private BrowserOptions requestOptions = new()
+    {
+        LogLevel = Microsoft.Extensions.Logging.LogLevel.Warning
+    };
+}

@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 052</PageTitle>
+<h1>Handle keyboard and mouse events with typed event arguments</h1>
+<div class="panel" @onmousemove="Moved">Move the pointer here: @position</div>
+<label>Shortcut key <input @onkeydown="Keyed"/>
+</label>
+<output>@key</output>
+@code {
+    private string position = "not moved";
+    private string key = "";
+    private void Moved(MouseEventArgs e) => position = $"{e.OffsetX:0}, {e.OffsetY:0}";
+    private void Keyed(KeyboardEventArgs e) => key = $"Key {e.Key}; Ctrl={e.CtrlKey}";
+}

@@ -1,0 +1,46 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 001</PageTitle>
+<h1>Install .NET 11 SDK and verify the development environment</h1>
+@inject EnvironmentProbe Probe
+<p class="lab-intro">Verify the SDK selected for this project, inspect installed SDKs and distinguish the SDK from the runtime executing this application.</p>
+<button @onclick="Check" disabled="@checking">@(checking?"Checking the environment…":"Verify my .NET environment")</button>
+@if(result is null){<p role="status">No check has run yet. Start verification to collect real results.</p>}
+else {
+<section class="lab-evidence" aria-live="polite">
+    <h2>Environment verification</h2>
+    <p class="@(result.Passed?"lab-good":"lab-bad")">@(result.Passed?"PASS: this project selects a .NET 11 SDK":"A .NET 11 SDK was not confirmed")</p>
+    <dl>
+        <dt>Selected SDK version</dt>
+        <dd class="lab-value">@result.Sdk</dd>
+        <dt>Application runtime</dt>
+        <dd>@result.Runtime</dd>
+        <dt>dotnet executable used</dt>
+        <dd>@result.Host</dd>
+    </dl>
+@if(result.Error.Length>0){<p role="alert">@result.Error</p>}
+    <h3>dotnet --list-sdks</h3>
+    <Course.Learning.CodeBlock Code="@(result.InstalledSdks)" Language="text" />
+    <h3>dotnet --list-runtimes</h3>
+    <Course.Learning.CodeBlock Code="@(result.Runtimes)" Language="text" />
+</section>
+}
+<h2>Repeat the check in a terminal</h2>
+<Course.Learning.CodeBlock Code="@("dotnet --version\ndotnet --list-sdks\ndotnet --list-runtimes")" Language="powershell" />
+<p>The SDK builds applications. The runtime runs them. The executable above may differ from dotnet on your system PATH.</p>
+@code {
+    private SdkProbeResult? result;
+    private bool checking;
+    private async Task Check()
+    {
+        checking = true;
+        try
+        {
+            result = await Probe.CheckAsync();
+        }
+        finally
+        {
+            checking = false;
+        }
+    }
+}

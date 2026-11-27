@@ -1,0 +1,170 @@
+[
+  {
+    "file": "App.cs",
+    "url": "9e7004c1962b5c0ebfa8.html",
+    "language": "C#",
+    "sha256": "a57895e866b84ff41266dc381504e9e48ad485fb7c6fde29dffe96ef2d5c9945"
+  },
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "b87c6c676087fd67c9abfdcb80605ccdf732206a117c83cc9854dd140b8a1b34"
+  },
+  {
+    "file": "Components/NativeHome.razor",
+    "url": "c7842c3f2f564bd2952a.html",
+    "language": "Razor / C#",
+    "sha256": "0c2446e5ca00294b425bb09070ede53b1b539fcb015a74e2e667bd47609f2135"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "8cbf68ac71e426a4ede579c76246515038a9c94714e915fba0d3e26521c89517"
+  },
+  {
+    "file": "FieldNotes.cs",
+    "url": "8a4be5e0fac1cda135f9.html",
+    "language": "C#",
+    "sha256": "dc068fdad01ae417e3cd6f8e8c2bd55cb99c184a374ee579d9a3a32ce3bdab68"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "MainPage.cs",
+    "url": "1437a28492c3e815c7d5.html",
+    "language": "C#",
+    "sha256": "1aacda14351897228667b549e9dca31a35bbb001cdc5e26da40aa37a6b4dfb81"
+  },
+  {
+    "file": "MauiActions.cs",
+    "url": "47a5d5df14d0cbe73b6e.html",
+    "language": "C#",
+    "sha256": "debd80d4cdf58376b820b28a3d2f509bbf0d5675f7ed6a53b44b512a97fd02d4"
+  },
+  {
+    "file": "MauiProgram.cs",
+    "url": "98e54c154162a9a36621.html",
+    "language": "C#",
+    "sha256": "0ba45d6182444a02f157e7dcef4fc53c56b097d5d3a500f89989012a08d818d1"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Platforms/Android/AndroidManifest.xml",
+    "url": "efc268460d06d33f830d.html",
+    "language": "XML",
+    "sha256": "3c9138280a6e0fb1893bae57709b7a8e583d2608b695a215a7a0f5d71cc77da3"
+  },
+  {
+    "file": "Platforms/Android/MainActivity.cs",
+    "url": "ae7369e6e8260b720623.html",
+    "language": "C#",
+    "sha256": "4479334a67a6feed3657ee64deb3553771c768b1b2ab7ef5556bf77cf4e87f1b"
+  },
+  {
+    "file": "Platforms/Android/MainApplication.cs",
+    "url": "f03bf9d63e9dc6541d00.html",
+    "language": "C#",
+    "sha256": "56cfdec66f9fd57a3e893402b8c8d880434405e073aea9cca26f0033293ae80a"
+  },
+  {
+    "file": "Platforms/Windows/App.xaml",
+    "url": "bb04c21ee11c66c5c379.html",
+    "language": "XAML",
+    "sha256": "3553f4899ac332b7796cd0071e38d82297e4c3fc1db99e22871b8c4a7a7c0866"
+  },
+  {
+    "file": "Platforms/Windows/App.xaml.cs",
+    "url": "511f8e76e7779242feda.html",
+    "language": "C#",
+    "sha256": "b6fd5a338bc897b4eaaeb447b59da263ce688481ae35fa69fe5da448e357c226"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "ef5f8ee7978e866ef0358099a065d1cab3aa29314fa2bc992325d2acfbf8e325"
+  },
+  {
+    "file": "Run-Native.ps1",
+    "url": "83a379bb59fac1d6c836.html",
+    "language": "PowerShell",
+    "sha256": "9a9c243515db14ef60044bf0ac871e86a0a789d42603be922f54721b85ac5f7c"
+  },
+  {
+    "file": "SharedUi/NoteEditor.razor",
+    "url": "5b5418d00a5a1af2dd20.html",
+    "language": "Razor / C#",
+    "sha256": "c0ecf433c39cb46c7008cdb2a7645e58b41252b1d483dc69c67f8e398e2eadaa"
+  },
+  {
+    "file": "SharedUi/SharedUi.csproj",
+    "url": "26a54193d689e7b3d8a1.html",
+    "language": "MSBuild XML",
+    "sha256": "4a66f79d4db25efaccdd8acd99e208515f7c0c68683a4d2ffaef0156c476777e"
+  },
+  {
+    "file": "WebHost/App.razor",
+    "url": "c1a0e1032c647634de37.html",
+    "language": "Razor / C#",
+    "sha256": "d96450979f65a2eef2f599c590e45bf46af76fc712321826577bcbbc13590924"
+  },
+  {
+    "file": "WebHost/Editor.razor",
+    "url": "93e91f7c6dcb7a91e950.html",
+    "language": "Razor / C#",
+    "sha256": "c26ac4c287f40aea18307cdb1881265f6de6d1428d0e1b7821d24ebe11cca623"
+  },
+  {
+    "file": "WebHost/Program.cs",
+    "url": "67be5379d2849e1a6987.html",
+    "language": "C#",
+    "sha256": "54f056e1bd32d985fd0819915999fa71b2e23792c20db1f84b05888c6b8c5a9a"
+  },
+  {
+    "file": "WebHost/WebHost.csproj",
+    "url": "a31ea2cc446c73f5c2a1.html",
+    "language": "MSBuild XML",
+    "sha256": "2c3bc7fbb122adb4c94fe4b642a7761f84d317c5a3786d412f100840a17eaaa9"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "e50977a1d2f3e6ac37d219f78dc3c1c752369e6a17033c62de513953dfbfee39"
+  },
+  {
+    "file": "wwwroot/index.html",
+    "url": "9f25fb37fc2ad6306023.html",
+    "language": "HTML",
+    "sha256": "fa12986c16849aaf7458d558d88aac305301abef40a3fe55a9131476ce87b174"
+  }
+]

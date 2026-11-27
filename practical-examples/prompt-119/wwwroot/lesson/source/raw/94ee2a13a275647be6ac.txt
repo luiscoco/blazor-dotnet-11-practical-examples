@@ -1,0 +1,8 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 119</PageTitle>
+<h1>Configure safe browser-accessible settings without exposing secrets</h1>
+@inject IConfiguration Config
+<p>Browser-safe API URL: @Config["Public:ApiBase"]</p>
+<p>Server secret configured: @(!string.IsNullOrWhiteSpace(Config["Private:ApiKey"]))</p>
+<a href="/api/config">Inspect public configuration</a>

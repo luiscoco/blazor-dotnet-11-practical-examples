@@ -1,0 +1,24 @@
+@page "/"
+@rendermode InteractiveServer
+@inject IHttpClientFactory Clients
+@inject IConfiguration Config
+<h1>Orchestrated workshop dashboard</h1>
+<p>Start the included AppHost, inspect the real frontend/backend resources, then request backend data.</p>
+<button @onclick="Load">Load from backend API</button>
+<output>@message</output>
+@code {
+    private string message = "";
+    private async Task Load()
+    {
+        try
+        {
+            var url = Config["Backend:Url"] ?? "http://localhost:7010";
+            using var client = Clients.CreateClient();
+            message = await client.GetStringAsync(url.TrimEnd('/') + "/bookings");
+        }
+        catch (HttpRequestException ex)
+        {
+            message = "Backend connection failed: " + ex.GetType().Name + ". Start the real backend/AppHost.";
+        }
+    }
+}

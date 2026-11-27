@@ -1,0 +1,16 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 219</PageTitle>
+<h1>Automate accessibility testing using axe-core</h1>
+<section class="lab-evidence">
+    <h2>Start this app, then run the accessibility test</h2>
+    <p>axe-core inspects the rendered page; its results require human review as well.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<p>Interactive renderer ready: <span data-testid="renderer-ready">@RendererInfo.IsInteractive</span>
+</p>
+<BookingCounter Capacity="3"/>
+<BookingForm/>

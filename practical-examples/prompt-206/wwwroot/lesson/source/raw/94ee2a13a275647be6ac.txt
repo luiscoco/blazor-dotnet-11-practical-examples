@@ -1,0 +1,45 @@
+@page "/"
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<h1>Compute primes on a .NET Web Worker</h1>
+<label>Upper limit <input type="number" @bind="limit" min="2" max="2000000"/>
+</label>
+<button @onclick="Compute" disabled="@busy">Compute on worker</button>
+<button @onclick="()=>clicks++">UI remains responsive: @clicks</button>
+<output>@message</output>
+@code {
+    private int limit = 100000, clicks;
+    private bool busy;
+    private string message = "";
+    private ComputeWorker.WebWorkerClient? worker;
+    private async Task Compute()
+    {
+        if (limit < 2 || limit > 2000000)
+        {
+            message = "Choose a limit from 2 to 2,000,000";
+            return;
+        }
+
+        busy = true;
+        try
+        {
+            worker ??= await ComputeWorker.WebWorkerClient.CreateAsync(JS);
+            var count = await worker.InvokeAsync<int>("ComputeWorker.WorkerMethods.CountPrimes", [limit]);
+            message = $"{count} primes found";
+        }
+        catch (Exception ex)
+        {
+            message = ex.Message;
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (worker is not null)
+            await worker.DisposeAsync();
+    }
+}

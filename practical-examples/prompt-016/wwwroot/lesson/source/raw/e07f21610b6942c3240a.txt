@@ -1,0 +1,9 @@
+@page "/component-mode"
+@attribute [ExcludeFromInteractiveRouting]
+<h1>Per-component rendering</h1>
+<p>This page opts out of the global interactive router.</p>
+<h2>Unassigned component: static SSR</h2>
+<RenderingProbe/>
+<h2>Explicit Interactive Server island</h2>
+<RenderingProbe @rendermode="InteractiveServer"/>
+<a href="/" data-enhance-nav="false">Return to globally interactive route</a>

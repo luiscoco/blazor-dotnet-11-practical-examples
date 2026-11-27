@@ -1,0 +1,35 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 157</PageTitle>
+<h1>Implement database transactions for multi-step operations</h1>
+@inject CatalogService Catalog
+<button @onclick="Refresh">Count persisted products</button>
+<button @onclick="Commit">Commit both inserts</button>
+<button @onclick="Rollback">Fail after the first insert</button>
+<p>Persisted rows: @count</p>
+<output>@message</output>
+@code {
+    private int count;
+    private string message = "";
+    protected override async Task OnInitializedAsync() => await Refresh();
+    private async Task Refresh() => count = await Catalog.Count();
+    private async Task Run(bool fail)
+    {
+        var before = await Catalog.Count();
+        try
+        {
+            await Catalog.Transfer(fail);
+            message = "Committed both inserts.";
+        }
+        catch (InvalidOperationException ex)
+        {
+            message = ex.Message;
+        }
+
+        await Refresh();
+        message += $" Before: {before}; after: {count}.";
+    }
+
+    private Task Commit() => Run(false);
+    private Task Rollback() => Run(true);
+}

@@ -1,0 +1,11 @@
+<button disabled="@Disabled" class="@CssClass">@Text</button>
+@code {
+    [Parameter]
+    public string Text { get; set; } = "Save";
+
+    [Parameter]
+    public bool Disabled { get; set; }
+
+    [Parameter]
+    public string CssClass { get; set; } = "button";
+}

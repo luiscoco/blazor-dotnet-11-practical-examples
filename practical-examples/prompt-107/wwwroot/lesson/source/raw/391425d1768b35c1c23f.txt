@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Example</RootNamespace>
+    <UserSecretsId>blazor-course-107</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup/>
+  <ItemGroup>
+    <Content Include="usernames.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 034</PageTitle>
+<h1>Create components accepting ChildContent</h1>
+<Panel>
+    <h2>Workshop details</h2>
+    <p>Bring your laptop and a curious mind.</p>
+</Panel>

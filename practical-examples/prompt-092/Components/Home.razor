@@ -1,0 +1,53 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 092</PageTitle>
+<h1>Manage form state using EditContext</h1>
+@implements IDisposable
+<EditForm EditContext="context" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Name <InputText @bind-Value="Model.Name"/>
+    </label>
+    <label>Notes <InputTextArea @bind-Value="Model.Notes"/>
+    </label>
+    <button type="submit">Validate and save</button>
+    <button type="button" @onclick="Clean">Mark unmodified</button>
+</EditForm>
+<section class="lab-evidence">
+    <p>EditContext.IsModified(): @context.IsModified()</p>
+    <p>Modified fields: @string.Join(", ",modified)</p>
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model = new();
+    private EditContext context = default!;
+    private HashSet<string> modified = [];
+    private string message = "No edits";
+    protected override void OnInitialized()
+    {
+        context = new(Model);
+        context.OnFieldChanged += Changed;
+    }
+
+    private void Changed(object? sender, FieldChangedEventArgs e)
+    {
+        modified.Add(e.FieldIdentifier.FieldName);
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void Clean()
+    {
+        context.MarkAsUnmodified();
+        modified.Clear();
+        message = "Marked clean without changing model values";
+    }
+
+    private void Save()
+    {
+        message = "Validated and saved";
+        context.MarkAsUnmodified();
+        modified.Clear();
+    }
+
+    public void Dispose() => context.OnFieldChanged -= Changed;
+}

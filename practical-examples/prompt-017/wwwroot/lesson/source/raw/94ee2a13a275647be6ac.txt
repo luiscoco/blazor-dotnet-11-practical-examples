@@ -1,0 +1,7 @@
+@page "/"
+<PageTitle>Prompt 017</PageTitle>
+<h1>Enable and disable component prerendering</h1>
+<h2>Prerendered</h2>
+<Timestamp @rendermode="InteractiveServer"/>
+<h2>No prerender</h2>
+<Timestamp @rendermode="new InteractiveServerRenderMode(prerender: false)"/>

@@ -1,0 +1,63 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 100</PageTitle>
+<h1>Build a multi-step registration form with field persistence</h1>
+<p>Step @step of 2. The same model survives moving backwards and forwards.</p>
+<EditForm EditContext="context" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>@if(step==1){<label>Name <InputText @bind-Value="Model.Name"/>
+    </label>
+    <label>Email <InputText @bind-Value="Model.Email"/>
+    </label>
+    <button type="button" @onclick="Next">Validate this step and continue</button>}else{<section class="lab-evidence">
+        <p>Retained attendee: @Model.Name · @Model.Email</p>
+    </section>
+    <label>Track <InputSelect @bind-Value="Model.Track">
+            <option value="">Choose</option>
+            <option>Razor</option>
+            <option>Forms</option>
+        </InputSelect>
+    </label>
+    <button type="button" @onclick="()=>step=1">Back without losing fields</button>
+    <button type="submit">Finish registration</button>}</EditForm>
+<p role="status">@message</p>
+@code {
+    private Registration Model = new();
+    private EditContext context = default!;
+    private ValidationMessageStore errors = default!;
+    private int step = 1;
+    private string message = "";
+    protected override void OnInitialized()
+    {
+        context = new(Model);
+        errors = new(context);
+    }
+
+    private void Next()
+    {
+        errors.Clear();
+        bool valid = true;
+        foreach (var field in new[]
+        {
+            nameof(Registration.Name),
+            nameof(Registration.Email)
+        }
+
+        )
+        {
+            var value = typeof(Registration).GetProperty(field)!.GetValue(Model);
+            var results = new List<ValidationResult>();
+            if (!Validator.TryValidateProperty(value, new ValidationContext(Model) { MemberName = field }, results))
+            {
+                valid = false;
+                errors.Add(new FieldIdentifier(Model, field), results.Select(x => x.ErrorMessage ?? "Invalid value"));
+            }
+        }
+
+        context.NotifyValidationStateChanged();
+        if (valid)
+            step = 2;
+    }
+
+    private void Save() => message = $"Finished: {Model.Name}, {Model.Email}, {Model.Track}";
+}

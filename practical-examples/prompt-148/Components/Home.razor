@@ -1,0 +1,27 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 148</PageTitle>
+<h1>Implement authenticated API calls without exposing server secrets</h1>
+<p>This server-side component sends the configured upstream API token without exposing it to the browser.</p>
+<button @onclick="Call">Call protected upstream</button>
+<output>@message</output>
+@code {
+    [Inject]
+    private IConfiguration Config { get; set; } = default!;
+
+    [Inject]
+    private IHttpClientFactory Clients { get; set; } = default!;
+
+    private string message = "";
+    private async Task Call()
+    {
+        var url = Config["Upstream:Url"] ?? throw new InvalidOperationException("Configure Upstream:Url");
+        var token = Config["Upstream:Token"] ?? throw new InvalidOperationException("Configure Upstream:Token with user-secrets");
+        if (!Uri.TryCreate(url, UriKind.Absolute, out var uri) || uri.Scheme != "https")
+            throw new InvalidOperationException("Upstream URL must use HTTPS");
+        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+        request.Headers.Authorization = new("Bearer", token);
+        using var response = await Clients.CreateClient("products").SendAsync(request);
+        message = $"Upstream status: {(int)response.StatusCode}";
+    }
+}

@@ -1,0 +1,12 @@
+@page "/"
+<h1>Four rendering modes</h1>
+<h2>Static SSR</h2>
+<ServerBooking />
+<h2>Interactive Server</h2>
+<ServerBooking @rendermode="InteractiveServer"/>
+<h2>Interactive WebAssembly</h2>
+<Browser.Booking @rendermode="InteractiveWebAssembly"/>
+<h2>Interactive Auto</h2>
+<Browser.Booking @rendermode="InteractiveAuto"/>
+<Timings @rendermode="InteractiveServer"/>
+<p>Compare first and cached visits in DevTools. These navigation timings describe the combined page; record each island’s activation and event latency separately with browser Performance tools.</p>

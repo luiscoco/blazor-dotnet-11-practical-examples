@@ -1,0 +1,7 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 190</PageTitle>
+<h1>Manage application secrets securely in development and production</h1>
+@inject IConfiguration Config
+<p>Provider secret configured: @(!string.IsNullOrWhiteSpace(Config["Provider:ApiKey"]))</p>
+<p>The value is never rendered. Configure with dotnet user-secrets set Provider:ApiKey VALUE.</p>

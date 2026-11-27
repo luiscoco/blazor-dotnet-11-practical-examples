@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 216</PageTitle>
+<h1>Test authentication and authorization policies</h1>
+<section class="lab-evidence">
+    <h2>Run authorization tests</h2>
+    <p>Tests compare authenticated and unauthorized policies without treating hidden UI as authorization.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<BookingCounter Capacity="3"/>
+<BookingForm/>

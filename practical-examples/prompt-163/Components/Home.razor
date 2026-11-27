@@ -1,0 +1,43 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 163</PageTitle>
+<h1>Configure sorting and pagination with URL-persisted state</h1>
+@inject NavigationManager Nav
+@using Microsoft.AspNetCore.Components.QuickGrid
+<label>Search products <input @bind="query" @bind:event="oninput"/>
+</label>
+<QuickGrid Items="Filtered" Pagination="pagination" QueryParameterNameOptions="productQuery">
+    <PropertyColumn Property="p => p.Id" Sortable="true"/>
+    <PropertyColumn Property="p => p.Name" Sortable="true"/>
+    <PropertyColumn Property="p => p.Price" Sortable="true" Format="C"/>
+    <TemplateColumn Title="Action" Context="p">
+        <button @onclick="() => Select(p)">Select @p.Name</button>
+    </TemplateColumn>
+</QuickGrid>
+<Paginator State="pagination"/>
+<output>Selected: @selected?.Name</output>
+<button @onclick="Bookmark">Bookmark this page</button>
+@code {
+    private QueryParameterNameOptions productQuery = new()
+    {
+        Page = "productsPage",
+        Sort = "productsSort",
+        Direction = "productsDirection"
+    };
+    private record Product(int Id, string Name, decimal Price);
+    private Product? selected;
+    private string query = "";
+    private PaginationState pagination = new()
+    {
+        ItemsPerPage = 5
+    };
+    private IQueryable<Product> products = Enumerable.Range(1, 30).Select(i => new Product(i, $"Workshop product {i}", i * 3m)).AsQueryable();
+    private IQueryable<Product> Filtered => products.Where(x => x.Name.Contains(query));
+
+    private void Select(Product p) => selected = p;
+    [SupplyParameterFromQuery(Name = "productsPage")]
+    public int Page { get; set; }
+
+    protected override async Task OnParametersSetAsync() => await pagination.SetCurrentPageIndexAsync(Math.Clamp(Page, 0, 5));
+    private void Bookmark() => Nav.NavigateTo(Nav.GetUriWithQueryParameter("productsPage", pagination.CurrentPageIndex));
+}

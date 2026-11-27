@@ -1,0 +1,12 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 074</PageTitle>
+<h1>Implement component-specific styles using CSS isolation</h1>
+<p>Both pieces use the class highlight, but only the child owns the isolated CSS selector.</p>
+<div class="lab-columns">
+    <IsolatedCard/>
+    <section class="panel">
+        <h2>Parent markup</h2>
+        <p class="highlight">Same class name, outside the child's CSS scope.</p>
+    </section>
+</div>

@@ -1,0 +1,31 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 257</PageTitle>
+<h1>Integrate Redis distributed caching into a server-side Blazor application</h1>
+<p>Configure a real Redis connection; compare the first cache miss with a subsequent hit.</p>
+@inject IServiceProvider Services
+<button @onclick="Read">Read cached workshop count</button>
+<output>@message</output>
+@code {
+    private string message = "";
+    private async Task Read()
+    {
+        try
+        {
+            var Cache = Services.GetRequiredService<Microsoft.Extensions.Caching.Distributed.IDistributedCache>();
+            var value = await Cache.GetAsync("workshop-count");
+            if (value is null)
+            {
+                value = System.Text.Encoding.UTF8.GetBytes("24");
+                await Cache.SetAsync("workshop-count", value, new() { AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(1) });
+                message = "Cache miss; stored 24";
+            }
+            else
+                message = "Cache hit: " + System.Text.Encoding.UTF8.GetString(value);
+        }
+        catch (Exception ex)
+        {
+            message = "Real Redis request failed: " + ex.GetType().Name + ". Check ConnectionStrings__Redis.";
+        }
+    }
+}

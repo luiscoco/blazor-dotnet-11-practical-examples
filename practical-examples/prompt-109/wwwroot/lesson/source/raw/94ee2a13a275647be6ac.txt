@@ -1,0 +1,29 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 109</PageTitle>
+<h1>Generate accessible labels using the new DisplayName component</h1>
+<EditForm Model="Model" FormName="lesson-109" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>
+        <DisplayName For="()=>Model.ProductionDate"/>
+        <InputDate @bind-Value="Model.ProductionDate"/>
+    </label>
+    <label>
+        <DisplayName For="()=>Model.Email"/>
+        <InputText @bind-Value="Model.Email"/>
+    </label>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+<p>Property identifiers are ProductionDate and Email; the labels come from their Display metadata.</p>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

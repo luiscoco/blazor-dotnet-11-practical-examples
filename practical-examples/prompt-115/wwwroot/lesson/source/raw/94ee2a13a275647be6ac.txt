@@ -1,0 +1,7 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 115</PageTitle>
+<h1>Configure strongly typed settings with the Options pattern</h1>
+@inject Microsoft.Extensions.Options.IOptions<BookingOptions> Settings
+    <p>Workshop: @Settings.Value.Title</p>
+    <p>Capacity: @Settings.Value.Capacity</p>

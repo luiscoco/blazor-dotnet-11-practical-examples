@@ -1,0 +1,13 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 124</PageTitle>
+<h1>Preserve state between prerendering and interactive rendering</h1>
+<p>Quote created: @QuoteId</p>
+<button @onclick="() => revisions++">Revise quote @revisions</button>
+@code {
+    [PersistentState]
+    public string? QuoteId { get; set; }
+
+    private int revisions;
+    protected override void OnInitialized() => QuoteId ??= Guid.NewGuid().ToString();
+}

@@ -1,0 +1,13 @@
+@page "/"
+<PageTitle>Prompt 084</PageTitle>
+<h1>Enable streaming rendering for asynchronous server-side content</h1>
+@attribute [StreamRendering]
+@if(sessions is null){<p role="status" aria-busy="true">Loading the workshop schedule…</p>}else{<ul>@foreach(var s in sessions){<li>@s</li>}</ul>}
+@code {
+    private string[]? sessions;
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(1500);
+        sessions = ["Razor foundations", "Forms that validate", "Building secure APIs"];
+    }
+}

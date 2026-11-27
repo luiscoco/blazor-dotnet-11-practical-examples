@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 105</PageTitle>
+<h1>Create cross-field validation for dependent properties</h1>
+<EditForm Model="Model" FormName="lesson-105" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Password <InputText type="password" @bind-Value="Model.Password"/>
+    </label>
+    <label>Confirm password <InputText type="password" @bind-Value="Model.Confirm"/>
+    </label>
+    <ValidationMessage For="()=>Model.Confirm"/>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <p>Match: @(Model.Password==Model.Confirm)</p>
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "The matching demo values passed validation";
+}

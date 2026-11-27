@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 035</PageTitle>
+<h1>Implement named content areas using multiple RenderFragment parameters</h1>
+<Card>
+    <Header>
+        <h2>Workshop booking</h2>
+    </Header>
+    <Body>
+        <p>Three places remaining.</p>
+    </Body>
+    <Footer>
+        <a href="https://learn.microsoft.com/aspnet/core/blazor/">Read Blazor docs</a>
+    </Footer>
+</Card>

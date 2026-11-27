@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 032</PageTitle>
+<h1>Implement parent-to-child communication using [Parameter]</h1>
+<label>Name <input @bind="name" @bind:event="oninput"/>
+</label>
+<Greeting Name="@name"/>
+@code {
+    private string name = "Ada";
+}

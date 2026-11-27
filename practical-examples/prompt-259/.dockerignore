@@ -1,0 +1,10 @@
+**/bin
+**/obj
+.git
+.tools
+.local
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/approved-bookings.jsonl
+**/publish

@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 022</PageTitle>
+<h1>Demonstrate Razor conditionals with @@if and @@else</h1>
+<label>Seats requested <input type="number" @bind="requested" min="1"/>
+</label>@if(requested<=0){<p class="error">Choose at least one seat.</p>}else if(requested>available){<p class="error">Only @available seats remain.</p>}else{<p role="status">Your group can book @requested seats.</p>}
+@code {
+    private int requested = 2;
+    private int available = 8;
+}

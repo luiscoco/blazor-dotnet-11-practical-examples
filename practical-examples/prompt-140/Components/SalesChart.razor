@@ -1,0 +1,47 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<canvas @ref="canvas" role="img" aria-label="@($"Bookings: {string.Join(", ",Values)}")">
+</canvas>
+<p>Values: @string.Join(", ",Values)</p>
+<output>@error</output>
+@code {
+    [Parameter]
+    public int[] Values { get; set; } = [];
+
+    private ElementReference canvas;
+    private IJSObjectReference? module, chart;
+    private string error = "";
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        try
+        {
+            module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+            if (chart is null)
+                chart = await module.InvokeAsync<IJSObjectReference>("create", canvas, Values);
+            else
+                await chart.InvokeVoidAsync("update", Values);
+        }
+        catch (JSException ex)
+        {
+            error = "Chart module failed: " + ex.Message;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (chart is not null)
+            {
+                await chart.InvokeVoidAsync("dispose");
+                await chart.DisposeAsync();
+            }
+
+            if (module is not null)
+                await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

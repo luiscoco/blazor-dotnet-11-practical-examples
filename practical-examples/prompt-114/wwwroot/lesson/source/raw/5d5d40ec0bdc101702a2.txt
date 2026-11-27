@@ -1,0 +1,2 @@
+@inherits OwningComponentBase<ScopedStamp>
+    <article>Component-owned scope: @Service.Id</article>

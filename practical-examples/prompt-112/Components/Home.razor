@@ -1,0 +1,16 @@
+@page "/"
+
+<PageTitle>Lesson 112</PageTitle>
+<h1>Compare dependency injection lifetimes in Server and WebAssembly</h1>
+<p>Compare matching service lifetimes within each runtime, then open a second tab.</p>
+<div class="lab-columns">
+    <section>
+        <h2>Interactive Server</h2>
+        <ServerLifetimes @rendermode="InteractiveServer"/>
+    </section>
+    <section>
+        <h2>WebAssembly</h2>
+        <Browser.Lifetimes @rendermode="new InteractiveWebAssemblyRenderMode(prerender:false)"/>
+    </section>
+</div>
+<p>A server singleton is shared by circuits in this process. Browser singleton and scoped services belong to that browser app instance.</p>

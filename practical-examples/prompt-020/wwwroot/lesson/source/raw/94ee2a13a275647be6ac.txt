@@ -1,0 +1,16 @@
+@page "/"
+
+<PageTitle>Lesson 020</PageTitle>
+<h1>Build a hybrid-rendering dashboard combining static and interactive pages</h1>
+<nav>
+    <a href="/">Overview</a>
+    <a href="/booking">Interactive booking page</a>
+</nav>
+<section class="lab-evidence">
+    <h2>Static server snapshot</h2>
+    <p>Rendered at @DateTimeOffset.UtcNow.ToString("O")</p>
+    <p>Renderer: @RendererInfo.Name · Interactive: @RendererInfo.IsInteractive</p>
+</section>
+<h2>Independent interactive island</h2>
+<Booking/>
+<p>Book seats and compare the live island with the unchanged server snapshot.</p>

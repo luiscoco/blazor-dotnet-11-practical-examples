@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Layout/NavMenu.razor.css</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Layout/NavMenu.razor.css</h1><p>Prompt 269 · CSS · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/ed923f0b96b4914d9b82.txt" download="NavMenu.razor.css">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-css"><span class="tok-nt">nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">contents</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">navbar-toggler</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">appearance</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">cursor</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">pointer</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">3.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">2.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">white</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">absolute</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-kc">solid</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.1</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-k">background</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 30 30&#39;%3e%3cpath stroke=&#39;rgba%28255, 255, 255, 0.55%29&#39; stroke-linecap=&#39;round&#39; stroke-miterlimit=&#39;10&#39; stroke-width=&#39;2&#39; d=&#39;M4 7h22M4 15h22M4 23h22&#39;/%3e%3c/svg%3e&quot;</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-kc">no-repeat</span><span class="tok-w"> </span><span class="tok-kc">center</span><span class="tok-o">/</span><span class="tok-mf">1.75</span><span class="tok-kt">rem</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.1</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">navbar-toggler</span><span class="tok-p">:</span><span class="tok-nd">checked</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">top-row</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">min-height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">3.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.4</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">navbar-brand</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">font-size</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">1.1</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">inline-block</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">relative</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">1.25</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">1.25</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">margin-right</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.75</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">-1</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">background-size</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">cover</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-house-door-fill-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-house-door-fill&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5Z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-plus-square-fill-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-plus-square-fill&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M2 0a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2H2zm6.5 4.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3a.5.5 0 0 1 1 0z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-list-nested-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-list-nested&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath fill-rule=&#39;evenodd&#39; d=&#39;M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-lock-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-list-nested&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM5 8h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-person-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-person&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4Zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10Z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-person-badge-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-person-badge&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M6.5 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1h-3zM11 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0z&#39;/%3E%3Cpath d=&#39;M4.5 0A2.5 2.5 0 0 0 2 2.5V14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2.5A2.5 2.5 0 0 0 11.5 0h-7zM3 2.5A1.5 1.5 0 0 1 4.5 1h7A1.5 1.5 0 0 1 13 2.5v10.795a4.2 4.2 0 0 0-.776-.492C11.392 12.387 10.063 12 8 12s-3.392.387-4.224.803a4.2 4.2 0 0 0-.776.492V2.5z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-person-fill-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-person-fill&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">bi-arrow-bar-left-nav-menu</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-image</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">url</span><span class="tok-p">(</span><span class="tok-s2">&quot;data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; width=&#39;16&#39; height=&#39;16&#39; fill=&#39;white&#39; class=&#39;bi bi-arrow-bar-left&#39; viewBox=&#39;0 0 16 16&#39;%3E%3Cpath d=&#39;M12.5 15a.5.5 0 0 1-.5-.5v-13a.5.5 0 0 1 1 0v13a.5.5 0 0 1-.5.5ZM10 8a.5.5 0 0 1-.5.5H3.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L3.707 7.5H9.5a.5.5 0 0 1 .5.5Z&#39;/%3E%3C/svg%3E&quot;</span><span class="tok-p">);</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">font-size</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.9</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">padding-bottom</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-p">:</span><span class="tok-nd">first-of-type</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">padding-top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-p">:</span><span class="tok-nd">last-of-type</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">padding-bottom</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">nav-link</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mh">#d7d7d7</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">background</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border-radius</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">4</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">3</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">flex</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">align-items</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">center</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">line-height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">3</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">100</span><span class="tok-kt">%</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">nav-link</span><span class="tok-p">:</span><span class="tok-nd">focus-visible</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">outline</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">2</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-kc">solid</span><span class="tok-w"> </span><span class="tok-mh">#fff</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">outline-offset</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">-2</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">box-shadow</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-nt">a</span><span class="tok-p">.</span><span class="tok-nc">active</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.37</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-k">color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">white</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-item</span><span class="tok-w"> </span><span class="tok-p">::</span><span class="tok-nd">deep</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">nav-link</span><span class="tok-p">:</span><span class="tok-nd">hover</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">255</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.1</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-k">color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">white</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">nav-scrollable</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">navbar-toggler</span><span class="tok-p">:</span><span class="tok-nd">checked</span><span class="tok-w"> </span><span class="tok-o">~</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">nav-scrollable</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">block</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">media</span><span class="tok-w"> </span><span class="tok-o">(</span><span class="tok-nt">min-width</span><span class="tok-o">:</span><span class="tok-w"> </span><span class="tok-nt">641px</span><span class="tok-o">)</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">navbar-toggler</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">nav-scrollable</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-c">/* Never collapse the sidebar for wide screens */</span>
+<span class="tok-w">    </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">block</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-c">/* Allow sidebar to scroll for tall menus */</span>
+<span class="tok-w">    </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">calc</span><span class="tok-p">(</span><span class="tok-mi">100</span><span class="tok-kt">vh</span><span class="tok-w"> </span><span class="tok-o">-</span><span class="tok-w"> </span><span class="tok-mf">3.5</span><span class="tok-kt">rem</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-k">overflow-y</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">auto</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

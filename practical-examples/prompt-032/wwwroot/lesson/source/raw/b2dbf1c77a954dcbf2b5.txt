@@ -1,0 +1,5 @@
+<p>Hello, @Name. Your workshop badge is ready.</p>
+@code {
+    [Parameter]
+    public string Name { get; set; } = "Guest";
+}

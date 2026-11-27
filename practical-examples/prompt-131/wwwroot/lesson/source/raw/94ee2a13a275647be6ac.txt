@@ -1,0 +1,33 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 131</PageTitle>
+<h1>Call JavaScript functions using IJSRuntime</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Show">Show confirmation</button>
+<output>@message</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string message = "";
+    private async Task Show()
+    {
+        var m = await Module();
+        message = await m.InvokeAsync<bool>("confirmBooking") ? "Booking confirmed" : "Booking canceled";
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

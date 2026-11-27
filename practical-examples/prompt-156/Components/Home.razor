@@ -1,0 +1,55 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 156</PageTitle>
+<h1>Implement optimistic concurrency with version checks</h1>
+@inject CatalogService Catalog
+<p>Load the same persisted record into two detached editors. Save A, then save B without reloading to provoke a real EF Core concurrency conflict.</p>
+<button @onclick="Load">Load two snapshots</button>
+<div class="lab-columns">
+@if(a is not null&&b is not null){<section>
+        <h2>Editor A · version @a.Version</h2>
+        <input @bind="a.Name"/>
+        <button @onclick="SaveA">Save A</button>
+    </section>
+    <section>
+        <h2>Editor B · version @b.Version</h2>
+        <input @bind="b.Name"/>
+        <button @onclick="SaveB">Save B</button>
+    </section>}
+</div>
+<output role="status">@message</output>
+@code {
+    private Product? a, b;
+    private string message = "Load snapshots to begin.";
+    private async Task Load()
+    {
+        var rows = await Catalog.All();
+        if (rows.Length == 0)
+        {
+            await Catalog.Add("Concurrency notebook", 9);
+            rows = await Catalog.All();
+        }
+
+        a = rows[0];
+        b = new()
+        {
+            Id = a.Id,
+            Name = a.Name,
+            Price = a.Price,
+            Version = a.Version
+        };
+        message = "Both editors loaded version " + a.Version;
+    }
+
+    private async Task SaveA()
+    {
+        if (a is not null)
+            message = await Catalog.Update(a) ? "Editor A saved version " + a.Version : "A conflict: reload the snapshots.";
+    }
+
+    private async Task SaveB()
+    {
+        if (b is not null)
+            message = await Catalog.Update(b) ? "Editor B saved version " + b.Version : "B conflict: database changed. Reload before retrying.";
+    }
+}

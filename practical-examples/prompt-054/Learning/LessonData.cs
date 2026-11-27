@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+54,"Configure binding events using @bind:event","oninput updates state as each edit occurs. The default onchange event updates later, usually when the input loses focus.",
+[new LessonStep("Type without leaving the field","The preview changes on every input event."),new LessonStep("Compare with Prompt 053","Changing the binding event changes update timing.")],
+[new SourceSnippet("Components/Home.razor",1,10,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Prompt 054</PageTitle>\n<h1>Configure binding events using @@bind:event</h1>\n<label>Badge name <input @bind=\"name\" @bind:event=\"oninput\"/>\n</label>\n<output>Preview: @name</output>\n@code {\n    private string name = \"Ada\";\n}"),new SourceSnippet("Program.cs",1,20,"using Example;\nusing Example.Components;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\nvar app = builder.Build();\nif (!app.Environment.IsDevelopment())\n{\n    app.UseExceptionHandler(\"/error\");\n    app.UseHsts();\n}\n\napp.UseAntiforgery();\napp.MapStaticAssets();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"healthy\", prompt = 54 }));\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\napp.Run();\npublic partial class Program\n{\n}"),new SourceSnippet("Example.csproj",1,10,"<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net11.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Example</RootNamespace>\n    <UserSecretsId>blazor-course-054</UserSecretsId>\n  </PropertyGroup>\n  <ItemGroup/>\n</Project>"),new SourceSnippet("global.json",1,6,"{\n  \"sdk\": {\n    \"version\": \"11.0.100\",\n    \"rollForward\": \"latestFeature\"\n  }\n}")]);
+}

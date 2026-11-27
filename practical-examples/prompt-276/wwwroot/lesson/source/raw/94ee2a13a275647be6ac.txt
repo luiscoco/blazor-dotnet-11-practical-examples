@@ -1,0 +1,27 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 276</PageTitle>
+<h1>Render interactive mathematical expressions using native MathML support</h1>
+<label>Coefficient a <input type="number" @bind="a"/>
+</label>
+<label>Coefficient b <input type="number" @bind="b"/>
+</label>
+<math display="block">
+    <mi>f</mi>
+    <mo>(</mo>
+    <mi>x</mi>
+    <mo>)</mo>
+    <mo>=</mo>
+    <mn>@a</mn>
+    <msup>
+        <mi>x</mi>
+        <mn>2</mn>
+    </msup>
+    <mo>+</mo>
+    <mn>@b</mn>
+    <mi>x</mi>
+</math>
+<p>At x = 3, f(x) = @(a*9+b*3)</p>
+@code {
+    private int a = 2, b = 3;
+}

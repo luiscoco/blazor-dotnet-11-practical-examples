@@ -1,0 +1,6 @@
+@page "/"
+<h1>Shared web note editor</h1>
+<SharedUi.NoteEditor @bind-Text="note"/>
+@code {
+    private string note = "This component also runs in MAUI";
+}

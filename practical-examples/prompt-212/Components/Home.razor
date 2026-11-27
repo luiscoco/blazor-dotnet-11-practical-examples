@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 212</PageTitle>
+<h1>Test component parameters and rendered output</h1>
+<section class="lab-evidence">
+    <h2>Change the counter capacity and compare rendered output</h2>
+    <p>The test supplies a parameter and asserts its rendered boundary.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<BookingCounter Capacity="3"/>
+<BookingForm/>

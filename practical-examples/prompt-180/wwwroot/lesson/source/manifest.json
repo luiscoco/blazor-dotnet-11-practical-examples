@@ -1,0 +1,482 @@
+[
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "001419364739c092de4775d60ac4b5d244015d538a368136e29924585c06a0d2"
+  },
+  {
+    "file": "Components/Account/IdentityComponentsEndpointRouteBuilderExtensions.cs",
+    "url": "ea30fccd899268192f23.html",
+    "language": "C#",
+    "sha256": "6d09f5487cfcc8204f95fb07abdb1af70cf136f93dbc434b43e6ad0c136d1914"
+  },
+  {
+    "file": "Components/Account/IdentityRedirectManager.cs",
+    "url": "87d30f2b3186bed62b01.html",
+    "language": "C#",
+    "sha256": "f412f71d076f6548c988af52e5fc52abc961b129cb32687ff94b0add6bd5e585"
+  },
+  {
+    "file": "Components/Account/IdentityRevalidatingAuthenticationStateProvider.cs",
+    "url": "c475e2e52815c19cafac.html",
+    "language": "C#",
+    "sha256": "2099cc18e652b8b0883fc023787118bc484ab3636f6ec1ed8e4f6ad07bdc9367"
+  },
+  {
+    "file": "Components/Account/Pages/_Imports.razor",
+    "url": "7e535c4ff0ae6532075c.html",
+    "language": "Razor / C#",
+    "sha256": "dbc91027acd1928a8cfedf5646a6197c5c86746d50d624939d80311e0d6cf85c"
+  },
+  {
+    "file": "Components/Account/Pages/AccessDenied.razor",
+    "url": "db22b2f9b1159e27105f.html",
+    "language": "Razor / C#",
+    "sha256": "ccdab540b55489866fc1e4ed3bd30ca8a3af08b06ed102ec84d9d8c9c8c594e5"
+  },
+  {
+    "file": "Components/Account/Pages/ConfirmEmail.razor",
+    "url": "f638c09a342ca46eb6ac.html",
+    "language": "Razor / C#",
+    "sha256": "262348da2b85131925a91327304fcefb47d0877ae6b7bf5d8028e563885f36e0"
+  },
+  {
+    "file": "Components/Account/Pages/ConfirmEmailChange.razor",
+    "url": "51efd8778f826caac0f7.html",
+    "language": "Razor / C#",
+    "sha256": "c89675bb0eedd96f8281409a153d06f6697f2356a25071b88d18543fc2e9b9fe"
+  },
+  {
+    "file": "Components/Account/Pages/ExternalLogin.razor",
+    "url": "479140168e7d5467fd11.html",
+    "language": "Razor / C#",
+    "sha256": "c4dea0eb85e9e1743855998a260b5fafd03afe248ba69464d2427032b37c210d"
+  },
+  {
+    "file": "Components/Account/Pages/ForgotPassword.razor",
+    "url": "1e357dcdf71bdc772b9e.html",
+    "language": "Razor / C#",
+    "sha256": "d06bb48ab795861305a84f00473ce27e0fb0e1c8ce78a6dc5c1dfeb1140c0f67"
+  },
+  {
+    "file": "Components/Account/Pages/ForgotPasswordConfirmation.razor",
+    "url": "8356a555b9e812d135d7.html",
+    "language": "Razor / C#",
+    "sha256": "80f7e4ee04fcd5abe3101307dd282dbb15c21dd0c3458161def86fedbf2bc36b"
+  },
+  {
+    "file": "Components/Account/Pages/InvalidPasswordReset.razor",
+    "url": "9178fcf92d5832c89485.html",
+    "language": "Razor / C#",
+    "sha256": "acca94601f578a3b0e6ad4115da3b0c2b8087a68368fc8c354e7c42cabdfcf07"
+  },
+  {
+    "file": "Components/Account/Pages/InvalidUser.razor",
+    "url": "a5fa3dfb5daa83b8fc9e.html",
+    "language": "Razor / C#",
+    "sha256": "bda7ced101f791464ab5ac0123f6891aed7b81988af4459ab15fbe43c0cd9ba0"
+  },
+  {
+    "file": "Components/Account/Pages/Lockout.razor",
+    "url": "bacfd806e4c2f60f2c6a.html",
+    "language": "Razor / C#",
+    "sha256": "fdbed1a1435be89df2c34da5c2f7878043189fe440a3f4ec342f3efde98256ce"
+  },
+  {
+    "file": "Components/Account/Pages/Login.razor",
+    "url": "83bb4aa75cbd0f5b6a9c.html",
+    "language": "Razor / C#",
+    "sha256": "98bf6d9a0c318eb4c0c74edefd4791754d35cafbc352cd7e703bc7db6ac1a48a"
+  },
+  {
+    "file": "Components/Account/Pages/LoginWith2fa.razor",
+    "url": "2b7dcfd3150f77269a03.html",
+    "language": "Razor / C#",
+    "sha256": "919db9785fd62f0d4411cbabe68ce7da42f72e14b2a8c010e41a5d449fdc817d"
+  },
+  {
+    "file": "Components/Account/Pages/LoginWithRecoveryCode.razor",
+    "url": "cadc9b1e0028897e4884.html",
+    "language": "Razor / C#",
+    "sha256": "d920d545cb81acd68494bbaf4d4bfa14f72875a64c31d0dbe3f6cd2740d93d9f"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/_Imports.razor",
+    "url": "8d21adcb713e8fdbfe35.html",
+    "language": "Razor / C#",
+    "sha256": "0a9b189d3475ff149c115409fd54a7f988791b14d03bd21124d53633b0a3b810"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/ChangePassword.razor",
+    "url": "26c6326bba5c4c9f960d.html",
+    "language": "Razor / C#",
+    "sha256": "15f4b7449a8be0f82b2daf66300bd31bd4cdac9aca2e7932e1f197711cf9eba2"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/DeletePersonalData.razor",
+    "url": "1b52a89448df22970df0.html",
+    "language": "Razor / C#",
+    "sha256": "9c9a2f0a4c3f4270ad358eafb4c2564f25fb6c27c71d882a7faf48d60f477f4b"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/Disable2fa.razor",
+    "url": "97b5712bb6bca02d56d3.html",
+    "language": "Razor / C#",
+    "sha256": "5eab3ac04ef1ecd256f1f34be407c6f00bcf48601d19a8b1f9bc37c88c9f4be0"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/Email.razor",
+    "url": "af1987087d943efbcafd.html",
+    "language": "Razor / C#",
+    "sha256": "f2f753cb97b2e7a8c9220bbbf177ca8092e07c519b6d38031e382b464425df1e"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/EnableAuthenticator.razor",
+    "url": "68f23edeace5069cf93f.html",
+    "language": "Razor / C#",
+    "sha256": "e8464cdda7c3627cb57cacc837cc7bccb545ac56ea10c9ae66c33ff36d668e52"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/ExternalLogins.razor",
+    "url": "e8f52305fbed8ee21e25.html",
+    "language": "Razor / C#",
+    "sha256": "9967fcbe3d0dbe7a79de3cb39227562c8eef7c75d65ab65d07bd2559d7d19675"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/GenerateRecoveryCodes.razor",
+    "url": "ab8cd6b9e1f0f36c322a.html",
+    "language": "Razor / C#",
+    "sha256": "3dbc41f69ca4f94036f8dc102460a649a40b905580f8a96ac38a856c1625c275"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/Index.razor",
+    "url": "98cccad4313870c7ab10.html",
+    "language": "Razor / C#",
+    "sha256": "84ea94a6ecafdef6cc18d7778d4f6b2752f531e9c03eb189634c84a80b433297"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/Passkeys.razor",
+    "url": "2bd34d5c514666c1708e.html",
+    "language": "Razor / C#",
+    "sha256": "b06a30f1bc8b53e8b1a0a9bbd8bc1ef5d6fc42659c32c988ed644d36b8953e95"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/PersonalData.razor",
+    "url": "5c2f72c5161efec75e44.html",
+    "language": "Razor / C#",
+    "sha256": "dfc5c4ba7e1ee9cccfe09e89cca9c2b948aa63cb792dbcdee1bc1edbbe955593"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/RenamePasskey.razor",
+    "url": "e26c70b9673f5e8e35f2.html",
+    "language": "Razor / C#",
+    "sha256": "052468a8187dde80e39d309772c2206267300d6590893e645f8813c473a0d535"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/ResetAuthenticator.razor",
+    "url": "eb1dc589fcc695ef9054.html",
+    "language": "Razor / C#",
+    "sha256": "b577ff83fa390341680c96a22fffc62f793ad9864a05f09b9a0ac23ea1242fc0"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/SetPassword.razor",
+    "url": "a69d84818ac25ed21088.html",
+    "language": "Razor / C#",
+    "sha256": "97cb2ee2e7664335b9b63e2576a4211d67267abccbaa5ca6cff7caf27378732f"
+  },
+  {
+    "file": "Components/Account/Pages/Manage/TwoFactorAuthentication.razor",
+    "url": "9823d7bbb75694095be9.html",
+    "language": "Razor / C#",
+    "sha256": "4e2ec3a952952141129942639f98fa16c7070dbfe548dc86d9a3bf6822009bf3"
+  },
+  {
+    "file": "Components/Account/Pages/Register.razor",
+    "url": "0f0fec5b597cd0743bbd.html",
+    "language": "Razor / C#",
+    "sha256": "55d3e0d4db545eb358541d3175bf5ebac69ad17417ecf15bfa4277e100737171"
+  },
+  {
+    "file": "Components/Account/Pages/RegisterConfirmation.razor",
+    "url": "bcd30245ea97f797e9da.html",
+    "language": "Razor / C#",
+    "sha256": "a147667804cf90db896c799d2492e6e0e0a4916d62caaa2d8a96e015d1504845"
+  },
+  {
+    "file": "Components/Account/Pages/ResendEmailConfirmation.razor",
+    "url": "0c200a01dba0eab275ef.html",
+    "language": "Razor / C#",
+    "sha256": "43a77bf5a74cd60aa9f705ac6662757ce796481422d1e9424902e27c528142c0"
+  },
+  {
+    "file": "Components/Account/Pages/ResetPassword.razor",
+    "url": "f9e5b93613ac1fdf8d54.html",
+    "language": "Razor / C#",
+    "sha256": "29360227a158f63816f57ec7e54183173aedb783e2c07429f7d4c2e53450044e"
+  },
+  {
+    "file": "Components/Account/Pages/ResetPasswordConfirmation.razor",
+    "url": "fb074f5256b8d782d837.html",
+    "language": "Razor / C#",
+    "sha256": "a995a0f52a0fb1822b1dd885443e421074a0661e27ef81f55a100dc9a8a8fb16"
+  },
+  {
+    "file": "Components/Account/PasskeyAuthenticators.cs",
+    "url": "41757854a6ea2a0637ca.html",
+    "language": "C#",
+    "sha256": "9369f78b6f6205dce51460c5add5926fcbe2229b939aae903b73866d62f91c3f"
+  },
+  {
+    "file": "Components/Account/PasskeyInputModel.cs",
+    "url": "51494919bfdfc4b1d955.html",
+    "language": "C#",
+    "sha256": "931c2d08cf91d5723ebc2384e358650d21b3a4632406922062dca8af8206de33"
+  },
+  {
+    "file": "Components/Account/PasskeyOperation.cs",
+    "url": "d129f4bd04bc3daee8f6.html",
+    "language": "C#",
+    "sha256": "21d9bc8639471e6a386744467bc991b7fe16b81f0f3100439860b40236b0e4ec"
+  },
+  {
+    "file": "Components/Account/Shared/ExternalLoginPicker.razor",
+    "url": "b6877144a2e93d39c641.html",
+    "language": "Razor / C#",
+    "sha256": "b56b9f222679d10dcc3c4751c9ef2673f0ed1b19ea54a278f133ef841b02aa14"
+  },
+  {
+    "file": "Components/Account/Shared/ManageLayout.razor",
+    "url": "e9f8d0327b15a8bd5e5f.html",
+    "language": "Razor / C#",
+    "sha256": "8649c7fcde88d613a489c0c689d5ba2a9881d403bc1d540dba7c78166c8378c3"
+  },
+  {
+    "file": "Components/Account/Shared/ManageNavMenu.razor",
+    "url": "debe6635c9ef6c9bc05f.html",
+    "language": "Razor / C#",
+    "sha256": "83254b1fc040822f37e4e48570784c2bd45ddde450f24b9fd21d2bff717ec159"
+  },
+  {
+    "file": "Components/Account/Shared/PasskeySubmit.razor",
+    "url": "fd17d9d9dcd23497b6b3.html",
+    "language": "Razor / C#",
+    "sha256": "be85c189a670bf196c78bec5817e3dda604d928dfbc40d8db4a512b5d1ee6bb0"
+  },
+  {
+    "file": "Components/Account/Shared/PasskeySubmit.razor.js",
+    "url": "60f327dddaeded0f1f53.html",
+    "language": "JavaScript",
+    "sha256": "e6f8749b96018daa7f5a98aed14c31959b0e84c339158b84862b628b0d8f53b0"
+  },
+  {
+    "file": "Components/Account/Shared/RedirectToLogin.razor",
+    "url": "b3026b0f79fa4db27f8b.html",
+    "language": "Razor / C#",
+    "sha256": "1d1085d1bf3be867ea5c21084486be9a39ccc5cf652ea071a1bc423987fcaa5a"
+  },
+  {
+    "file": "Components/Account/Shared/ShowRecoveryCodes.razor",
+    "url": "48c17c8871f7c171d1b2.html",
+    "language": "Razor / C#",
+    "sha256": "c205856556220f1b7e6999c144c2d5da5b13ca6223f2b6536a0af20ae2b4d7f2"
+  },
+  {
+    "file": "Components/Account/Shared/StatusMessage.razor",
+    "url": "393562408ed60b4a689c.html",
+    "language": "Razor / C#",
+    "sha256": "e9dea273c1d0987a95e8554dfc2b31d4fa2d6eb58bad6230c221e761971b6761"
+  },
+  {
+    "file": "Components/Account/SmtpEmailSender.cs",
+    "url": "2efa596691bb24ad23ad.html",
+    "language": "C#",
+    "sha256": "552dbb4f472f279e4b02f6dc99136c83f9e7ab6a753ae430df41fe118d7bc8fd"
+  },
+  {
+    "file": "Components/App.razor",
+    "url": "4e3b12b04516a79b59a6.html",
+    "language": "Razor / C#",
+    "sha256": "f21edae3b01da628632f76a14696fd177d4ad69ddd67d45eabbbce0587eb2624"
+  },
+  {
+    "file": "Components/Layout/MainLayout.razor",
+    "url": "f9d41f17a5e28376fda2.html",
+    "language": "Razor / C#",
+    "sha256": "a394cc9f04ae164f2dbb3796c8f19adddcdccb5a37ca76a03044441ed8af9c79"
+  },
+  {
+    "file": "Components/Layout/MainLayout.razor.css",
+    "url": "f17735e282a7efe1401b.html",
+    "language": "CSS",
+    "sha256": "96b49f89d4b1b96925bcb25ee44bf441d9183a6ef1eec54cc650ecf7b2269b3a"
+  },
+  {
+    "file": "Components/Layout/NavMenu.razor",
+    "url": "5ca86026cc7c76619287.html",
+    "language": "Razor / C#",
+    "sha256": "33cd781d31771faa37d5f8f9348d5d17f607b8c7ccc8bf6171b578dd3f3cb9b9"
+  },
+  {
+    "file": "Components/Layout/NavMenu.razor.css",
+    "url": "ed923f0b96b4914d9b82.html",
+    "language": "CSS",
+    "sha256": "f8245fa1367b7caed797097f9536e14a6d1a29cf2fafb0e4e4ad60c0c4980512"
+  },
+  {
+    "file": "Components/Layout/NavMenu.razor.js",
+    "url": "c62c9334c56da771fd65.html",
+    "language": "JavaScript",
+    "sha256": "7d720e7ffc1212bb5698cb5050c1d8e3422be5a4e56b8232611890ff133dac64"
+  },
+  {
+    "file": "Components/Layout/ReconnectModal.razor",
+    "url": "d7070f29c2d1fe390120.html",
+    "language": "Razor / C#",
+    "sha256": "9074ba0c1bb97355736dfb31ca0b6f8680ca380ea0a6c97e109fb7e82c04299b"
+  },
+  {
+    "file": "Components/Layout/ReconnectModal.razor.css",
+    "url": "d99a42d29a563eab25e9.html",
+    "language": "CSS",
+    "sha256": "50b04dcefd4879e7ddc2d2ffce389f1dbae91065543b45dd3181faf62667b80e"
+  },
+  {
+    "file": "Components/Layout/ReconnectModal.razor.js",
+    "url": "a996effc281410a41470.html",
+    "language": "JavaScript",
+    "sha256": "f5d7697de43e4634500be8735506514d4457da1ce160e62a70acb3a7db7c77d8"
+  },
+  {
+    "file": "Components/Pages/Auth.razor",
+    "url": "dd35e60a5e0b7802d6eb.html",
+    "language": "Razor / C#",
+    "sha256": "40b32aedf402c1d91349c8cecab212a0cae80daa2477c05a089cc7be00fe0567"
+  },
+  {
+    "file": "Components/Pages/AuthorizationDemo.razor",
+    "url": "7e7fea8d49e8f6b57785.html",
+    "language": "Razor / C#",
+    "sha256": "1deda12151e9383a2102fb981c9043940b9512c47ce9e3d1d3648e26b47d9cfc"
+  },
+  {
+    "file": "Components/Pages/Counter.razor",
+    "url": "20af700e25c4baf97726.html",
+    "language": "Razor / C#",
+    "sha256": "84a143173bea649d0d9a5ae240f0051b68db6e056f2c9302c10f1fb10250c5d6"
+  },
+  {
+    "file": "Components/Pages/Error.razor",
+    "url": "7b170f5329ab8928169a.html",
+    "language": "Razor / C#",
+    "sha256": "ae010ac7eef1782e69674fd1164adea2b62188ce8f51750cd36ff19ccfc1f3fd"
+  },
+  {
+    "file": "Components/Pages/Home.razor",
+    "url": "46fc6c7aa162cc61043f.html",
+    "language": "Razor / C#",
+    "sha256": "7465e9dc7b7571a2bf9228bb108166dca626725505bce1365f5b5caab0e439b3"
+  },
+  {
+    "file": "Components/Pages/NotFound.razor",
+    "url": "a5d753ccf4dd0ee3c8d4.html",
+    "language": "Razor / C#",
+    "sha256": "bc21fad41782a107754b00db47f8e32129066b3acb0ca6cc4cf52477ee7fa81f"
+  },
+  {
+    "file": "Components/Pages/PrivateWorkshop.razor",
+    "url": "8762fdf8c44af0836113.html",
+    "language": "Razor / C#",
+    "sha256": "dafed009a5eff58745564863ad29c9519a3ab28afbc3c7d3a0ab65af4fa625f8"
+  },
+  {
+    "file": "Components/Pages/Weather.razor",
+    "url": "9725577d0cec68d2086f.html",
+    "language": "Razor / C#",
+    "sha256": "d6210e2bd9bcee2f0120328e604a6842216304991ccbee725c79c4f39b1a954e"
+  },
+  {
+    "file": "Components/Routes.razor",
+    "url": "20a10b3bc34e44bf0647.html",
+    "language": "Razor / C#",
+    "sha256": "e755d5b07de12b453276964d2a698bc4ec8142109f541ce1e9233cb4fec47eac"
+  },
+  {
+    "file": "Data/ApplicationDbContext.cs",
+    "url": "73c857fa5717f30789b1.html",
+    "language": "C#",
+    "sha256": "38e11bd384fdf7e41e4b0feacbec01a8b8514eb963ed69e74bf4a80287c6c43a"
+  },
+  {
+    "file": "Data/ApplicationUser.cs",
+    "url": "fc9a7d90cd074bb1cfa7.html",
+    "language": "C#",
+    "sha256": "692d866b93ffbd37f77ca20ba7f4ebdc1a18de6948b28743043aed3955348f42"
+  },
+  {
+    "file": "Data/Migrations/00000000000000_CreateIdentitySchema.cs",
+    "url": "0236cc01066d934987a3.html",
+    "language": "C#",
+    "sha256": "829d3e4e16fb1051f97fcb2574a5d015b23d52bbebb3fd86defe7612addabee0"
+  },
+  {
+    "file": "Data/Migrations/ApplicationDbContextModelSnapshot.cs",
+    "url": "d1d663ad24390027ca84.html",
+    "language": "C#",
+    "sha256": "7d48fa97f2e3de1c1593fe9e2a25817ec6485dda93aa47a5bac69a1848d16864"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "6548729b257cc9b7b15411fe9fd9459ab864a664eadcd7d3ffff398faefb0e76"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Program.cs",
+    "url": "0b69b473fe937040615d.html",
+    "language": "C#",
+    "sha256": "33fccd45221c4f32c6db59692641bd6c2b1f02c53f269b98cc0fba5541d34f47"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "e04168f08c9153565e6ebcc929b7194ea4b76e72cf045f39da859de585f6ae06"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "7b957811755fe0bca24fc287dd0f26642c582c95c5581bace880e7c7e99fbd52"
+  }
+]

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/approved-bookings.jsonl
+**/publish/
+*.zip
+.local/

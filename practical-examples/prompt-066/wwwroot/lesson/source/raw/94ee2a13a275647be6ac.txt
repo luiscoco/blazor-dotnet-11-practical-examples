@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 066</PageTitle>
+<h1>Implement nested URL paths and relative navigation</h1>
+<nav>
+    <NavLink href="/" Match="NavLinkMatch.All">Catalog</NavLink>
+    <NavLink href="/workshops/1">Razor</NavLink>
+    <NavLink href="/workshops/2">Forms</NavLink>
+</nav>
+<h2>Workshop catalog</h2>
+<p>Choose a workshop to view its constrained route.</p>

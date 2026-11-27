@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 026</PageTitle>
+<h1>Inject services using @@inject and [Inject]</h1>
+@inject WorkshopCatalog Catalog
+<div class="lab-columns">
+    <section class="lab-evidence">
+        <h2>Using @@inject</h2>
+        <p>Service ID: @Catalog.Id</p>
+        <ul>@foreach(var name in Catalog.All()){<li>@name</li>}</ul>
+    </section>
+    <InjectedCatalog/>
+</div>
+<p>Both components receive the same scoped service instance from this circuit.</p>

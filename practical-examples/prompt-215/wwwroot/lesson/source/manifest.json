@@ -1,0 +1,110 @@
+[
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "86af18c238e8359e0f4bfcc8cd59af27807a7ba6dc54518deb162ffb72b19d4c"
+  },
+  {
+    "file": "Components/App.razor",
+    "url": "4e3b12b04516a79b59a6.html",
+    "language": "Razor / C#",
+    "sha256": "3b6ea61aaa1102f7d08a0efbf5ce1abac23e038e3c045315798e6c41a72d4eee"
+  },
+  {
+    "file": "Components/BookingCounter.razor",
+    "url": "0b1925793ef59d2d88b7.html",
+    "language": "Razor / C#",
+    "sha256": "4c5ffcb9fca959b21643272ace3fb7c6a4c4f874b462ed1e442c20f8526642d2"
+  },
+  {
+    "file": "Components/BookingForm.razor",
+    "url": "27cffcf014732cc78ccc.html",
+    "language": "Razor / C#",
+    "sha256": "7d7b07b7861262aa18d8a8eb00465ebbbecf7dfa939da570906f3ae17e8d6b07"
+  },
+  {
+    "file": "Components/Home.razor",
+    "url": "94ee2a13a275647be6ac.html",
+    "language": "Razor / C#",
+    "sha256": "9eceea166d24a5fd74bb9b493d96975133367c0129da23089f6b4e8a6fa19b07"
+  },
+  {
+    "file": "Components/RemoteProducts.razor",
+    "url": "fdcbdc85359db8a41159.html",
+    "language": "Razor / C#",
+    "sha256": "b5d7790d95064876c6409965bf29143f12a900da88f0d0dce4632ac3ec565ba0"
+  },
+  {
+    "file": "Components/Routes.razor",
+    "url": "20a10b3bc34e44bf0647.html",
+    "language": "Razor / C#",
+    "sha256": "14137f630bd5660ee855f5b19cfe6edfd4e145a17208b1f1195d3a35e0821627"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "68b1176abccded481149f18f6e3ebcb94025cd287167a8049bc5c95da907f2f8"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Program.cs",
+    "url": "0b69b473fe937040615d.html",
+    "language": "C#",
+    "sha256": "d819890c13db1d2cbed473b1314e33e233a284ae40c24d5463d600ba2bb73630"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "7378daaab800ab3c0126431a6f0a725cc83cf9fc8ee00728a40648e21e890f22"
+  },
+  {
+    "file": "Tests/BookingTests.cs",
+    "url": "9c6208679c93c133d46d.html",
+    "language": "C#",
+    "sha256": "a7d1ddc607f39d92175765fe172dddd464d4c5148d81cb03913f40923da9670f"
+  },
+  {
+    "file": "Tests/Tests.csproj",
+    "url": "0f19c2c0ffd3b11334e3.html",
+    "language": "MSBuild XML",
+    "sha256": "0b5483b6576a2cf2622ae3cf4bccde6e01408122e107cecbc1ba315110703f59"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "e50977a1d2f3e6ac37d219f78dc3c1c752369e6a17033c62de513953dfbfee39"
+  }
+]

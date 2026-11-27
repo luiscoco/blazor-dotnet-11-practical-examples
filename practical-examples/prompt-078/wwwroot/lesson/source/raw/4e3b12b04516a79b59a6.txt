@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <base href="/" />
+        <link rel="stylesheet" href="app.css" />
+        <link rel="stylesheet" href="Example.styles.css" />
+        <HeadOutlet @rendermode="InteractiveServer"/>
+        <link rel="stylesheet" href="lesson/lesson.css" />
+    <link rel="stylesheet" href="lesson/syntax.css" /></head>
+    <body>
+        <header>Blazor 11 practical examples · Prompt 078</header>
+        <main>
+            <div class="course-shell">
+                <section class="course-playground">
+                    <Routes @rendermode="InteractiveServer"/>
+                </section>
+                <aside class="course-reference">
+                    <Course.Learning.LessonGuide />
+                </aside>
+            </div>
+        </main>
+        <script src="_framework/blazor.web.js">
+        </script>
+    </body>
+</html>

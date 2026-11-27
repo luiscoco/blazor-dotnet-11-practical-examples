@@ -1,0 +1,11 @@
+@inject IJSRuntime JS
+<button @onclick="Read">Read actual browser timings</button>
+<output>@message</output>
+@code {
+    private string message = "";
+    private async Task Read()
+    {
+        await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./timing.js");
+        message = await module.InvokeAsync<string>("timings");
+    }
+}

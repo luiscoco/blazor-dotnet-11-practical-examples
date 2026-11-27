@@ -1,0 +1,23 @@
+@page "/"
+
+<PageTitle>Lesson 015</PageTitle>
+<h1>Compare all four render modes using the same application</h1>
+<p>Each card uses the same component logic. Its renderer flags and event counter are real.</p>
+<div class="lab-columns">
+    <section>
+        <h2>Static SSR</h2>
+        <ServerBooking/>
+    </section>
+    <section>
+        <h2>Interactive Server</h2>
+        <ServerBooking @rendermode="InteractiveServer"/>
+    </section>
+    <section>
+        <h2>WebAssembly</h2>
+        <Browser.Booking @rendermode="InteractiveWebAssembly"/>
+    </section>
+    <section>
+        <h2>Auto</h2>
+        <Browser.Booking @rendermode="InteractiveAuto"/>
+    </section>
+</div>

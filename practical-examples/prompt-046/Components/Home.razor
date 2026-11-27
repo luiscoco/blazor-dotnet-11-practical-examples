@@ -1,0 +1,35 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 046</PageTitle>
+<h1>Trigger UI updates safely using StateHasChanged</h1>
+<button @onclick="Import" disabled="@running">Run a staged import</button>
+<p role="status">@status</p>
+<ol class="lab-log">@foreach(var line in trace){<li>@line</li>}</ol>
+<p>StateHasChanged requests an intermediate render before each asynchronous wait. The trace becomes visible stage by stage.</p>
+@code {
+    private bool running;
+    private string status = "Ready";
+    private List<string> trace = [];
+    private async Task Import()
+    {
+        running = true;
+        trace.Clear();
+        foreach (var step in new[]
+        {
+            "Read input",
+            "Validate rows",
+            "Persist accepted rows",
+            "Import complete"
+        }
+
+        )
+        {
+            status = step;
+            trace.Add($"{DateTimeOffset.UtcNow:O}: {step}");
+            StateHasChanged();
+            await Task.Delay(500);
+        }
+
+        running = false;
+    }
+}

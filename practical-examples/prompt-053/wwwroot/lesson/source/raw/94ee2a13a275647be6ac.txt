@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 053</PageTitle>
+<h1>Implement two-way data binding using @@bind</h1>
+<label>Badge name <input @bind="name"/>
+</label>
+<output>Preview: @name</output>
+@code {
+    private string name = "Ada";
+}

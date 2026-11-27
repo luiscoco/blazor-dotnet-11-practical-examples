@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+51,"Implement button click handlers using @onclick","@onclick binds a DOM click to a C# handler. Updating component state inside the handler schedules a UI refresh.",
+[new LessonStep("Click the booking button","The handler increments C# state."),new LessonStep("Fill the available capacity","The button disables when the model reaches its limit.")],
+[new SourceSnippet("Components/Home.razor",1,12,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Prompt 051</PageTitle>\n<h1>Implement button click handlers using @@onclick</h1>\n<p>Workshop seats booked: <strong>@count</strong> / 12</p>\n<button @onclick=\"Book\" disabled=\"@(count >= 12)\">Book a seat</button>\n<button @onclick=\"Reset\">Reset</button>\n@code {\n    private int count;\n    private void Book() => count++;\n    private void Reset() => count = 0;\n}"),new SourceSnippet("Program.cs",1,20,"using Example;\nusing Example.Components;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\nvar app = builder.Build();\nif (!app.Environment.IsDevelopment())\n{\n    app.UseExceptionHandler(\"/error\");\n    app.UseHsts();\n}\n\napp.UseAntiforgery();\napp.MapStaticAssets();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"healthy\", prompt = 51 }));\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\napp.Run();\npublic partial class Program\n{\n}"),new SourceSnippet("Example.csproj",1,10,"<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net11.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Example</RootNamespace>\n    <UserSecretsId>blazor-course-051</UserSecretsId>\n  </PropertyGroup>\n  <ItemGroup/>\n</Project>"),new SourceSnippet("global.json",1,6,"{\n  \"sdk\": {\n    \"version\": \"11.0.100\",\n    \"rollForward\": \"latestFeature\"\n  }\n}")]);
+}

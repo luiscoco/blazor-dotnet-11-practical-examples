@@ -1,0 +1,32 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 132</PageTitle>
+<h1>Import and execute JavaScript ES modules</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Read">Read browser language</button>
+<output>@language</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string language = "";
+    private async Task Read()
+    {
+        language = await (await Module()).InvokeAsync<string>("language");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

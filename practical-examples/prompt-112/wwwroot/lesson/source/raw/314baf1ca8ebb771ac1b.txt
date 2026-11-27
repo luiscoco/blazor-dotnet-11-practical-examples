@@ -1,0 +1,9 @@
+@namespace Browser
+@using Microsoft.AspNetCore.Components.Web
+<p>Renderer: @RendererInfo.Name · Browser: @OperatingSystem.IsBrowser()</p>
+<button @onclick="()=>generation++">Recreate browser child</button>
+<StampPanel/>
+<StampPanel @key="generation"/>
+@code {
+    private int generation;
+}

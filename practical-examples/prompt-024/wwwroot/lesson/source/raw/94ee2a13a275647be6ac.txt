@@ -1,0 +1,6 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 024</PageTitle>
+<h1>Demonstrate @@code and code-behind partial classes</h1>
+<p>Basket subtotal: @Total.ToString("C")</p>
+<button @onclick="Add">Add notebook</button>

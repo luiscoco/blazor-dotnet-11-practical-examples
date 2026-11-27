@@ -1,0 +1,31 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 049</PageTitle>
+<h1>Implement asynchronous resource cleanup with IAsyncDisposable</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="()=>mounted=!mounted">@(mounted?"Remove child and await cleanup":"Mount browser resource")</button>
+<button @onclick="Inspect">Inspect active browser resources</button>
+<p role="status">@status</p>@if(mounted){<AsyncClock/>}<p>Mount, inspect, remove, then inspect again. The module tracks real interval handles.</p>
+@code {
+    private bool mounted;
+    private string status = "No inspection yet";
+    private IJSObjectReference? module;
+    private async Task Inspect()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./resources.js");
+        status = "Active intervals: " + await module.InvokeAsync<int>("active");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+                await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

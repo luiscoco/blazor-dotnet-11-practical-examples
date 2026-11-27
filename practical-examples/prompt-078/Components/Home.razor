@@ -1,0 +1,16 @@
+@page "/"
+
+<PageTitle>Lesson 078</PageTitle>
+<h1>Compose page regions using SectionOutlet and SectionContent</h1>
+@layout MainLayout
+@using Microsoft.AspNetCore.Components.Sections
+<SectionContent SectionName="actions">
+    <button @onclick="()=>exports++">Export report</button>
+    <span>Exports requested: @exports</span>
+</SectionContent>
+<p>The action toolbar above is declared by this page but placed by the layout's SectionOutlet.</p>
+<button @onclick="()=>showDetails=!showDetails">Toggle page details</button>@if(showDetails){<article>Page-owned report details</article>}
+@code {
+    private int exports;
+    private bool showDetails;
+}

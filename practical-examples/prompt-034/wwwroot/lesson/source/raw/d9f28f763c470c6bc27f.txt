@@ -1,0 +1,5 @@
+<article>@ChildContent</article>
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}

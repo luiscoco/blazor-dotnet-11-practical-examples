@@ -1,0 +1,26 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 098</PageTitle>
+<h1>Implement radio selections using InputRadioGroup</h1>
+<EditForm Model="Model" FormName="lesson-98" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <InputRadioGroup @bind-Value="Model.Delivery">
+        <label>
+            <InputRadio Value="DeliveryMode.Onsite"/> Attend onsite</label>
+        <label>
+            <InputRadio Value="DeliveryMode.Online"/> Attend online</label>
+    </InputRadioGroup>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

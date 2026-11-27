@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 168</PageTitle>
+<h1>Virtualize large datasets using Virtualize&lt;TItem&gt;</h1>
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+<div style="height:420px;overflow:auto">
+    <Virtualize Items="items" Context="item">
+        <article @key="item.Id">
+            <strong>@item.Id</strong> @item.Text</article>
+    </Virtualize>
+</div>
+@code {
+    private record Item(int Id, string Text);
+    private List<Item> items = Enumerable.Range(1, 10000).Select(i => new Item(i, $"Workshop activity {i}")).ToList();
+}

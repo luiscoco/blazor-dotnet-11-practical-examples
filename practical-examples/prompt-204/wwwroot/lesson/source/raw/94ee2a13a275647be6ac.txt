@@ -1,0 +1,51 @@
+@page "/"
+
+<PageTitle>Lesson 204</PageTitle>
+<h1>Optimize published WebAssembly size using trimming</h1>
+<p>Run the same prime-counting workload in a development build and a published Release build. Record your measured durations; hardware and browser conditions affect the result.</p>
+<label>Upper bound <input type="number" min="1000" max="3000000" @bind="limit"/>
+</label>
+<button @onclick="Run" disabled="@busy">Measure actual CPU workload</button>
+<dl>
+    <dt>Execution location</dt>
+    <dd>@(OperatingSystem.IsBrowser()?"Browser WebAssembly":"Server")</dd>
+    <dt>Primes found</dt>
+    <dd>@count</dd>
+    <dt>Elapsed</dt>
+    <dd>@elapsed ms</dd>
+</dl>
+<p>This project enables trimming in published output. Compare the publish directory bytes and network transfer with the development build.</p>
+<ol>@foreach(var result in results){<li>@result</li>}</ol>
+@code {
+    private int limit = 200000, count;
+    private double elapsed;
+    private bool busy;
+    private List<string> results = [];
+    private async Task Run()
+    {
+        busy = true;
+        await Task.Yield();
+        var bound = Math.Clamp(limit, 1000, 3000000);
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var found = 0;
+        for (var candidate = 2; candidate <= bound; candidate++)
+        {
+            var prime = true;
+            for (var divisor = 2; divisor * divisor <= candidate; divisor++)
+                if (candidate % divisor == 0)
+                {
+                    prime = false;
+                    break;
+                }
+
+            if (prime)
+                found++;
+        }
+
+        watch.Stop();
+        count = found;
+        elapsed = watch.Elapsed.TotalMilliseconds;
+        results.Insert(0, $"{bound:N0} upper bound: {count:N0} primes in {elapsed:F2} ms");
+        busy = false;
+    }
+}

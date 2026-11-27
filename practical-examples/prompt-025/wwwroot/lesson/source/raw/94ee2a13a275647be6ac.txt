@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 025</PageTitle>
+<h1>Configure routes using the @@page directive</h1>
+<p>Order: @OrderId</p>
+<a href="/orders/42">Open order 42</a>
+@code {
+    [Parameter]
+    public int OrderId { get; set; } = 1;
+}

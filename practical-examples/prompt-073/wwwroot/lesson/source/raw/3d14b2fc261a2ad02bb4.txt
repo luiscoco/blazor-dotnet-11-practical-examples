@@ -1,0 +1,5 @@
+@inherits LayoutComponentBase
+<div class="responsive-frame">
+    <Sidebar/>
+    <section>@Body</section>
+</div>

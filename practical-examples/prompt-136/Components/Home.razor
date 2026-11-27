@@ -1,0 +1,51 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 136</PageTitle>
+<h1>Implement infinite-scroll detection using IntersectionObserver</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<div id="observed" class="panel" style="resize:both;overflow:auto;min-height:80px">Resize this panel</div>
+<output>@message</output>
+<div style="height:110vh">
+</div>
+<div id="sentinel">Load more sentinel</div>
+<ul>@foreach(var item in items){<li>@item</li>}</ul>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string message = "";
+    private List<string> items = [];
+    private DotNetObjectReference<Home>? reference;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            reference = DotNetObjectReference.Create(this);
+            await (await Module()).InvokeVoidAsync("observe", reference);
+        }
+    }
+
+    [JSInvokable]
+    public Task Changed(string value)
+    {
+        message = value;
+        items.Add($"Workshop {items.Count + 1}");
+        return InvokeAsync(StateHasChanged);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        reference?.Dispose();
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

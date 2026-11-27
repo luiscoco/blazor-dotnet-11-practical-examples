@@ -1,0 +1,20 @@
+@page "/permissions"
+@using Microsoft.AspNetCore.Components.Authorization
+<h1>Permissions</h1>
+<AuthorizeView>
+    <Authorized>
+        <p>Signed in as @context.User.Identity?.Name</p>
+    </Authorized>
+    <NotAuthorized>
+        <p>Sign in to view your workshop.</p>
+    </NotAuthorized>
+</AuthorizeView>
+<AuthorizeView Policy="Workshop.Manage">
+    <Authorized>
+        <p>Workshop administration available.</p>
+    </Authorized>
+    <NotAuthorized>
+        <p>Workshop management permission is required.</p>
+    </NotAuthorized>
+</AuthorizeView>
+<p>The backend enforces the same policy on /api/admin.</p>

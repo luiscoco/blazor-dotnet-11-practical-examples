@@ -1,0 +1,38 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 068</PageTitle>
+<h1>Prevent accidental navigation using NavigationLock</h1>
+@inject NavigationManager Nav
+<NavigationLock ConfirmExternalNavigation="dirty" OnBeforeInternalNavigation="Check"/>
+<label>Unsaved draft <textarea @bind="draft" @bind:event="oninput" @bind:after="Edited"/>
+</label>
+<button @onclick="Save">Save draft</button>
+<button @onclick="Navigate">Try internal navigation</button>
+<p role="status">@message</p>
+<p>Dirty state: @dirty</p>
+<p>After editing, navigation initiated through NavigationManager is blocked until you save. External navigation uses the browser's confirmation mechanism.</p>
+@code {
+    private string draft = "", message = "No unsaved changes";
+    private bool dirty;
+    private void Edited()
+    {
+        dirty = true;
+        message = "Draft is dirty";
+    }
+
+    private void Save()
+    {
+        dirty = false;
+        message = "Saved: navigation is now allowed";
+    }
+
+    private void Navigate() => Nav.NavigateTo("/other");
+    private void Check(LocationChangingContext context)
+    {
+        if (dirty)
+        {
+            context.PreventNavigation();
+            message = "NavigationLock prevented leaving the unsaved draft";
+        }
+    }
+}

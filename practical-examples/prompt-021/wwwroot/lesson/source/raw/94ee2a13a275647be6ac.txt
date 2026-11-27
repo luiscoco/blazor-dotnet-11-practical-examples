@@ -1,0 +1,12 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 021</PageTitle>
+<h1>Create Razor components combining HTML and C# expressions</h1>
+<h2>@workshop</h2>
+<p>@quantity tickets × @price.ToString("C") = @((quantity*price).ToString("C"))</p>
+<button @onclick="() => quantity++">Add ticket</button>
+@code {
+    private string workshop = "Razor in practice";
+    private int quantity = 2;
+    private decimal price = 39m;
+}

@@ -1,0 +1,1 @@
+Tenant membership must come from a trusted server-side membership store or your identity provider. Add the tenant_id claim only after verifying membership; the tenant API rejects users without it. Never derive tenant identity from a query-string or form field. Test two accounts with distinct trusted tenant_id claims and confirm their results differ.

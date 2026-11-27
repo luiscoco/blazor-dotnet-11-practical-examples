@@ -1,0 +1,13 @@
+@page "/"
+<PageTitle>Prompt 085</PageTitle>
+<h1>Create loading placeholders that work with streaming SSR</h1>
+@attribute [StreamRendering]
+@if(sessions is null){<p role="status" aria-busy="true">Loading the workshop schedule…</p>}else{<ul>@foreach(var s in sessions){<li>@s</li>}</ul>}
+@code {
+    private string[]? sessions;
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(1500);
+        sessions = ["Razor foundations", "Forms that validate", "Building secure APIs"];
+    }
+}

@@ -1,0 +1,8 @@
+@implements IDisposable
+@inject CartState Cart
+<output>Basket: @Cart.Seats seats · @((Cart.Seats*39m).ToString("C"))</output>
+@code {
+    protected override void OnInitialized() => Cart.Changed += Refresh;
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => Cart.Changed -= Refresh;
+}

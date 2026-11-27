@@ -1,0 +1,48 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 197</PageTitle>
+<h1>Configure Interactive Server connections using ConfigureConnection</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<label>Room <input @bind="room"/>
+</label>
+<button @onclick="Connect">Join room</button>
+<label>Message <input @bind="message"/>
+</label>
+<button @onclick="Send">Send</button>
+<p id="status" role="status">Disconnected</p>
+<ul id="messages">
+</ul>
+@code {
+    private string room = "workshop", message = "";
+    private IJSObjectReference? module;
+    private async Task Connect()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./chat.js");
+        await module.InvokeVoidAsync("connect", room);
+    }
+
+    private async Task Send()
+    {
+        if (module is not null)
+        {
+            await module.InvokeVoidAsync("send", room, message);
+            message = "";
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

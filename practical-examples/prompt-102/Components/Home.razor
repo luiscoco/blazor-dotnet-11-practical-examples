@@ -1,0 +1,31 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 102</PageTitle>
+<h1>Display validation errors using ValidationMessage and ValidationSummary</h1>
+<EditForm Model="Model" FormName="lesson-102" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <h2>All errors: ValidationSummary</h2>
+    <ValidationSummary/>
+    <h2>Field-specific errors: ValidationMessage</h2>
+    <label>Name <InputText @bind-Value="Model.Name"/>
+    </label>
+    <ValidationMessage For="()=>Model.Name"/>
+    <label>Email <InputText @bind-Value="Model.Email"/>
+    </label>
+    <ValidationMessage For="()=>Model.Email"/>
+    <label>Seats <InputNumber @bind-Value="Model.Seats"/>
+    </label>
+    <ValidationMessage For="()=>Model.Seats"/>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

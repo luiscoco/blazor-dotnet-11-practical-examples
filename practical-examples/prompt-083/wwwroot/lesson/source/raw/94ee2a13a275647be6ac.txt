@@ -1,0 +1,46 @@
+@page "/"
+<PageTitle>Prompt 083</PageTitle>
+<h1>Implement enhanced HTML form submissions</h1>
+<EditForm Model="Model" FormName="booking" OnValidSubmit="Save" Enhance>
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Full name <InputText @bind-Value="Model.Name"/>
+    </label>
+    <ValidationMessage For="() => Model.Name"/>
+    <label>Email <InputText @bind-Value="Model.Email"/>
+    </label>
+    <ValidationMessage For="() => Model.Email"/>
+    <label>Seats <InputNumber @bind-Value="Model.Seats"/>
+    </label>
+    <ValidationMessage For="() => Model.Seats"/>
+    <label>Start <InputDate @bind-Value="Model.Start"/>
+    </label>
+    <label>End <InputDate @bind-Value="Model.End"/>
+    </label>
+    <label>Track <InputSelect @bind-Value="Model.Track">
+            <option>Razor</option>
+            <option>Forms</option>
+            <option>APIs</option>
+        </InputSelect>
+    </label>
+    <label>Notes <InputTextArea @bind-Value="Model.Notes"/>
+    </label>
+    <InputRadioGroup @bind-Value="Model.Delivery">
+        <label>
+            <InputRadio Value="@("In person")"/> In person</label>
+        <label>
+            <InputRadio Value="@("Online")"/> Online</label>
+    </InputRadioGroup>
+    <label>
+        <InputCheckbox @bind-Value="Model.Accepted"/> Accept booking terms</label>
+    <button type="submit">Book workshop</button>
+</EditForm>
+<output role="status">@message</output>
+@code {
+    [SupplyParameterFromForm]
+    private Registration? Model { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+    private string message = "";
+    private void Save() => message = $"Booked {Model!.Seats} seat(s) for {Model.Name}.";
+}

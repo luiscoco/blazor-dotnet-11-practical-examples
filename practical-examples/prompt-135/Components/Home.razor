@@ -1,0 +1,46 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 135</PageTitle>
+<h1>Detect element resizing with ResizeObserver</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<div id="observed" class="panel" style="resize:both;overflow:auto;min-height:80px">Resize this panel</div>
+<output>@message</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string message = "";
+    private List<string> items = [];
+    private DotNetObjectReference<Home>? reference;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            reference = DotNetObjectReference.Create(this);
+            await (await Module()).InvokeVoidAsync("observe", reference);
+        }
+    }
+
+    [JSInvokable]
+    public Task Changed(string value)
+    {
+        message = value;
+        return InvokeAsync(StateHasChanged);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        reference?.Dispose();
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

@@ -1,0 +1,43 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 133</PageTitle>
+<h1>Invoke .NET methods from JavaScript</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Start">Invoke .NET from JavaScript</button>
+<output>@message</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string message = "";
+    private DotNetObjectReference<Home>? reference;
+    private async Task Start()
+    {
+        reference ??= DotNetObjectReference.Create(this);
+        await (await Module()).InvokeVoidAsync("notify", reference);
+    }
+
+    [JSInvokable]
+    public Task Receive(string value)
+    {
+        message = value;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        reference?.Dispose();
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

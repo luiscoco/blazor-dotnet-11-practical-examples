@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+123,"Implement parent-child state coordination","Parent-owned state flows to children as values; typed callbacks report requested changes. This keeps one authoritative value.",
+[new LessonStep("Request a change from either child","The parent accepts and sends the value to both children."),new LessonStep("Reset in the parent","Both parameter views update because state remains parent-owned.")],
+[new SourceSnippet("Components/Home.razor",1,24,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Lesson 123</PageTitle>\n<h1>Implement parent-child state coordination</h1>\n<section class=\"lab-evidence\">\n    <h2>Parent-owned state</h2>\n    <p>Seats: @seats \u00b7 Total: @((seats*39m).ToString(\"C\"))</p>\n    <button @onclick=\"()=>Change(0)\">Reset in parent</button>\n    <p>@last</p>\n</section>\n<div class=\"lab-columns\">\n    <QuantityEditor Label=\"Child A\" Value=\"seats\" ValueChanged=\"Change\"/>\n    <QuantityEditor Label=\"Child B\" Value=\"seats\" ValueChanged=\"Change\"/>\n</div>\n<p>Children request changes through callbacks. The parent owns, validates and redistributes the accepted value.</p>\n@code {\n    private int seats;\n    private string last = \"No child change\";\n    private void Change(int requested)\n    {\n        seats = Math.Clamp(requested, 0, 12);\n        last = $\"Parent accepted {seats} seats\";\n    }\n}"),new SourceSnippet("Components/QuantityEditor.razor",1,15,"<article>\n    <h2>@Label</h2>\n    <p>Received parameter: @Value</p>\n    <button @onclick=\"()=>ValueChanged.InvokeAsync(Value+1)\" disabled=\"@(Value>=12)\">Request one more</button>\n</article>\n@code {\n    [Parameter]\n    public string Label { get; set; } = \"\";\n\n    [Parameter]\n    public int Value { get; set; }\n\n    [Parameter]\n    public EventCallback<int> ValueChanged { get; set; }\n}")]);
+}

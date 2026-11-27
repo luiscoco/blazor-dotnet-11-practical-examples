@@ -1,0 +1,35 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<div class="lab-evidence">
+    <p>JavaScript-owned clock:</p>
+    <output @ref="clock">
+    </output>
+</div>
+@code {
+    private ElementReference clock;
+    private IJSObjectReference? module;
+    private string? id;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./resources.js");
+            id = await module.InvokeAsync<string>("attach", clock);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("detach", id);
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

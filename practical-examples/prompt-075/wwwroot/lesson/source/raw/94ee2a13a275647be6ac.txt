@@ -1,0 +1,21 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 075</PageTitle>
+<h1>Configure global styles, themes and CSS variables</h1>
+<label>Accent CSS variable <input type="color" @bind="accent"/>
+</label>
+<label>
+    <input type="checkbox" @bind="global"/> Use the root default instead</label>
+<section class="variable-demo" style="@(global?null:"--accent:"+accent)">
+    <h2>CSS variable consumer</h2>
+    <div class="lab-columns">
+        <article>Card border</article>
+        <article>Heading and badge</article>
+    </div>
+    <p>Effective declaration: @(global?"root --accent":"local --accent: "+accent)</p>
+</section>
+<p>One variable drives multiple selectors in the actual stylesheet.</p>
+@code {
+    private string accent = "#7356d1";
+    private bool global;
+}

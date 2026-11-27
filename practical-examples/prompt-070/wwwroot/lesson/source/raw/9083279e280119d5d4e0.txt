@@ -1,0 +1,9 @@
+@using System.Reflection
+<nav aria-label="Breadcrumb">
+    <a href="/">Catalog</a> / <span aria-current="page">@Label</span>
+</nav>
+@code {
+    [Parameter]
+    public Type PageType { get; set; } = default!;
+    private string Label => PageType.GetCustomAttribute<RouteLabelAttribute>()?.Text ?? PageType.Name;
+}

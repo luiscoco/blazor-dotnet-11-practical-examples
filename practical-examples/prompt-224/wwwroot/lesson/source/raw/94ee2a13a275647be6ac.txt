@@ -1,0 +1,25 @@
+@inject NavigationManager Nav
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 224</PageTitle>
+<h1>Localize a Blazor application using .resx resource files</h1>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<WorkshopStrings> Text
+    <label>Culture <select @bind="culture">
+            <option>en-US</option>
+            <option>es-ES</option>
+            <option>ar-EG</option>
+        </select>
+    </label>
+    <button @onclick="Apply">Apply culture</button>
+    <section dir="@(culture.StartsWith("ar")?"rtl":"ltr")">
+        <h2>@Text["Welcome"]</h2>
+        <p>@amount.ToString("C",selected)</p>
+        <p>@DateTime.Today.ToString("D",selected)</p>
+    </section>
+@code {
+    private string culture = CultureInfo.CurrentCulture.Name, welcome = "Welcome to the workshop";
+    private decimal amount = 1234.56m;
+    private CultureInfo selected => CultureInfo.GetCultureInfo(culture);
+
+    private void Apply() => Nav.NavigateTo("/culture/" + Uri.EscapeDataString(culture) + "", forceLoad: true);
+}

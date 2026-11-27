@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 113</PageTitle>
+<h1>Implement keyed dependency injection for interchangeable services</h1>
+<label>Base amount <input type="number" step="0.01" @bind="amount"/>
+</label>
+<PriceCard Amount="amount"/>
+<p>The two implementations are selected by registered keys, not by a conditional inside the pricing service.</p>
+@code {
+    private decimal amount = 100m;
+}

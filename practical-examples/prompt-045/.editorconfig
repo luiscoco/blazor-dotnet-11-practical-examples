@@ -1,0 +1,18 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,jsonc,js,mjs,cjs,css,html,yml,yaml,csproj,props,targets,config,resx,xaml,pubxml,slnx}]
+indent_size = 2
+
+[*.{cs,razor}]
+csharp_new_line_before_open_brace = all
+csharp_indent_block_contents = true
+csharp_indent_switch_labels = true
+csharp_space_after_comma = true

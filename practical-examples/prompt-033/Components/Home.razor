@@ -1,0 +1,23 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 033</PageTitle>
+<h1>Implement child-to-parent communication with EventCallback&lt;T&gt;</h1>
+<p>The child owns the editor. The parent receives a strongly typed request through EventCallback.</p>
+<SaveButton OnSave="Received"/>
+<section class="lab-evidence">
+    <h2>Parent received</h2>
+    <p>Callbacks: @received</p>@if(last is not null){<dl>
+        <dt>Name</dt>
+        <dd>@last.Name</dd>
+        <dt>Quantity</dt>
+        <dd>@last.Quantity</dd>
+    </dl>}else{<p>No child event received.</p>}</section>
+@code {
+    private int received;
+    private SaveRequest? last;
+    private void Received(SaveRequest value)
+    {
+        received++;
+        last = value;
+    }
+}

@@ -1,0 +1,24 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 041</PageTitle>
+<h1>Demonstrate OnInitialized and OnInitializedAsync</h1>
+<p>Initialization runs when this component instance is created. The trace records the synchronous and asynchronous hooks.</p>
+<button @onclick="()=>events++">Ordinary event: @events</button>
+<p>Instance: @instance</p>
+<p>Loaded sessions: @string.Join(", ",sessions)</p>
+<ol class="lab-log">@foreach(var entry in trace){<li>@entry</li>}</ol>
+<p>Clicking the button rerenders this instance but does not repeat initialization.</p>
+@code {
+    private Guid instance = Guid.NewGuid();
+    private int events;
+    private string[] sessions = [];
+    private List<string> trace = [];
+    protected override void OnInitialized() => trace.Add($"OnInitialized: {RendererInfo.Name} at {DateTimeOffset.UtcNow:O}");
+    protected override async Task OnInitializedAsync()
+    {
+        trace.Add("OnInitializedAsync: load started");
+        await Task.Delay(350);
+        sessions = ["Razor", "Forms", "APIs"];
+        trace.Add("OnInitializedAsync: load completed");
+    }
+}

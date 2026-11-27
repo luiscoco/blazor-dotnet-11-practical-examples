@@ -1,0 +1,9 @@
+@implements IDisposable
+@inject ToastService Toasts
+<section aria-live="polite">@foreach(var message in Toasts.Messages){<article @key="message.Id">@message.Text <button @onclick="() => Toasts.Remove(message.Id)" aria-label="Dismiss notification">Dismiss</button>
+    </article>}</section>
+@code {
+    protected override void OnInitialized() => Toasts.Changed += Refresh;
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => Toasts.Changed -= Refresh;
+}

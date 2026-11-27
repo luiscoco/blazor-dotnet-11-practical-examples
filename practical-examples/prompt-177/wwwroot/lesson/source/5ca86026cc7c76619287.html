@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Layout/NavMenu.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Layout/NavMenu.razor</h1><p>Prompt 177 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/5ca86026cc7c76619287.txt" download="NavMenu.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-k">@</span><span class="tok-n">implements</span><span class="tok-w"> </span><span class="tok-n">IDisposable</span>
+
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">NavigationManager</span><span class="tok-w"> </span><span class="tok-n">NavigationManager</span>
+
+<span class="tok-p">&lt;</span><span class="tok-nt">script</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;module&quot;</span> <span class="tok-na">src</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">Assets</span>[&quot;Components/Layout/NavMenu.razor.js&quot;]&quot;&gt;
+<span class="tok-p">&lt;/</span><span class="tok-nt">script</span><span class="tok-p">&gt;</span>
+
+<span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;top-row ps-3 navbar navbar-dark&quot;</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;container-fluid&quot;</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;navbar-brand&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;&quot;</span><span class="tok-p">&gt;</span>Example<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+<span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+
+<span class="tok-p">&lt;</span><span class="tok-nt">nav-menu</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;</span><span class="tok-nt">input</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;checkbox&quot;</span> <span class="tok-na">title</span><span class="tok-o">=</span><span class="tok-s">&quot;Navigation menu&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;navbar-toggler&quot;</span> <span class="tok-p">/&gt;</span>
+
+    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-scrollable&quot;</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">nav</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav flex-column&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;&quot;</span> <span class="tok-na">Match</span><span class="tok-o">=</span><span class="tok-s">&quot;NavLinkMatch.All&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-house-door-fill-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Home
+                <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;counter&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-plus-square-fill-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Counter
+                <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;weather&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-list-nested-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Weather
+                <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;auth&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-lock-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Auth Required
+                <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">AuthorizeView</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">Authorized</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-person-fill-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> <span class="tok-k">@</span><span class="tok-n">context</span><span class="tok-p">.</span><span class="tok-n">User</span><span class="tok-p">.</span><span class="tok-n">Identity</span><span class="tok-o">?.</span><span class="tok-n">Name</span>
+                        <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">form</span> <span class="tok-na">action</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Logout&quot;</span> <span class="tok-na">method</span><span class="tok-o">=</span><span class="tok-s">&quot;post&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;</span><span class="tok-nt">input</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;hidden&quot;</span> <span class="tok-na">name</span><span class="tok-o">=</span><span class="tok-s">&quot;ReturnUrl&quot;</span> <span class="tok-na">value</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">currentUrl</span>&quot; /&gt;
+                            <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span><span class="tok-p">&gt;</span>
+                                <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-arrow-bar-left-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                                <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Logout
+                            <span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;/</span><span class="tok-nt">form</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;/</span><span class="tok-nt">Authorized</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">NotAuthorized</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Register&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-person-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Register
+                        <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-item px-3&quot;</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">NavLink</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;nav-link&quot;</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Login&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;bi bi-person-badge-nav-menu&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> Login
+                        <span class="tok-p">&lt;/</span><span class="tok-nt">NavLink</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;/</span><span class="tok-nt">NotAuthorized</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">AuthorizeView</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">nav</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+<span class="tok-p">&lt;/</span><span class="tok-nt">nav-menu</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">currentUrl</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">OnInitialized</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">currentUrl</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">NavigationManager</span><span class="tok-p">.</span><span class="tok-n">ToBaseRelativePath</span><span class="tok-p">(</span><span class="tok-n">NavigationManager</span><span class="tok-p">.</span><span class="tok-n">Uri</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">NavigationManager</span><span class="tok-p">.</span><span class="tok-n">LocationChanged</span><span class="tok-w"> </span><span class="tok-o">+=</span><span class="tok-w"> </span><span class="tok-n">OnLocationChanged</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">OnLocationChanged</span><span class="tok-p">(</span><span class="tok-kt">object?</span><span class="tok-w"> </span><span class="tok-n">sender</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">LocationChangedEventArgs</span><span class="tok-w"> </span><span class="tok-n">e</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">currentUrl</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">NavigationManager</span><span class="tok-p">.</span><span class="tok-n">ToBaseRelativePath</span><span class="tok-p">(</span><span class="tok-n">e</span><span class="tok-p">.</span><span class="tok-n">Location</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">StateHasChanged</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">Dispose</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">NavigationManager</span><span class="tok-p">.</span><span class="tok-n">LocationChanged</span><span class="tok-w"> </span><span class="tok-o">-=</span><span class="tok-w"> </span><span class="tok-n">OnLocationChanged</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

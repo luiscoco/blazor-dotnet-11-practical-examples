@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Layout/ReconnectModal.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Layout/ReconnectModal.razor</h1><p>Prompt 269 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/d7070f29c2d1fe390120.txt" download="ReconnectModal.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-p">&lt;</span><span class="tok-nt">script</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;module&quot;</span> <span class="tok-na">src</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">Assets</span>[&quot;Components/Layout/ReconnectModal.razor.js&quot;]&quot;&gt;
+<span class="tok-p">&lt;/</span><span class="tok-nt">script</span><span class="tok-p">&gt;</span>
+
+<span class="tok-p">&lt;</span><span class="tok-nt">dialog</span> <span class="tok-na">id</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-modal&quot;</span> <span class="tok-na">data-nosnippet</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-container&quot;</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-rejoining-animation&quot;</span> <span class="tok-na">aria-hidden</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-first-attempt-visible&quot;</span><span class="tok-p">&gt;</span>
+            Rejoining the server...
+        <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-repeated-attempt-visible&quot;</span><span class="tok-p">&gt;</span>
+            Rejoin failed... trying again in <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">id</span><span class="tok-o">=</span><span class="tok-s">&quot;components-seconds-to-next-attempt&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span> seconds.
+        <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-failed-visible&quot;</span><span class="tok-p">&gt;</span>
+            Failed to rejoin.<span class="tok-p">&lt;</span><span class="tok-nt">br</span> <span class="tok-p">/&gt;</span>Please retry or reload the page.
+        <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">id</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-button&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-reconnect-failed-visible&quot;</span><span class="tok-p">&gt;</span>
+            Retry
+        <span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-pause-visible&quot;</span><span class="tok-p">&gt;</span>
+            The session has been paused by the server.
+        <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-resume-failed-visible&quot;</span><span class="tok-p">&gt;</span>
+            Failed to resume the session.<span class="tok-p">&lt;</span><span class="tok-nt">br</span> <span class="tok-p">/&gt;</span>Please retry or reload the page.
+        <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">id</span><span class="tok-o">=</span><span class="tok-s">&quot;components-resume-button&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;components-pause-visible components-resume-failed-visible&quot;</span><span class="tok-p">&gt;</span>
+            Resume
+        <span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+<span class="tok-p">&lt;/</span><span class="tok-nt">dialog</span><span class="tok-p">&gt;</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

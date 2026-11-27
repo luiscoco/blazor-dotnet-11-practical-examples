@@ -1,0 +1,24 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 123</PageTitle>
+<h1>Implement parent-child state coordination</h1>
+<section class="lab-evidence">
+    <h2>Parent-owned state</h2>
+    <p>Seats: @seats · Total: @((seats*39m).ToString("C"))</p>
+    <button @onclick="()=>Change(0)">Reset in parent</button>
+    <p>@last</p>
+</section>
+<div class="lab-columns">
+    <QuantityEditor Label="Child A" Value="seats" ValueChanged="Change"/>
+    <QuantityEditor Label="Child B" Value="seats" ValueChanged="Change"/>
+</div>
+<p>Children request changes through callbacks. The parent owns, validates and redistributes the accepted value.</p>
+@code {
+    private int seats;
+    private string last = "No child change";
+    private void Change(int requested)
+    {
+        seats = Math.Clamp(requested, 0, 12);
+        last = $"Parent accepted {seats} seats";
+    }
+}

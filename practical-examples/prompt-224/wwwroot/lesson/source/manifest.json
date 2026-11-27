@@ -1,0 +1,104 @@
+[
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "86af18c238e8359e0f4bfcc8cd59af27807a7ba6dc54518deb162ffb72b19d4c"
+  },
+  {
+    "file": "Components/App.razor",
+    "url": "4e3b12b04516a79b59a6.html",
+    "language": "Razor / C#",
+    "sha256": "c37555a18d4163a0e00ba6a24a8d887a61e78af804590a4ad45473f73e5231cc"
+  },
+  {
+    "file": "Components/Home.razor",
+    "url": "94ee2a13a275647be6ac.html",
+    "language": "Razor / C#",
+    "sha256": "61ac8ca92974f6d5627e87335d8f13742865b966161f55e54b0dbc70ce167b25"
+  },
+  {
+    "file": "Components/Routes.razor",
+    "url": "20a10b3bc34e44bf0647.html",
+    "language": "Razor / C#",
+    "sha256": "14137f630bd5660ee855f5b19cfe6edfd4e145a17208b1f1195d3a35e0821627"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "3af5896024b7e0aa7754eaec4dda2d4cae2d2d51d6be2ad1b6f0ede02a47c052"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Program.cs",
+    "url": "0b69b473fe937040615d.html",
+    "language": "C#",
+    "sha256": "2919df11695098accf9ac000a8d3ba1d2396d0c43aec305b5b93a1584ca8c301"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "ece753a6652f6dffab806d1e49344282a2d818a6aa55953ae168ecea26ccafa3"
+  },
+  {
+    "file": "Resources/WorkshopStrings.ar-EG.resx",
+    "url": "08a77112cf305c12c705.html",
+    "language": "Resource XML",
+    "sha256": "6bc2c1633f03d8aa8b9f326a290c770ecd47329f7caa255d4e1dd7859fa79da5"
+  },
+  {
+    "file": "Resources/WorkshopStrings.es-ES.resx",
+    "url": "ba6bbb955ec6a30edadd.html",
+    "language": "Resource XML",
+    "sha256": "0b26a923b9f8606238410cef10115c1f1ad32daa778a0ff0c40959abcfea6239"
+  },
+  {
+    "file": "Resources/WorkshopStrings.resx",
+    "url": "88842615c4ad56ae17a7.html",
+    "language": "Resource XML",
+    "sha256": "6a88b7935078e746c91d575bf56973149258434ac92e40a6f6866308d04f9230"
+  },
+  {
+    "file": "WorkshopStrings.cs",
+    "url": "4c5a100aa06055344c00.html",
+    "language": "C#",
+    "sha256": "618e4b179321ab5c1641f631ab72f47c1c97d66406c0d6b98e96576902d7b92c"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "e50977a1d2f3e6ac37d219f78dc3c1c752369e6a17033c62de513953dfbfee39"
+  }
+]

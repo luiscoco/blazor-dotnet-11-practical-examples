@@ -1,0 +1,23 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 097</PageTitle>
+<h1>Implement checkboxes using InputCheckbox</h1>
+<EditForm Model="Model" FormName="lesson-97" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>
+        <InputCheckbox @bind-Value="Model.Confirmed"/> Confirm the local demo data is correct</label>
+    <ValidationMessage For="()=>Model.Confirmed"/>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 069</PageTitle>
+<h1>Implement hash-fragment navigation with GetUriWithFragment</h1>
+@inject NavigationManager Nav
+<a href="@Nav.GetUriWithFragment("details")">Jump to details</a>
+<div style="min-height:110vh">Workshop introduction</div>
+<section id="details" tabindex="-1">
+    <h2>Details</h2>
+    <p>Bring a laptop with the .NET SDK installed.</p>
+</section>

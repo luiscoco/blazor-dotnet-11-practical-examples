@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 211</PageTitle>
+<h1>Create component unit tests using bUnit</h1>
+<section class="lab-evidence">
+    <h2>Render a component with bUnit</h2>
+    <p>A real test host instantiates BookingCounter without a running browser.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<BookingCounter Capacity="3"/>
+<BookingForm/>

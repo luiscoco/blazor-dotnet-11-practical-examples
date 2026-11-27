@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 055</PageTitle>
+<h1>Implement custom binding with @@bind:get and @@bind:set</h1>
+<label>Badge name <input @bind:get="name" @bind:set="Normalize" @bind:event="oninput"/>
+</label>
+<output>Preview: @name</output>
+@code {
+    private string name = "Ada";
+    private void Normalize(string value) => name = value.ToUpperInvariant();
+}

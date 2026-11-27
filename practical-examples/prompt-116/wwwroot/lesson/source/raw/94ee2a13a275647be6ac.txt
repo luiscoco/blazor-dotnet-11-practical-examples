@@ -1,0 +1,8 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 116</PageTitle>
+<h1>Implement environment-specific configuration and behavior</h1>
+@inject IWebHostEnvironment Environment
+@inject IConfiguration Config
+<p>Environment: @Environment.EnvironmentName</p>
+<p>Banner: @Config["Banner"]</p>

@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 215</PageTitle>
+<h1>Mock HTTP dependencies in component tests</h1>
+<section class="lab-evidence">
+    <h2>Run the HTTP dependency tests</h2>
+    <p>The isolated test supplies a controlled HTTP dependency; the app itself uses its real API.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<BookingCounter Capacity="3"/>
+<BookingForm/>

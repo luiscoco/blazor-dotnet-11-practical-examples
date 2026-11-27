@@ -1,0 +1,27 @@
+<section class="lab-evidence">
+    <h2>@badge</h2>
+    <p>Parameter updates: @updates</p>
+    <ol class="lab-log">@foreach(var entry in trace.TakeLast(8)){<li>@entry</li>}</ol>
+</section>
+@code {
+    [Parameter]
+    public string Name { get; set; } = "";
+
+    private string badge = "";
+    private int updates;
+    private List<string> trace = [];
+    protected override void OnParametersSet()
+    {
+        updates++;
+        badge = Name.Trim().ToUpperInvariant();
+        trace.Add($"OnParametersSet: Name={Name}");
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var current = Name;
+        trace.Add($"OnParametersSetAsync started: {current}");
+        await Task.Yield();
+        trace.Add($"OnParametersSetAsync completed: {current}");
+    }
+}

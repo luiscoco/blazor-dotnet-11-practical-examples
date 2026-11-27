@@ -1,0 +1,13 @@
+@page "/"
+<PageTitle>SignalR authentication refresh</PageTitle>
+<h1>Refresh authentication on an existing SignalR connection</h1>
+<p>This application hosts the authenticated /workshop hub. The included .NET client exercises RefreshAuthenticationAsync against a real OIDC authority.</p>
+<ol>
+    <li>Configure Identity:Authority and Identity:Audience on the server.</li>
+    <li>Obtain two valid access tokens for the same user from your real identity provider.</li>
+    <li>Set WORKSHOP_ACCESS_TOKEN and WORKSHOP_REFRESHED_TOKEN in the client environment.</li>
+    <li>Run the client below and press Enter to refresh authentication without rebuilding the connection.</li>
+</ol>
+<Course.Learning.CodeBlock Code="@("dotnet run --project RefreshClient/RefreshClient.csproj")" Language="powershell" />
+<p>The server enables authentication refresh and closes connections when authentication expires.</p>
+<a href="/health">Check server readiness</a>

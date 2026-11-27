@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Layout/ReconnectModal.razor.css</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Layout/ReconnectModal.razor.css</h1><p>Prompt 184 · CSS · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/d99a42d29a563eab25e9.txt" download="ReconnectModal.razor.css">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-css"><span class="tok-p">.</span><span class="tok-nc">components-reconnect-first-attempt-visible</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">components-reconnect-repeated-attempt-visible</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">components-reconnect-failed-visible</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">components-pause-visible</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">components-resume-failed-visible</span><span class="tok-o">,</span>
+<span class="tok-p">.</span><span class="tok-nc">components-rejoining-animation</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">none</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-show</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-first-attempt-visible</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-show</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">components-rejoining-animation</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-paused</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">components-pause-visible</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-resume-failed</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">components-resume-failed-visible</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-retrying</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-retrying</span>
+<span class="tok-w">  </span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-repeated-attempt-visible</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-retrying</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">components-rejoining-animation</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-failed</span><span class="tok-o">,</span>
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-failed</span><span class="tok-w"> </span><span class="tok-p">.</span><span class="tok-nc">components-reconnect-failed-visible</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">block</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">white</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">20</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">margin</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">20</span><span class="tok-kt">vh</span><span class="tok-w"> </span><span class="tok-kc">auto</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">padding</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">2</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border-radius</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">box-shadow</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-w"> </span><span class="tok-mi">3</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-mi">6</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-mi">2</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.3</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">transition</span><span class="tok-p">:</span>
+<span class="tok-w">    </span><span class="tok-k">display</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-n">allow-discrete</span><span class="tok-p">,</span>
+<span class="tok-w">    </span><span class="tok-kc">overlay</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-n">allow-discrete</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">animation</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">components-reconnect-modal-fadeOutOpacity</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-kc">both</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-err">&amp;[open]</span><span class="tok-w"> </span><span class="tok-err">{</span>
+<span class="tok-w">    </span><span class="tok-k">animation</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-n">components-reconnect-modal-slideUp</span><span class="tok-w"> </span><span class="tok-mf">1.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-nb">cubic-bezier</span><span class="tok-p">(</span><span class="tok-mf">0.05</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.89</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.25</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">1.02</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-mf">0.3</span><span class="tok-kt">s</span><span class="tok-p">,</span>
+<span class="tok-w">      </span><span class="tok-n">components-reconnect-modal-fadeInOpacity</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-kc">ease-in-out</span><span class="tok-w"> </span><span class="tok-mf">0.3</span><span class="tok-kt">s</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">animation-fill-mode</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">both</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-err">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-p">::</span><span class="tok-nd">backdrop</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">rgba</span><span class="tok-p">(</span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.4</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-k">animation</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">components-reconnect-modal-fadeInOpacity</span><span class="tok-w"> </span><span class="tok-mf">0.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-kc">ease-in-out</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">keyframes</span><span class="tok-w"> </span><span class="tok-nt">components-reconnect-modal-slideUp</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-nt">0</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">transform</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">translateY</span><span class="tok-p">(</span><span class="tok-mi">30</span><span class="tok-kt">px</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-nb">scale</span><span class="tok-p">(</span><span class="tok-mf">0.95</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-nt">100</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">transform</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nb">translateY</span><span class="tok-p">(</span><span class="tok-mi">0</span><span class="tok-p">);</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">keyframes</span><span class="tok-w"> </span><span class="tok-nt">components-reconnect-modal-fadeInOpacity</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-nt">0</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-nt">100</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">keyframes</span><span class="tok-w"> </span><span class="tok-nt">components-reconnect-modal-fadeOutOpacity</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-nt">0</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-nt">100</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">components-reconnect-container</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">display</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">flex</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">flex-direction</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">column</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">align-items</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">center</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">gap</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-kt">rem</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-w"> </span><span class="tok-nt">p</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">margin</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">text-align</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">center</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-w"> </span><span class="tok-nt">button</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">border</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mh">#6b9ed2</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">white</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">padding</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">4</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-mi">24</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border-radius</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">4</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-w"> </span><span class="tok-nt">button</span><span class="tok-p">:</span><span class="tok-nd">hover</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mh">#3b6ea2</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">#</span><span class="tok-nn">components-reconnect-modal</span><span class="tok-w"> </span><span class="tok-nt">button</span><span class="tok-p">:</span><span class="tok-nd">active</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">background-color</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mh">#6b9ed2</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">components-rejoining-animation</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">relative</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">80</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">80</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">components-rejoining-animation</span><span class="tok-w"> </span><span class="tok-nt">div</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">position</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-kc">absolute</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">3</span><span class="tok-kt">px</span><span class="tok-w"> </span><span class="tok-kc">solid</span><span class="tok-w"> </span><span class="tok-mh">#0087ff</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">border-radius</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">50</span><span class="tok-kt">%</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-k">animation</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">components-rejoining-animation</span><span class="tok-w"> </span><span class="tok-mf">1.5</span><span class="tok-kt">s</span><span class="tok-w"> </span><span class="tok-nb">cubic-bezier</span><span class="tok-p">(</span><span class="tok-mi">0</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.2</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mf">0.8</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-kc">infinite</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">.</span><span class="tok-nc">components-rejoining-animation</span><span class="tok-w"> </span><span class="tok-nt">div</span><span class="tok-p">:</span><span class="tok-nd">nth-child</span><span class="tok-o">(</span><span class="tok-nt">2</span><span class="tok-o">)</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-k">animation-delay</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mf">-0.5</span><span class="tok-kt">s</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+
+<span class="tok-p">@</span><span class="tok-k">keyframes</span><span class="tok-w"> </span><span class="tok-nt">components-rejoining-animation</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">  </span><span class="tok-nt">0</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">40</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">40</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-nt">4</span><span class="tok-p">.</span><span class="tok-nc">9</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">40</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">40</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-nt">5</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">40</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">40</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">1</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+
+<span class="tok-w">  </span><span class="tok-nt">100</span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">top</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">left</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">width</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">80</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">height</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">80</span><span class="tok-kt">px</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">opacity</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">;</span>
+<span class="tok-w">  </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

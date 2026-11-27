@@ -1,0 +1,14 @@
+@page "/"
+@inject Microsoft.AspNetCore.Components.WebAssembly.Services.LazyAssemblyLoader Loader
+<h1>Lazy report module</h1>
+<button @onclick="Load">Load report assembly</button>
+<output>@summary</output>
+@code {
+    private string summary = "Not loaded";
+    private async Task Load()
+    {
+        var assemblies = await Loader.LoadAssembliesAsync(["Reports.dll"]);
+        var type = assemblies.Single(x => x.GetName().Name == "Reports").GetType("Reports.Report")!;
+        summary = (string)type.GetMethod("Summary")!.Invoke(null, null)!;
+    }
+}

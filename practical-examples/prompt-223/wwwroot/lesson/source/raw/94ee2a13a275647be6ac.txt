@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 223</PageTitle>
+<h1>Manage focus using FocusOnNavigate and element references</h1>
+<a href="/details">Navigate to details</a>
+<label>Attendee name <input @ref="field"/>
+</label>
+<button @onclick="() => field.FocusAsync()">Focus attendee</button>
+@code {
+    private ElementReference field;
+}

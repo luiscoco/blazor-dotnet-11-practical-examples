@@ -1,0 +1,104 @@
+[
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "86af18c238e8359e0f4bfcc8cd59af27807a7ba6dc54518deb162ffb72b19d4c"
+  },
+  {
+    "file": "Components/App.razor",
+    "url": "4e3b12b04516a79b59a6.html",
+    "language": "Razor / C#",
+    "sha256": "229de1bf9e77c5a4a60a7fbf14f8318284662c101564862debcdcd669ccc8f67"
+  },
+  {
+    "file": "Components/Home.razor",
+    "url": "94ee2a13a275647be6ac.html",
+    "language": "Razor / C#",
+    "sha256": "7e7a6034f8989657a1fd0b6be6a13189d44655e20f8997ff62984f3898dbede5"
+  },
+  {
+    "file": "Components/Routes.razor",
+    "url": "20a10b3bc34e44bf0647.html",
+    "language": "Razor / C#",
+    "sha256": "14137f630bd5660ee855f5b19cfe6edfd4e145a17208b1f1195d3a35e0821627"
+  },
+  {
+    "file": "Deploy.ps1",
+    "url": "c6cec002d196aefe5ded.html",
+    "language": "PowerShell",
+    "sha256": "4a2b12b50cd7c01fca0d0aea4e225910efaac85eb2a7aaa0e7bb9a7475de317d"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "575d4716574e27f6fb33c9236fc31ec932a39fdc273f053c974b02ad774ceed1"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Program.cs",
+    "url": "0b69b473fe937040615d.html",
+    "language": "C#",
+    "sha256": "81b38758ae9e5e47f70b0295cda53ce07230fcc0dfc1f5b4ec265dbb3f084c75"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "9921c74b7919bb3a2671cdfb4f9ce0c306bc9903f258f83403bc0cb054a36523"
+  },
+  {
+    "file": "staticwebapp.config.json",
+    "url": "36c673ef3d1b554f9b1c.html",
+    "language": "JSON",
+    "sha256": "eba45a4c612c19ef3268659d3d9d13395ef7506013313f0589797501bb85eda4"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "e50977a1d2f3e6ac37d219f78dc3c1c752369e6a17033c62de513953dfbfee39"
+  },
+  {
+    "file": "wwwroot/hosting.js",
+    "url": "e5157fdbfa3c91da609f.html",
+    "language": "JavaScript",
+    "sha256": "677d60a9d41de2bd3e8184c4e7ae8056920f03e8aa5866740508b4e5d0c186b4"
+  },
+  {
+    "file": "wwwroot/index.html",
+    "url": "9f25fb37fc2ad6306023.html",
+    "language": "HTML",
+    "sha256": "65f7906cd7b5f68f9f289fd09acf000529d24a8e59234ec0128ddaf7c693887e"
+  }
+]

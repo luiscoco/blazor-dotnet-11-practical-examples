@@ -1,0 +1,7 @@
+<p>Renderer: @RendererInfo.Name · Browser: @OperatingSystem.IsBrowser()</p>
+<button @onclick="()=>generation++">Recreate server child</button>
+<LifetimePanel/>
+<LifetimePanel @key="generation"/>
+@code {
+    private int generation;
+}

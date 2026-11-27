@@ -1,0 +1,48 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 191</PageTitle>
+<h1>Build a real-time chat application using ASP.NET Core SignalR</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<label>Room <input @bind="room"/>
+</label>
+<button @onclick="Connect">Join room</button>
+<label>Message <input @bind="message"/>
+</label>
+<button @onclick="Send">Send</button>
+<p id="status" role="status">Disconnected</p>
+<ul id="messages">
+</ul>
+@code {
+    private string room = "workshop", message = "";
+    private IJSObjectReference? module;
+    private async Task Connect()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./chat.js");
+        await module.InvokeVoidAsync("connect", room);
+    }
+
+    private async Task Send()
+    {
+        if (module is not null)
+        {
+            await module.InvokeVoidAsync("send", room, message);
+            message = "";
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

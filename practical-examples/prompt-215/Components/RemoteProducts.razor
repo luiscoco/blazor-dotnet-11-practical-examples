@@ -1,0 +1,10 @@
+@inject HttpClient Http
+<p role="status">@status</p>
+@code {
+    private string status = "Loading catalog";
+    protected override async Task OnInitializedAsync()
+    {
+        using var response = await Http.GetAsync("products");
+        status = response.IsSuccessStatusCode ? "Catalog loaded" : "Catalog unavailable";
+    }
+}

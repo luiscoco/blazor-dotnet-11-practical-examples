@@ -1,0 +1,20 @@
+@page "/"
+<PageTitle>Prompt 011</PageTitle>
+<h1>Implement a page using static server-side rendering (SSR)</h1>
+<p>Published workshop timetable, rendered on the server.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Session</th>
+            <th>Starts</th>
+        </tr>
+    </thead>
+    <tbody>@foreach(var s in sessions){<tr>
+            <td>@s.Name</td>
+            <td>@s.Time</td>
+        </tr>}</tbody>
+</table>
+<p>Rendered at @DateTimeOffset.UtcNow.ToString("O")</p>
+@code {
+    private (string Name, string Time)[] sessions = [("Razor basics", "09:00"), ("Forms", "11:00"), ("APIs", "14:00")];
+}

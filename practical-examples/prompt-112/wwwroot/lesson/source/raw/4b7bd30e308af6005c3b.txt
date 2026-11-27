@@ -1,0 +1,14 @@
+@namespace Browser
+@inject SingletonStamp Singleton
+@inject ScopedStamp Scoped
+@inject TransientStamp Transient
+<article>
+    <dl>
+        <dt>Singleton</dt>
+        <dd>@Singleton.Id</dd>
+        <dt>Scoped</dt>
+        <dd>@Scoped.Id</dd>
+        <dt>Transient</dt>
+        <dd>@Transient.Id</dd>
+    </dl>
+</article>

@@ -1,0 +1,1 @@
+The WebAssembly runtime IConfiguration reads browser-visible configuration. Never put secrets here. Configure API endpoints through the Gateway runtime environment configuration documented for .NET 11.

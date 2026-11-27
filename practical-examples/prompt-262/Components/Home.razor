@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 262</PageTitle>
+<h1>Create a conversational UI using the experimental Blazor Components.AI package</h1>
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
+@inject IChatClient Chat
+<ChatPage Agent="agent" Placeholder="Ask about a Blazor workshop…"/>
+@code {
+    private UIAgent agent = default!;
+    protected override void OnInitialized() => agent = new UIAgent(Chat);
+    public void Dispose() => agent.Dispose();
+}

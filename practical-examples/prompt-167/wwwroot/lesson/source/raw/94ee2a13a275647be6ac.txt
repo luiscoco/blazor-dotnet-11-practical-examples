@@ -1,0 +1,51 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 167</PageTitle>
+<h1>Connect QuickGrid to an EF Core IQueryable data source</h1>
+@implements IAsyncDisposable
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<CatalogDb> Factory
+@using Microsoft.AspNetCore.Components.QuickGrid
+    <label>Search products <input @bind="query" @bind:event="oninput"/>
+    </label>
+    <QuickGrid Items="Filtered" Pagination="pagination">
+        <PropertyColumn Property="p => p.Id" Sortable="true"/>
+        <PropertyColumn Property="p => p.Name" Sortable="true"/>
+        <PropertyColumn Property="p => p.Price" Sortable="true" Format="C"/>
+        <TemplateColumn Title="Action" Context="p">
+            <button @onclick="() => Select(p)">Select @p.Name</button>
+        </TemplateColumn>
+    </QuickGrid>
+    <Paginator State="pagination"/>
+    <output>Selected: @selected?.Name</output>
+@code {
+    private Product? selected;
+    private string query = "";
+    private PaginationState pagination = new()
+    {
+        ItemsPerPage = 5
+    };
+    private CatalogDb db = default!;
+    private IQueryable<Product> products => db.Products;
+
+    protected override async Task OnInitializedAsync()
+    {
+        db = await Factory.CreateDbContextAsync();
+        await db.Database.EnsureCreatedAsync();
+        if (!await db.Products.AnyAsync())
+        {
+            db.Products.AddRange(Enumerable.Range(1, 30).Select(i => new Product { Name = $"Product {i}", Price = i * 3m }));
+            await db.SaveChangesAsync();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (db is not null)
+            await db.DisposeAsync();
+    }
+
+    private IQueryable<Product> Filtered => products.Where(x => x.Name.Contains(query));
+
+    private void Select(Product p) => selected = p;
+}

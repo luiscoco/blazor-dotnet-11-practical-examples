@@ -1,0 +1,28 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 227</PageTitle>
+<h1>Create a right-to-left layout for multilingual applications</h1>
+<label>Culture <select @bind="culture">
+        <option>en-US</option>
+        <option>es-ES</option>
+        <option>ar-EG</option>
+    </select>
+</label>
+<button @onclick="Apply">Apply culture</button>
+<section dir="@(culture.StartsWith("ar")?"rtl":"ltr")">
+    <h2>@welcome</h2>
+    <p>@amount.ToString("C",selected)</p>
+    <p>@DateTime.Today.ToString("D",selected)</p>
+</section>
+@code {
+    private string culture = "en-US", welcome = "Welcome to the workshop";
+    private decimal amount = 1234.56m;
+    private CultureInfo selected => CultureInfo.GetCultureInfo(culture);
+
+    private void Apply()
+    {
+        CultureInfo.CurrentCulture = selected;
+        CultureInfo.CurrentUICulture = selected;
+        welcome = culture.StartsWith("es") ? "Bienvenido al taller" : culture.StartsWith("ar") ? "مرحباً بكم في الورشة" : "Welcome to the workshop";
+    }
+}

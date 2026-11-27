@@ -1,0 +1,14 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 220</PageTitle>
+<h1>Configure build verification, analyzers and test coverage in CI</h1>
+<section class="lab-evidence">
+    <h2>Run the build and test workflow commands</h2>
+    <p>The included CI workflow runs analyzers, tests, and coverage collection.</p>
+    <p>Exercise the components below, then run the test project from this application folder.</p>
+    <Course.Learning.CodeBlock Code="@("dotnet test Tests/Tests.csproj")" Language="powershell" />
+    <p>Test execution is reported by the test runner; these controls do not claim that a test has passed.</p>
+</section>
+
+<BookingCounter Capacity="3"/>
+<BookingForm/>

@@ -1,0 +1,16 @@
+<article>
+    <h2>Child editor</h2>
+    <label>Name <input @bind="name"/>
+    </label>
+    <label>Quantity <input type="number" @bind="quantity" min="1" max="12"/>
+    </label>
+    <button @onclick="Send">Send request to parent</button>
+</article>
+@code {
+    [Parameter]
+    public EventCallback<SaveRequest> OnSave { get; set; }
+
+    private string name = "Workshop";
+    private int quantity = 2;
+    private Task Send() => OnSave.InvokeAsync(new SaveRequest(name, quantity));
+}

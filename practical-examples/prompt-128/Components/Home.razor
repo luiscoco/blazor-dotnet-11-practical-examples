@@ -1,0 +1,10 @@
+@page "/"
+<PageTitle>Prompt 128</PageTitle>
+<h1>Persist static SSR state with [SupplyParameterFromSession]</h1>
+<p>Session cart: @(CartId??"No cart created")</p>
+<a href="/cart/new">Create a new session cart</a>
+<a href="/">Reload</a>
+@code {
+    [SupplyParameterFromSession(Name = "cart")]
+    public string? CartId { get; set; }
+}

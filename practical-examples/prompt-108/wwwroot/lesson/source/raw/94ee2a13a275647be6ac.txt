@@ -1,0 +1,61 @@
+@page "/"
+
+<PageTitle>Lesson 108</PageTitle>
+<h1>Demonstrate .NET 11 client-side validation for static SSR forms</h1>
+@inject SubmissionCounter Counter
+<p>Compare identical static SSR forms. The second opts out of browser validation, so invalid values reach server validation.</p>
+<div class="lab-columns">
+    <section>
+        <h2>Client and server validation</h2>
+        <EditForm Model="ClientModel" FormName="client" OnValidSubmit="AcceptClient" OnInvalidSubmit="Reject">
+            <DataAnnotationsValidator/>
+            <label>Email <InputText @bind-Value="ClientModel!.Email"/>
+            </label>
+            <ValidationSummary/>
+            <button type="submit">Validate before posting</button>
+        </EditForm>
+    </section>
+    <section>
+        <h2>Server-only validation</h2>
+        <EditForm Model="ServerModel" FormName="server" OnValidSubmit="AcceptServer" OnInvalidSubmit="Reject">
+            <DataAnnotationsValidator DisableClientValidation="true"/>
+            <label>Email <InputText @bind-Value="ServerModel!.Email"/>
+            </label>
+            <ValidationSummary/>
+            <button type="submit">Post for server validation</button>
+        </EditForm>
+    </section>
+</div>
+<section class="lab-evidence">
+    <p>Accepted server submissions since process start: @Counter.Accepted</p>
+    <p role="status">@message</p>
+</section>
+<p>Both inputs intentionally use the text input type. The model's EmailAddress rule, not native input type=email validation, supplies the validation requirement.</p>
+@code {
+    [SupplyParameterFromForm(FormName = "client")]
+    private Registration? ClientModel { get; set; }
+
+    [SupplyParameterFromForm(FormName = "server")]
+    private Registration? ServerModel { get; set; }
+
+    protected override void OnInitialized()
+    {
+        ClientModel ??= new();
+        ServerModel ??= new();
+    }
+
+    private string message = "No form action handled on this request";
+    private void AcceptClient()
+    {
+        Counter.Add();
+        message = "The server accepted the client-validated form";
+    }
+
+    private void AcceptServer()
+    {
+        Counter.Add();
+        message = "The server accepted the server-only form";
+    }
+
+    private void Reject() => message = "The server rejected the posted model";
+}

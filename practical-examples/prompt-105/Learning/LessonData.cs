@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+105,"Create cross-field validation for dependent properties","Cross-field validation compares related properties and associates the resulting error with the dependent field.",
+[new LessonStep("Enter two different demo values and submit","IValidatableObject rejects the mismatch."),new LessonStep("Enter matching values of at least eight characters","The dependent-field rule accepts the pair.")],
+[new SourceSnippet("Components/Home.razor",1,25,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Lesson 105</PageTitle>\n<h1>Create cross-field validation for dependent properties</h1>\n<EditForm Model=\"Model\" FormName=\"lesson-105\" OnValidSubmit=\"Save\">\n    <DataAnnotationsValidator/>\n    <ValidationSummary/>\n    <label>Password <InputText type=\"password\" @bind-Value=\"Model.Password\"/>\n    </label>\n    <label>Confirm password <InputText type=\"password\" @bind-Value=\"Model.Confirm\"/>\n    </label>\n    <ValidationMessage For=\"()=>Model.Confirm\"/>\n    <button type=\"submit\">Submit this model</button>\n</EditForm>\n<section class=\"lab-evidence\">\n    <h2>Bound model</h2>\n    <p>Match: @(Model.Password==Model.Confirm)</p>\n    <p role=\"status\">@message</p>\n</section>\n@code {\n    private Registration Model { get; set; } = new();\n\n    private string message = \"Not submitted\";\n    private void Save() => message = \"The matching demo values passed validation\";\n}"),new SourceSnippet("Registration.cs",1,17,"using System.ComponentModel.DataAnnotations;\n\nnamespace Example;\npublic class Registration : IValidatableObject\n{\n    [Required, MinLength(8)]\n    public string Password { get; set; } = \"\";\n\n    [Required]\n    public string Confirm { get; set; } = \"\";\n\n    public IEnumerable<ValidationResult> Validate(ValidationContext c)\n    {\n        if (Password != Confirm)\n            yield return new(\"The two values must match.\", [nameof(Confirm)]);\n    }\n}")]);
+}

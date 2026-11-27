@@ -1,0 +1,12 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 023</PageTitle>
+<h1>Render collections using @@foreach and @@for</h1>
+<h2>Shopping basket</h2>
+<ul>@foreach(var item in products){<li>@item</li>}</ul>
+<h2>Seat numbers</h2>@for(int i=1;i<=seats;i++){<span class="panel">@i</span>}<label>Seats <input type="number" @bind="seats" min="0" max="20"/>
+</label>
+@code {
+    private string[] products = ["Notebook", "Workshop ticket", "Coffee"];
+    private int seats = 3;
+}

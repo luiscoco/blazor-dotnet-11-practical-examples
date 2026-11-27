@@ -1,0 +1,39 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 138</PageTitle>
+<h1>Access browser geolocation with user permission</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Locate">Find nearby workshop location</button>
+<output>@position</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string position = "";
+    private async Task Locate()
+    {
+        try
+        {
+            position = await (await Module()).InvokeAsync<string>("locate");
+        }
+        catch (JSException ex)
+        {
+            position = ex.Message;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

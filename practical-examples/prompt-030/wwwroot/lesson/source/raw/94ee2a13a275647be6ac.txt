@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 030</PageTitle>
+<h1>Demonstrate @@key, @@ref, and Razor render fragments</h1>
+<label>Attendee <input @ref="nameInput"/>
+</label>
+<button @onclick="Focus">Focus attendee</button>@greeting <button @onclick="Reverse">Reverse</button>
+<ul>@foreach(var person in people){<li @key="person">
+        <span>Stable identity: @person</span>
+        <label>Editable draft <input value="@person"/>
+        </label>
+    </li>}</ul>
+@code {
+private ElementReference nameInput; private RenderFragment greeting=@<strong>Welcome to the workshop</strong>; private string[] people=["Ada","Grace","Linus"]; private Task Focus()=>nameInput.FocusAsync().AsTask(); private void Reverse()=>Array.Reverse(people);
+}

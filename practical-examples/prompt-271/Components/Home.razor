@@ -1,0 +1,24 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 271</PageTitle>
+<h1>Upgrade an existing .NET 10 Blazor Web App to .NET 11 and resolve breaking changes</h1>
+<p>Compare the baseline project fragment with this application's actual .NET 11 project, then exercise the running renderer.</p>
+<div class="lab-columns">
+    <section>
+        <h2>Before: .NET 10 baseline</h2>
+        <Course.Learning.CodeBlock Code="@("<TargetFramework>net10.0</TargetFramework>")" Language="xml" />
+        <p>SDK selection: 10.0.100</p>
+    </section>
+    <section>
+        <h2>After: this running app</h2>
+        <Course.Learning.CodeBlock Code="@("<TargetFramework>net11.0</TargetFramework>")" Language="xml" />
+        <p>SDK selection: 11.0.100</p>
+        <p>Actual runtime: @System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</p>
+        <p>Renderer: @RendererInfo.Name</p>
+    </section>
+</div>
+<button @onclick="()=>count++">Verify migrated interaction: @count</button>
+<p>Inspect the actual project and middleware below. Test forms, Identity routes, browser activation and published hosting when applying the same migration to a larger app.</p>
+@code {
+    private int count;
+}

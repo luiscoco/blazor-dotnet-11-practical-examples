@@ -1,0 +1,4 @@
+@page "/reports"
+@layout MainLayout
+<h1>Booking report</h1>
+<p>Bookings are up 12% this week.</p>

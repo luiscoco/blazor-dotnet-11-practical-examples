@@ -1,0 +1,42 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 158</PageTitle>
+<h1>Implement soft deletion and query filters</h1>
+@inject CatalogService Catalog
+<label>Product name <input @bind="name"/>
+</label>
+<button @onclick="Add">Add persisted product</button>
+<button @onclick="Load">Reload both queries</button>
+<div class="lab-columns">
+    <section>
+        <h2>Normal query filter</h2>
+        <ul>@foreach(var p in visible){<li>@p.Id @p.Name <button @onclick="()=>Delete(p.Id)">Soft delete</button>
+            </li>}</ul>
+    </section>
+    <section>
+        <h2>IgnoreQueryFilters inspection</h2>
+        <ul>@foreach(var p in all){<li>@p.Id @p.Name · IsDeleted: @p.IsDeleted · Version: @p.Version</li>}</ul>
+    </section>
+</div>
+@code {
+    private string name = "Notebook";
+    private Product[] visible = [], all = [];
+    protected override async Task OnInitializedAsync() => await Load();
+    private async Task Load()
+    {
+        visible = await Catalog.All();
+        all = await Catalog.IncludingDeleted();
+    }
+
+    private async Task Add()
+    {
+        await Catalog.Add(name, 9);
+        await Load();
+    }
+
+    private async Task Delete(int id)
+    {
+        await Catalog.Delete(id);
+        await Load();
+    }
+}

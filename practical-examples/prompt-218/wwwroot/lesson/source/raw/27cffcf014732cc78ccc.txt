@@ -1,0 +1,18 @@
+<EditForm Model="model" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Email <InputText @bind-Value="model.Email"/>
+    </label>
+    <button type="submit">Submit</button>
+</EditForm>
+<p role="status">@status</p>
+@code {
+    private Signup model = new();
+    private string status = "";
+    private void Save() => status = "Registered";
+    public class Signup
+    {
+        [Required, EmailAddress]
+        public string Email { get; set; } = "";
+    }
+}

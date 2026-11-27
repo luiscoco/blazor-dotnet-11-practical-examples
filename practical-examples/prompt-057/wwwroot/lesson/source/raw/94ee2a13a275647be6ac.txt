@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 057</PageTitle>
+<h1>Prevent default browser behavior using event modifiers</h1>
+<form>
+    <label>Draft title <input @bind="title"/>
+    </label>
+    <button @onclick="Save" @onclick:preventDefault="true">Save draft</button>
+</form>
+<output>@message</output>
+@code {
+    private string title = "Workshop notes";
+    private string message = "Unsaved";
+    private void Save() => message = $"Saved {title} at {DateTime.Now:T}";
+}

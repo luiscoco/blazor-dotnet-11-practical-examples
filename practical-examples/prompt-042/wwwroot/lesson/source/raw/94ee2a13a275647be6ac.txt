@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 042</PageTitle>
+<h1>Demonstrate OnParametersSet and OnParametersSetAsync</h1>
+<label>Parent parameter <input @bind="name" @bind:event="oninput"/>
+</label>
+<AttendeeCard Name="@name"/>
+<p>Every distinct edit supplies a new parameter value. The child's trace identifies both parameter lifecycle hooks.</p>
+@code {
+    private string name = "Ada";
+}

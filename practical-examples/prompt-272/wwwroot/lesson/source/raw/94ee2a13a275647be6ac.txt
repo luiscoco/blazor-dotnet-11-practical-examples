@@ -1,0 +1,19 @@
+@page "/"
+
+<PageTitle>Lesson 272</PageTitle>
+<h1>Replace the old WebAssembly development server with the new Blazor Gateway</h1>
+@inject NavigationManager Nav
+<p>This standalone WebAssembly application is served by the .NET 11 Blazor Gateway during development.</p>
+<dl>
+    <dt>Runtime</dt>
+    <dd>@System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</dd>
+    <dt>Running in browser</dt>
+    <dd>@OperatingSystem.IsBrowser()</dd>
+    <dt>Base URI</dt>
+    <dd>@Nav.BaseUri</dd>
+</dl>
+<button @onclick="()=>events++">Browser event count: @events</button>
+<p>Inspect the real Gateway package and startup commands in the project snippets. A publish build produces static browser assets.</p>
+@code {
+    private int events;
+}

@@ -1,0 +1,11 @@
+<article>
+    <h2>Primitive parameter</h2>
+    <p>Value @Value; parameter deliveries: @deliveries</p>
+</article>
+@code {
+    [Parameter]
+    public int Value { get; set; }
+
+    private int deliveries;
+    protected override void OnParametersSet() => deliveries++;
+}

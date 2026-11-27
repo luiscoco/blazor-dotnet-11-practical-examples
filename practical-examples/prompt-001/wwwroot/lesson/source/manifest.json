@@ -1,0 +1,104 @@
+[
+  {
+    "file": "Components/_Imports.razor",
+    "url": "460afa5ac25fa7414da1.html",
+    "language": "Razor / C#",
+    "sha256": "86af18c238e8359e0f4bfcc8cd59af27807a7ba6dc54518deb162ffb72b19d4c"
+  },
+  {
+    "file": "Components/App.razor",
+    "url": "4e3b12b04516a79b59a6.html",
+    "language": "Razor / C#",
+    "sha256": "fdd596a1b00f0e6ae5998dd7045817dadc27c54d6198c7569c83b090745c80c1"
+  },
+  {
+    "file": "Components/Home.razor",
+    "url": "94ee2a13a275647be6ac.html",
+    "language": "Razor / C#",
+    "sha256": "c61c1a6e9d7fff5e75f2c331c1f50c9a6da46c516214cfc7f725244e18f756a8"
+  },
+  {
+    "file": "Components/Routes.razor",
+    "url": "20a10b3bc34e44bf0647.html",
+    "language": "Razor / C#",
+    "sha256": "14137f630bd5660ee855f5b19cfe6edfd4e145a17208b1f1195d3a35e0821627"
+  },
+  {
+    "file": "EnvironmentProbe.cs",
+    "url": "1b89a15754adb4997e7c.html",
+    "language": "C#",
+    "sha256": "ea790c0d6c8e8cb6b3f8c6251d6555f3ef68dabd6fd68a2912aba72da4ce057d"
+  },
+  {
+    "file": "Example.csproj",
+    "url": "391425d1768b35c1c23f.html",
+    "language": "MSBuild XML",
+    "sha256": "9cb18d0d65390b84df2c3cac4afa2dd842b84fa0d5410562f31fbfeb6759fdef"
+  },
+  {
+    "file": "global.json",
+    "url": "8df3cd354bc584349d04.html",
+    "language": "JSON",
+    "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
+  },
+  {
+    "file": "Learning/CodeBlock.razor",
+    "url": "ddee78199db3d5c77070.html",
+    "language": "Razor / C#",
+    "sha256": "38997e021c2dff6ff76f6e3d4ee74f454671139267781860ef9628fe1b92fe54"
+  },
+  {
+    "file": "Learning/LessonGuide.razor",
+    "url": "341b1c22c70945054a9d.html",
+    "language": "Razor / C#",
+    "sha256": "6521c396e2c0a1dc26100093600dfeebc510b0fbe3eb123c0084aae0ee84b6a3"
+  },
+  {
+    "file": "Learning/RuntimeCodeColour.cs",
+    "url": "7daf386474736da75011.html",
+    "language": "C#",
+    "sha256": "039683408999232b3b3e4b040235d1a2e59ab5257e42b3bbe879040e8e3f618f"
+  },
+  {
+    "file": "NuGet.Config",
+    "url": "b54ee602750f150b3d49.html",
+    "language": "XML configuration",
+    "sha256": "228e24979c8cc3fd4f4fe074506e4b0f38df80cb8097221fe9afcde805419a71"
+  },
+  {
+    "file": "Program.cs",
+    "url": "0b69b473fe937040615d.html",
+    "language": "C#",
+    "sha256": "d9148e54c303e7c12093af92bae72e93cd635f8eaf6699b55f92c1459b25c287"
+  },
+  {
+    "file": "Properties/launchSettings.json",
+    "url": "1921074d7328d04de2bd.html",
+    "language": "JSON",
+    "sha256": "054afba99998e292ad8f969a28b57c52c5fba87f26dde1b5e8a1206f14555553"
+  },
+  {
+    "file": "Tests/LessonTests.cs",
+    "url": "33d90f7890bb38ef64fb.html",
+    "language": "C#",
+    "sha256": "ea3e2c9d871ee180ffbf3c6308e3146954e20da4bbae3d2dcaf905a5c9677fba"
+  },
+  {
+    "file": "Tests/Tests.csproj",
+    "url": "0f19c2c0ffd3b11334e3.html",
+    "language": "MSBuild XML",
+    "sha256": "99ac52b47397601c2b98172b2e41f11f520a0b2c96af076c1af89f381c354871"
+  },
+  {
+    "file": "Verify-Environment.ps1",
+    "url": "4285f3631673a4355b07.html",
+    "language": "PowerShell",
+    "sha256": "ec72852788ecc5bcbe6529d226d4bcd6ecbcb33a3f2b678dc36f4f81c14ef973"
+  },
+  {
+    "file": "wwwroot/app.css",
+    "url": "c46cc426d9514d007ed4.html",
+    "language": "CSS",
+    "sha256": "e50977a1d2f3e6ac37d219f78dc3c1c752369e6a17033c62de513953dfbfee39"
+  }
+]

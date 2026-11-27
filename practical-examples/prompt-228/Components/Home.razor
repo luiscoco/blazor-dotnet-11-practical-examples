@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 228</PageTitle>
+<h1>Build a reusable notification and toast service</h1>
+@inject ToastService Toasts
+<button @onclick="Save">Save booking</button>
+<ToastList/>
+@code {
+    private void Save() => Toasts.Add("Workshop booking saved");
+}

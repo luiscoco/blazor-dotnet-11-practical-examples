@@ -1,0 +1,36 @@
+@page "/"
+
+<PageTitle>Lesson 019</PageTitle>
+<h1>Demonstrate render-mode boundaries and parameter serialization</h1>
+<p>The parent is static SSR. Submit a serializable DTO, then interact with the child island.</p>
+<EditForm Model="Model" FormName="island-settings" OnValidSubmit="Apply">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Workshop title <InputText @bind-Value="Model!.Title"/>
+    </label>
+    <label>Capacity <InputNumber @bind-Value="Model!.Seats"/>
+    </label>
+    <button type="submit">Apply island parameters</button>
+</EditForm>
+<h2>Values crossing the boundary</h2>
+<Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+<TicketIsland Title="@Model!.Title" Seats="@Model.Seats" @rendermode="InteractiveServer"/>
+<p>A delegate or RenderFragment is executable UI code and cannot be carried in this serialized DTO.</p>
+@code {
+    [SupplyParameterFromForm]
+    private IslandSettings? Model { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+    private void Apply()
+    {
+    }
+
+    public class IslandSettings
+    {
+        [Required, StringLength(80)]
+        public string Title { get; set; } = "Razor workshop";
+
+        [Range(1, 12)]
+        public int Seats { get; set; } = 8;
+    }
+}

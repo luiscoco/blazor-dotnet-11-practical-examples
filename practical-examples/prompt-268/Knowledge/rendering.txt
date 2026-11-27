@@ -1,0 +1,1 @@
+Static SSR renders HTML on the server. Interactive Server processes events on the server through a circuit. Interactive WebAssembly processes events in the browser. Interactive Auto starts with Server and uses cached WebAssembly on later visits.

@@ -1,0 +1,41 @@
+@implements IDisposable
+@inject SubscriptionRegistry Registry
+<p>Child ticks: @ticks</p>
+@code {
+    private readonly CancellationTokenSource stop = new();
+    private int ticks;
+    private PeriodicTimer? timer;
+    protected override void OnInitialized()
+    {
+        Registry.Added();
+        timer = new(TimeSpan.FromSeconds(1));
+        _ = Run(stop.Token);
+    }
+
+    private async Task Run(CancellationToken token)
+    {
+        try
+        {
+            while (await timer!.WaitForNextTickAsync(token))
+            {
+                token.ThrowIfCancellationRequested();
+                await InvokeAsync(() =>
+                {
+                    ticks++;
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        stop.Cancel();
+        timer?.Dispose();
+        stop.Dispose();
+        Registry.Removed();
+    }
+}

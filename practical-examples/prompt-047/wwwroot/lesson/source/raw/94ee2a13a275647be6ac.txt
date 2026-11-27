@@ -1,0 +1,19 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 047</PageTitle>
+<h1>Implement safe UI updates through InvokeAsync</h1>
+@implements IDisposable
+<p>External timer ticks: @ticks</p>
+@code {
+    private int ticks;
+    private System.Threading.Timer? timer;
+    protected override void OnInitialized() => timer = new(_ =>
+    {
+        _ = InvokeAsync(() =>
+        {
+            ticks++;
+            StateHasChanged();
+        });
+    }, null, 1000, 1000);
+    public void Dispose() => timer?.Dispose();
+}

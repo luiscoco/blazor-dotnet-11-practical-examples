@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 048</PageTitle>
+<h1>Implement component cleanup with IDisposable</h1>
+@implements IDisposable
+@inject SubscriptionRegistry Registry
+<button @onclick="()=>mounted=!mounted">@(mounted?"Remove child and dispose":"Mount timer child")</button>
+<section class="lab-evidence">
+    <p>Active owned timer resources: @Registry.Active</p>@if(mounted){<OwnedTimer/>}else{<p>The child is absent. The resource count should be zero.</p>}</section>
+@code {
+    private bool mounted;
+    protected override void OnInitialized() => Registry.Changed += Refresh;
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => Registry.Changed -= Refresh;
+}

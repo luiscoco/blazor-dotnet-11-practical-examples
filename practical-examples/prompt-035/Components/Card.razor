@@ -1,0 +1,15 @@
+<article>
+    <header>@Header</header>
+    <section>@Body</section>
+    <footer>@Footer</footer>
+</article>
+@code {
+    [Parameter]
+    public RenderFragment? Header { get; set; }
+
+    [Parameter]
+    public RenderFragment? Body { get; set; }
+
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+}

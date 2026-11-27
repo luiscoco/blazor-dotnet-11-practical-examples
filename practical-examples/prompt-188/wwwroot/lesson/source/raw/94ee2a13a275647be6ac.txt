@@ -1,0 +1,13 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 188</PageTitle>
+<h1>Prevent cross-site scripting and unsafe markup injection</h1>
+<label>Untrusted comment <textarea @bind="comment" @bind:event="oninput"/>
+</label>
+<article>
+    <h2>Safe preview</h2>
+    <p>@comment</p>
+</article>
+@code {
+    private string comment = "<script>alert(1)</script>";
+}

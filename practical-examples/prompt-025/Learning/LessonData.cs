@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+25,"Configure routes using the @page directive","Configure routes using the @page directive.",
+[new LessonStep("Open /orders/42","The int-constrained route supplies OrderId 42."),new LessonStep("Try a non-integer order path","The invalid path cannot match that route.")],
+[new SourceSnippet("Components/Home.razor",1,10,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Prompt 025</PageTitle>\n<h1>Configure routes using the @@page directive</h1>\n<p>Order: @OrderId</p>\n<a href=\"/orders/42\">Open order 42</a>\n@code {\n    [Parameter]\n    public int OrderId { get; set; } = 1;\n}"),new SourceSnippet("Program.cs",1,20,"using Example;\nusing Example.Components;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\nvar app = builder.Build();\nif (!app.Environment.IsDevelopment())\n{\n    app.UseExceptionHandler(\"/error\");\n    app.UseHsts();\n}\n\napp.UseAntiforgery();\napp.MapStaticAssets();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"healthy\", prompt = 25 }));\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\napp.Run();\npublic partial class Program\n{\n}"),new SourceSnippet("Example.csproj",1,10,"<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net11.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Example</RootNamespace>\n    <UserSecretsId>blazor-course-025</UserSecretsId>\n  </PropertyGroup>\n  <ItemGroup/>\n</Project>"),new SourceSnippet("global.json",1,6,"{\n  \"sdk\": {\n    \"version\": \"11.0.100\",\n    \"rollForward\": \"latestFeature\"\n  }\n}"),new SourceSnippet("Components/Order.razor",1,8,"@page \"/orders/{OrderId:int}\"\n<h1>Order @OrderId</h1>\n<p>Route constraints require an integer.</p>\n<a href=\"/\">Back</a>\n@code {\n    [Parameter]\n    public int OrderId { get; set; }\n}")]);
+}

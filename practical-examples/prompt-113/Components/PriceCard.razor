@@ -1,0 +1,22 @@
+<div class="lab-columns">
+    <article>
+        <h2>Key: standard</h2>
+        <p>@Standard.Price(Amount).ToString("C")</p>
+        <p>Implementation: @Standard.GetType().Name</p>
+    </article>
+    <article>
+        <h2>Key: member</h2>
+        <p>@Member.Price(Amount).ToString("C")</p>
+        <p>Implementation: @Member.GetType().Name</p>
+    </article>
+</div>
+@code {
+    [Parameter]
+    public decimal Amount { get; set; }
+
+    [Inject(Key = "standard")]
+    private IPriceRule Standard { get; set; } = default!;
+
+    [Inject(Key = "member")]
+    private IPriceRule Member { get; set; } = default!;
+}

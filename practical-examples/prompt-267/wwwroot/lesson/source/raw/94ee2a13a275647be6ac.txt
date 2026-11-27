@@ -1,0 +1,52 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 267</PageTitle>
+<h1>Synchronize agent and frontend state using AG-UI events</h1>
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
+@using AGUI.Client
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+@using AGUI.Abstractions
+@using System.Text.Json
+<label>Workshop <input @bind="agent.State.Value.Title"/>
+</label>
+<p>Capacity: @agent.State.Value.Seats</p>
+<ChatPage Agent="agent" Placeholder="Ask about a Blazor workshop…"/>
+@code {
+    private UIAgent<WorkshopState> agent = default!;
+    private IChatClient remote = default!;
+    private IDisposable? subscription;
+    protected override void OnInitialized()
+    {
+        var http = Clients.CreateClient("agent");
+        http.BaseAddress = new Uri(Nav.BaseUri);
+        remote = new AGUIChatClient(new AGUIChatClientOptions(http, "/assistant"));
+        var thread = Guid.NewGuid().ToString();
+        agent = new UIAgent<WorkshopState>(remote, o =>
+        {
+            o.ChatOptions = new()
+            {
+                RawRepresentationFactory = _ => new RunAgentInput
+                {
+                    ThreadId = thread,
+                    State = JsonSerializer.SerializeToElement(agent.State.Value)
+                }
+            };
+            o.StateMapper = c =>
+            {
+                if (c.Update.RawRepresentation is StateSnapshotEvent snapshot && snapshot.Snapshot.Deserialize<WorkshopState>(new JsonSerializerOptions(JsonSerializerDefaults.Web))is { } state && state.Seats is >= 1 and <= 100 && state.Title.Length <= 120)
+                    c.SetState(state);
+            };
+        }, new WorkshopState());
+        subscription = agent.State.OnChanged(() => InvokeAsync(StateHasChanged));
+    }
+
+    public void Dispose()
+    {
+        subscription?.Dispose();
+        agent.Dispose();
+        remote.Dispose();
+    }
+}

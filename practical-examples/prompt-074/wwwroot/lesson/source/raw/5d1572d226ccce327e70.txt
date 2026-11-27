@@ -1,0 +1,6 @@
+.highlight {
+  color: #9d245d;
+  font-weight: 800;
+  border-inline-start: 5px solid #9d245d;
+  padding-inline-start: 12px;
+}

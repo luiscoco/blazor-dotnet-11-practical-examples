@@ -1,0 +1,17 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 037</PageTitle>
+<h1>Implement nested components with cascading parameters</h1>
+<label>Shared theme <select @bind="theme">
+        <option>Ocean</option>
+        <option>Forest</option>
+    </select>
+</label>
+<CascadingValue Name="WorkshopTheme" Value="@theme">
+    <ThemeBadge/>
+    <ThemeSection/>
+</CascadingValue>
+<p>The section forwards no theme parameter. Its nested child obtains the named cascading value from the root.</p>
+@code {
+    private string theme = "Ocean";
+}

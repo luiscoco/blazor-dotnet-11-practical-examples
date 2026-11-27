@@ -1,0 +1,28 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 263</PageTitle>
+<h1>Connect a Blazor application to Microsoft Agent Framework using AG-UI</h1>
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
+@using AGUI.Client
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<ChatPage Agent="agent" Placeholder="Ask about a Blazor workshop…"/>
+@code {
+    private UIAgent agent = default!;
+    private IChatClient remote = default!;
+    protected override void OnInitialized()
+    {
+        var http = Clients.CreateClient("agent");
+        http.BaseAddress = new Uri(Nav.BaseUri);
+        remote = new AGUIChatClient(new AGUIChatClientOptions(http, "/assistant"));
+        agent = new UIAgent(remote);
+    }
+
+    public void Dispose()
+    {
+        agent.Dispose();
+        remote.Dispose();
+    }
+}

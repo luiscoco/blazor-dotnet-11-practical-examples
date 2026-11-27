@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Account/Pages/Manage/TwoFactorAuthentication.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Account/Pages/Manage/TwoFactorAuthentication.razor</h1><p>Prompt 178 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/9823d7bbb75694095be9.txt" download="TwoFactorAuthentication.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-k">@</span><span class="tok-n">page</span><span class="tok-w"> </span><span class="tok-s">&quot;/Account/Manage/TwoFactorAuthentication&quot;</span>
+
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Http.Features</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Identity</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Example.Data</span>
+
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">UserManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">IdentityRedirectManager</span><span class="tok-w"> </span><span class="tok-n">RedirectManager</span>
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>Two-factor authentication (2FA)<span class="tok-p">&lt;/</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">StatusMessage</span> <span class="tok-na">Message</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">message</span>&quot; /&gt;
+        <span class="tok-p">&lt;</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>Two-factor authentication (2FA)<span class="tok-p">&lt;/</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">canTrack</span><span class="tok-p">)</span>
+        {
+        if (is2faEnabled)
+        {
+        if (recoveryCodesLeft == 0)
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;alert alert-danger&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>You have no recovery codes left.<span class="tok-p">&lt;/</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>You must <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/GenerateRecoveryCodes&quot;</span><span class="tok-p">&gt;</span>generate a new set of recovery codes<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span> before you can log in with a recovery code.<span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        }
+        else if (recoveryCodesLeft == 1)
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;alert alert-danger&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>You have 1 recovery code left.<span class="tok-p">&lt;/</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>You can <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/GenerateRecoveryCodes&quot;</span><span class="tok-p">&gt;</span>generate a new set of recovery codes<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>.<span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        }
+        else if (recoveryCodesLeft <span class="tok-err">&lt;</span>= 3)
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;alert alert-warning&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>You have <span class="tok-k">@</span><span class="tok-n">recoveryCodesLeft</span> recovery codes left.<span class="tok-p">&lt;/</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>You should <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/GenerateRecoveryCodes&quot;</span><span class="tok-p">&gt;</span>generate a new set of recovery codes<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>.<span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        }
+
+        if (isMachineRemembered)
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">form</span> <span class="tok-na">style</span><span class="tok-o">=</span><span class="tok-s">&quot;display: inline-block&quot;</span> <span class="tok-k">@</span><span class="tok-n">formname</span>=&quot;forget-browser&quot; <span class="tok-k">@</span><span class="tok-n">onsubmit</span>=&quot;OnSubmitForgetBrowserAsync&quot; method=&quot;post&quot;&gt;
+            <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Forget this browser<span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">form</span><span class="tok-p">&gt;</span>
+        }
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/Disable2fa&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Disable 2FA<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/GenerateRecoveryCodes&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Reset recovery codes<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+        }
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">h4</span><span class="tok-p">&gt;</span>Authenticator app<span class="tok-p">&lt;/</span><span class="tok-nt">h4</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">hasAuthenticator</span><span class="tok-p">)</span>
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/EnableAuthenticator&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Add authenticator app<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+        }
+        else
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/EnableAuthenticator&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Set up authenticator app<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/ResetAuthenticator&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Reset authenticator app<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+        }
+        }
+        else
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;alert alert-danger&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>Privacy and cookie policy have not been accepted.<span class="tok-p">&lt;/</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>You must accept the policy before you can enable two factor authentication.<span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        }
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">message</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">canTrack</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">hasAuthenticator</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">recoveryCodesLeft</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">is2faEnabled</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">isMachineRemembered</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-na">[CascadingParameter]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-o">!</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnInitializedAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">message</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetUserAsync</span><span class="tok-p">(</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">User</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-n">canTrack</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">Features</span><span class="tok-p">.</span><span class="tok-n">Get</span><span class="tok-o">&lt;</span><span class="tok-n">ITrackingConsentFeature</span><span class="tok-o">&gt;</span><span class="tok-p">()</span><span class="tok-o">?.</span><span class="tok-n">CanTrack</span><span class="tok-w"> </span><span class="tok-o">??</span><span class="tok-w"> </span><span class="tok-k">true</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">hasAuthenticator</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetAuthenticatorKeyAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">)</span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">not</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">is2faEnabled</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetTwoFactorEnabledAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">isMachineRemembered</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-p">.</span><span class="tok-n">IsTwoFactorClientRememberedAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">recoveryCodesLeft</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">CountRecoveryCodesAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnSubmitForgetBrowserAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-p">.</span><span class="tok-n">ForgetTwoFactorClientAsync</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;The current browser has been forgotten. When you login again from this browser you will be prompted for your 2fa code.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

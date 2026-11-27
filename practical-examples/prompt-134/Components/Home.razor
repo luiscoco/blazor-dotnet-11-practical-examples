@@ -1,0 +1,27 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 134</PageTitle>
+<h1>Implement JavaScript object reference cleanup</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Start">Start browser clock</button>
+<output id="clock">Clock stopped</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private async Task Start() => await (await Module()).InvokeVoidAsync("start");
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

@@ -1,0 +1,59 @@
+@page "/"
+@inject IJSRuntime JS
+@inject IConfiguration Config
+<h1>Offline-first catalog</h1>
+<p>Save a local record, reload it offline, then synchronize with the real backend when configured.</p>
+<label>Workshop note <input @bind="note"/>
+</label>
+<button @onclick="Save">Save locally</button>
+<button @onclick="Load">Load local catalog</button>
+<button @onclick="Queue">Queue offline change</button>
+<button @onclick="Sync">Synchronize outbox</button>
+<output>@message</output>
+<section class="lab-evidence">
+    <h2>Actual browser installation state</h2>
+    <button @onclick="InspectBrowser">Inspect browser state</button>
+    <Course.Learning.CodeBlock Code="@(browserState)" Language="json" Class="lab-code" />
+    <a href="manifest.webmanifest" target="_blank">Open this application's manifest</a>
+</section>
+@code {
+    private string browserState = "Press Inspect browser state.";
+    private async Task InspectBrowser()
+    {
+        try
+        {
+            browserState = await JS.InvokeAsync<string>("coursePwa.inspect");
+        }
+        catch (JSException ex)
+        {
+            browserState = ex.Message;
+        }
+    }
+
+    private string note = "Razor workshop", message = "";
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./storage.js");
+    private async Task Save() => message = await (await Module()).InvokeAsync<string>("save", note);
+    private async Task Load() => message = await (await Module()).InvokeAsync<string>("load");
+    private async Task Queue() => message = "Queued operation " + await (await Module()).InvokeAsync<string>("queue", note);
+    private async Task Sync()
+    {
+        var endpoint = Config["Sync:Endpoint"];
+        if (string.IsNullOrWhiteSpace(endpoint))
+        {
+            message = "Configure a real Sync:Endpoint. The outbox is retained.";
+            return;
+        }
+
+        try
+        {
+            message = await (await Module()).InvokeAsync<string>("sync", endpoint);
+        }
+        catch (JSException ex)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private async Task Notify() => message = await (await Module()).InvokeAsync<string>("notify");
+}

@@ -1,0 +1,7 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 273</PageTitle>
+<h1>Implement automatic application base paths using the BasePath component</h1>
+@inject NavigationManager Nav
+<p>Base URI: @Nav.BaseUri</p>
+<a href="details">Relative details link</a>

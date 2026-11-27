@@ -1,0 +1,15 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 086</PageTitle>
+<h1>Persist prerendered data using PersistentComponentState</h1>
+@inject CatalogService Catalog
+@if(Names is null){<p>Loading…</p>}else{<ul>@foreach(var name in Names){<li>@name</li>}</ul>}<p>Server catalog request count: @Catalog.RequestCount</p>
+@code {
+    [PersistentState]
+    public string[]? Names { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Names ??= await Catalog.Load();
+    }
+}

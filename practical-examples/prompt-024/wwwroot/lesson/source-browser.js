@@ -1,0 +1,4 @@
+const search=document.getElementById("source-search");
+if(search){const rows=[...document.querySelectorAll(".source-files li")];search.addEventListener("input",()=>{const query=search.value.toLowerCase();let visible=0;for(const row of rows){row.hidden=!row.dataset.path.includes(query);if(!row.hidden)visible++;}document.getElementById("source-count").textContent=visible+" source files";});}
+const copy=document.getElementById("copy-source");
+if(copy)copy.addEventListener("click",async()=>{const status=document.getElementById("copy-status");try{await navigator.clipboard.writeText(document.querySelector(".source-code code").textContent);status.textContent="Source copied";}catch{status.textContent="Select the code and use your system copy shortcut.";}});

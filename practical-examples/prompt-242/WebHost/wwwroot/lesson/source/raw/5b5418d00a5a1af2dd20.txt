@@ -1,0 +1,13 @@
+@using Microsoft.AspNetCore.Components
+<label>Shared workshop note <textarea value="@Text" @oninput="Changed"/>
+</label>
+<p>Characters: @Text.Length</p>
+@code {
+    [Parameter]
+    public string Text { get; set; } = "";
+
+    [Parameter]
+    public EventCallback<string> TextChanged { get; set; }
+
+    private Task Changed(ChangeEventArgs e) => TextChanged.InvokeAsync(e.Value?.ToString() ?? "");
+}

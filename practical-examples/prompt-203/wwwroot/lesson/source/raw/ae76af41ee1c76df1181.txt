@@ -1,0 +1,11 @@
+<article>
+    <h2>Complex object parameter</h2>
+    <p>Parameter deliveries: @deliveries; object identity @System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(Value)</p>
+</article>
+@code {
+    [Parameter]
+    public object Value { get; set; } = default!;
+
+    private int deliveries;
+    protected override void OnParametersSet() => deliveries++;
+}

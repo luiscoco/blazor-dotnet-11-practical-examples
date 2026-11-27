@@ -1,0 +1,9 @@
+@page "/"
+
+<PageTitle>Lesson 160</PageTitle>
+<h1>Expose a secure data API for WebAssembly clients</h1>
+<p>The browser component calls this server's protected data API using the real Identity cookie. Compare the response before and after signing in.</p>
+<nav>
+    <a href="Account/Register">Register</a> · <a href="Account/Login">Sign in</a> · <a href="Account/Manage">Account and logout</a>
+</nav>
+<Browser.SecureCatalog @rendermode="new InteractiveWebAssemblyRenderMode(prerender:false)"/>

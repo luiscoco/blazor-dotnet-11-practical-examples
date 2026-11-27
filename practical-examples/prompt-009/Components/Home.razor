@@ -1,0 +1,27 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 009</PageTitle>
+<h1>Implement Hot Reload and debug a Blazor application</h1>
+<p>Run with dotnet watch, preserve a working value, then edit the displayed message.</p>
+<Course.Learning.CodeBlock Code="@("dotnet watch")" Language="powershell" />
+<label>Working value <input type="number" @bind="value"/>
+</label>
+<button @onclick="Increase">Increase working value</button>
+<section class="lab-evidence">
+    <h2>@HotReloadMessage</h2>
+    <p>Working value: @value</p>
+    <p>Component instance: @instance</p>
+    <p>@result</p>
+</section>
+<p>Edit HotReloadMessage and save. A supported Hot Reload edit updates the message while preserving the value and instance. Restart-required edits are reported by dotnet watch.</p>
+@code {
+    private const string HotReloadMessage = "Edit this message while dotnet watch runs";
+    private int value = 5;
+    private readonly Guid instance = Guid.NewGuid();
+    private string result = "Not clicked";
+    private void Increase()
+    {
+        value++;
+        result = $"Value increased to {value}";
+    }
+}

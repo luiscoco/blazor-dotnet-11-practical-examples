@@ -1,0 +1,48 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 080</PageTitle>
+<h1>Implement light and dark themes with saved user preferences</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Toggle">Switch to @(theme=="light"?"dark":"light") theme</button>
+<section class="lab-evidence">
+    <h2>Saved preference</h2>
+    <p>Active theme: @theme</p>
+    <p>@status</p>
+</section>
+<p>Reload after choosing a theme. The browser loads the stored preference before the next interaction.</p>
+@code {
+    private string theme = "light", status = "Waiting for browser storage";
+    private IJSObjectReference? module;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./theme.js");
+            theme = await module.InvokeAsync<string>("restore");
+            status = "Loaded from localStorage";
+            StateHasChanged();
+        }
+    }
+
+    private async Task Toggle()
+    {
+        if (module is null)
+            return;
+        theme = theme == "light" ? "dark" : "light";
+        await module.InvokeVoidAsync("apply", theme);
+        status = "Saved to localStorage";
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+                await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

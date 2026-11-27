@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 126</PageTitle>
+<h1>Store temporary UI data in browser sessionStorage</h1>
+@inject IJSRuntime JS
+<label>Preferred track <select @bind="track" @bind:after="Save">
+        <option>Razor</option>
+        <option>Forms</option>
+        <option>APIs</option>
+    </select>
+</label>
+<p>Stored using sessionStorage.</p>
+@code {
+    private string track = "Razor";
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            track = await JS.InvokeAsync<string?>("sessionStorage.getItem", "track") ?? "Razor";
+            StateHasChanged();
+        }
+    }
+
+    private async Task Save() => await JS.InvokeVoidAsync("sessionStorage.setItem", "track", track);
+}

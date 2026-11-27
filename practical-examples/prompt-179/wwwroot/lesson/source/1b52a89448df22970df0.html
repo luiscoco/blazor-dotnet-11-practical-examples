@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Account/Pages/Manage/DeletePersonalData.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Account/Pages/Manage/DeletePersonalData.razor</h1><p>Prompt 179 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/1b52a89448df22970df0.txt" download="DeletePersonalData.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-k">@</span><span class="tok-n">page</span><span class="tok-w"> </span><span class="tok-s">&quot;/Account/Manage/DeletePersonalData&quot;</span>
+
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">System.ComponentModel.DataAnnotations</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Identity</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Example.Data</span>
+
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">UserManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">IdentityRedirectManager</span><span class="tok-w"> </span><span class="tok-n">RedirectManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">DeletePersonalData</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Logger</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>Delete Personal Data<span class="tok-p">&lt;/</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">StatusMessage</span> <span class="tok-na">Message</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">message</span>&quot; /&gt;
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>Delete Personal Data<span class="tok-p">&lt;/</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;alert alert-warning&quot;</span> <span class="tok-na">role</span><span class="tok-o">=</span><span class="tok-s">&quot;alert&quot;</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>Deleting this data will permanently remove your account, and this cannot be recovered.<span class="tok-p">&lt;/</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+
+            <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">EditForm</span> <span class="tok-na">Model</span><span class="tok-o">=</span><span class="tok-s">&quot;Input&quot;</span> <span class="tok-na">FormName</span><span class="tok-o">=</span><span class="tok-s">&quot;delete-user&quot;</span> <span class="tok-na">OnValidSubmit</span><span class="tok-o">=</span><span class="tok-s">&quot;OnValidSubmitAsync&quot;</span> <span class="tok-na">method</span><span class="tok-o">=</span><span class="tok-s">&quot;post&quot;</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">DataAnnotationsValidator</span> <span class="tok-p">/&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">role</span><span class="tok-o">=</span><span class="tok-s">&quot;alert&quot;</span> <span class="tok-na">aria-atomic</span><span class="tok-o">=</span><span class="tok-s">&quot;true&quot;</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">ValidationSummary</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;text-danger&quot;</span> <span class="tok-p">/&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">requirePassword</span><span class="tok-p">)</span>
+                    {
+                    <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;form-floating mb-3&quot;</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">InputText</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;password&quot;</span> <span class="tok-k">@</span><span class="tok-n">bind</span>-Value=&quot;Input.Password&quot; id=&quot;Input.Password&quot; class=&quot;form-control&quot; autocomplete=&quot;current-password&quot; aria-required=&quot;true&quot; placeholder=&quot;Please enter your password.&quot; /&gt;
+                        <span class="tok-p">&lt;</span><span class="tok-nt">label</span> <span class="tok-na">for</span><span class="tok-o">=</span><span class="tok-s">&quot;Input.Password&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;form-label&quot;</span><span class="tok-p">&gt;</span>Password<span class="tok-p">&lt;/</span><span class="tok-nt">label</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">ValidationMessage</span> <span class="tok-na">For</span><span class="tok-o">=</span><span class="tok-s">&quot;() =&gt; Input.Password&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;text-danger&quot;</span> <span class="tok-p">/&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                    }
+                    <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;w-100 btn btn-lg btn-danger&quot;</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span><span class="tok-p">&gt;</span>Delete data and close my account<span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;/</span><span class="tok-nt">EditForm</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">message</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">ApplicationUser</span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">user</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">requirePassword</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-na">[CascadingParameter]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-o">!</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromForm]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">InputModel</span><span class="tok-w"> </span><span class="tok-n">Input</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-o">!</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnInitializedAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">message</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Input</span><span class="tok-w"> </span><span class="tok-o">??=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetUserAsync</span><span class="tok-p">(</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">User</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-n">requirePassword</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">HasPasswordAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnValidSubmitAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">requirePassword</span><span class="tok-w"> </span><span class="tok-o">&amp;&amp;</span><span class="tok-w"> </span><span class="tok-o">!</span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">CheckPasswordAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">Input</span><span class="tok-p">.</span><span class="tok-n">Password</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">message</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Error: Incorrect password.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">result</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">DeleteAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">result</span><span class="tok-p">.</span><span class="tok-n">Succeeded</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-k">throw</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">InvalidOperationException</span><span class="tok-p">(</span><span class="tok-s">&quot;Unexpected error occurred deleting user.&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-p">.</span><span class="tok-n">SignOutAsync</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">userId</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetUserIdAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">Logger</span><span class="tok-p">.</span><span class="tok-n">LogInformation</span><span class="tok-p">(</span><span class="tok-s">&quot;User with ID &#39;{UserId}&#39; deleted themselves.&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">userId</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">sealed</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">InputModel</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-na">[DataType(DataType.Password)]</span>
+<span class="tok-w">        </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">string</span><span class="tok-w"> </span><span class="tok-n">Password</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

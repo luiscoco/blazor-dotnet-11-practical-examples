@@ -1,0 +1,23 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 008</PageTitle>
+<h1>Configure Blazor development using VS Code and C# Dev Kit</h1>
+<p>Use the supplied VS Code tasks and debugger configuration to inspect a real handler.</p>
+<ol>
+    <li>Open this folder in VS Code.</li>
+    <li>Install the recommended C# Dev Kit extension.</li>
+    <li>Run the build task, then “Debug workshop”.</li>
+    <li>Set a breakpoint inside HandleDebugRequest and click below.</li>
+</ol>
+<button @onclick="HandleDebugRequest">Send a request to the debugger</button>
+<output>Requests: @requests · @message</output>
+@code {
+    private int requests;
+    private string message = "Waiting for a debugger exercise";
+    private void HandleDebugRequest()
+    {
+        requests++;
+        var doubled = requests * 2;
+        message = $"Inspect requests={requests}, doubled={doubled}";
+    }
+}

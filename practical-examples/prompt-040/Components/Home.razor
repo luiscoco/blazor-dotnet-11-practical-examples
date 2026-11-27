@@ -1,0 +1,13 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 040</PageTitle>
+<h1>Package reusable components into a Razor Class Library</h1>
+<label>Library component text <input @bind="caption" @bind:event="oninput"/>
+</label>
+<h2>Two consumers of the same Razor Class Library</h2>
+<WorkshopUi.Badge Text="@caption"/>
+<WorkshopUi.Badge Text="A second library instance"/>
+<p class="badge">This parent paragraph has the same class name, but does not receive the library component's isolated CSS scope.</p>
+@code {
+    private string caption = "Shared component, caller-owned text";
+}

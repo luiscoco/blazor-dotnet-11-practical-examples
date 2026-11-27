@@ -1,0 +1,45 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 059</PageTitle>
+<h1>Build a debounced search box with cancellation support</h1>
+@implements IDisposable
+<label>Search workshops <input @bind="query" @bind:event="oninput" @bind:after="Search"/>
+</label>
+<p>Completed searches: @requests</p>
+<ul>@foreach(var result in results){<li>@result</li>}</ul>
+@code {
+    private string query = "";
+    private string[] results = [];
+    private int requests;
+    private CancellationTokenSource? pending;
+    private async Task Search()
+    {
+        pending?.Cancel();
+        pending?.Dispose();
+        pending = new();
+        var token = pending.Token;
+        var current = query;
+        try
+        {
+            await Task.Delay(300, token);
+            var found = new[]
+            {
+                "Razor basics",
+                "Forms and validation",
+                "Secure APIs"
+            }.Where(x => x.Contains(current, StringComparison.OrdinalIgnoreCase)).ToArray();
+            token.ThrowIfCancellationRequested();
+            results = found;
+            requests++;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        pending?.Cancel();
+        pending?.Dispose();
+    }
+}

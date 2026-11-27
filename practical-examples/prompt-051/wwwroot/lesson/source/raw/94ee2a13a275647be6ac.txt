@@ -1,0 +1,12 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 051</PageTitle>
+<h1>Implement button click handlers using @@onclick</h1>
+<p>Workshop seats booked: <strong>@count</strong> / 12</p>
+<button @onclick="Book" disabled="@(count >= 12)">Book a seat</button>
+<button @onclick="Reset">Reset</button>
+@code {
+    private int count;
+    private void Book() => count++;
+    private void Reset() => count = 0;
+}

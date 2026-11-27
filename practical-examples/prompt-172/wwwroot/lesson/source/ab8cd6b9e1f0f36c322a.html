@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Account/Pages/Manage/GenerateRecoveryCodes.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Account/Pages/Manage/GenerateRecoveryCodes.razor</h1><p>Prompt 172 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/ab8cd6b9e1f0f36c322a.txt" download="GenerateRecoveryCodes.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-k">@</span><span class="tok-n">page</span><span class="tok-w"> </span><span class="tok-s">&quot;/Account/Manage/GenerateRecoveryCodes&quot;</span>
+
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Identity</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Example.Data</span>
+
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">UserManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">IdentityRedirectManager</span><span class="tok-w"> </span><span class="tok-n">RedirectManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">ILogger</span><span class="tok-o">&lt;</span><span class="tok-n">GenerateRecoveryCodes</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">Logger</span>
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>Generate two-factor authentication (2FA) recovery codes<span class="tok-p">&lt;/</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>
+
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">recoveryCodes</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">not</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">ShowRecoveryCodes</span> <span class="tok-na">RecoveryCodes</span><span class="tok-o">=</span><span class="tok-s">&quot;recoveryCodes.ToArray()&quot;</span> <span class="tok-na">StatusMessage</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">message</span>&quot; /&gt;
+        }
+        else
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>Generate two-factor authentication (2FA) recovery codes<span class="tok-p">&lt;/</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;alert alert-warning&quot;</span> <span class="tok-na">role</span><span class="tok-o">=</span><span class="tok-s">&quot;alert&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">span</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;glyphicon glyphicon-warning-sign&quot;</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;/</span><span class="tok-nt">span</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>Put these codes in a safe place.<span class="tok-p">&lt;/</span><span class="tok-nt">strong</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+                If you lose your device and don&#39;t have the recovery codes you will lose access to your account.
+            <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+                Generating new recovery codes does not change the keys used in authenticator apps. If you wish to change the key
+                used in an authenticator app you should <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/Manage/ResetAuthenticator&quot;</span><span class="tok-p">&gt;</span>reset your authenticator keys.<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">form</span> <span class="tok-k">@</span><span class="tok-n">formname</span>=&quot;generate-recovery-codes&quot; <span class="tok-k">@</span><span class="tok-n">onsubmit</span>=&quot;OnSubmitAsync&quot; method=&quot;post&quot;&gt;
+                <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-danger&quot;</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span><span class="tok-p">&gt;</span>Generate Recovery Codes<span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;/</span><span class="tok-nt">form</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        }
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">message</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">ApplicationUser</span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">user</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">IEnumerable</span><span class="tok-o">&lt;</span><span class="tok-kt">string</span><span class="tok-o">&gt;?</span><span class="tok-w"> </span><span class="tok-n">recoveryCodes</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-na">[CascadingParameter]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-o">!</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnInitializedAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">message</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetUserAsync</span><span class="tok-p">(</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">User</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">isTwoFactorEnabled</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetTwoFactorEnabledAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">isTwoFactorEnabled</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-k">throw</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-nf">InvalidOperationException</span><span class="tok-p">(</span><span class="tok-s">&quot;Cannot generate recovery codes for user because they do not have 2FA enabled.&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnSubmitAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">userId</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetUserIdAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">recoveryCodes</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GenerateNewTwoFactorRecoveryCodesAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-mi">10</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">message</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;You have generated new recovery codes.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Logger</span><span class="tok-p">.</span><span class="tok-n">LogInformation</span><span class="tok-p">(</span><span class="tok-s">&quot;User with ID &#39;{UserId}&#39; has generated new 2FA recovery codes.&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">userId</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

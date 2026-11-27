@@ -1,0 +1,18 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 010</PageTitle>
+<h1>Create a multi-project Blazor solution with shared contracts and tests</h1>
+@using Contracts
+@inject BookingService Bookings
+<p>The UI calls BookingService from the Contracts project. The Checks console project verifies the same capacity rule.</p>
+<section class="lab-evidence">
+    <p>Available seats: @Bookings.Remaining</p>
+    <button @onclick="Book" disabled="@(Bookings.Remaining==0)">Call the shared service</button>
+    <p role="status">@message</p>
+</section>
+<Course.Learning.CodeBlock Code="@("dotnet build Workshop.slnx\ndotnet run --project Checks/Checks.csproj")" Language="powershell" />
+<p>The checker fills the workshop and rejects a thirteenth reservation without duplicating the business rule.</p>
+@code {
+    private string message = "No service call made";
+    private void Book() => message = Bookings.Book() ? "Shared contract accepted the reservation" : "Capacity was reached";
+}

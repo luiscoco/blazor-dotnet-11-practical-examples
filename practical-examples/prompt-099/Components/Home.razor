@@ -1,0 +1,26 @@
+@page "/"
+
+<PageTitle>Lesson 099</PageTitle>
+<h1>Bind static SSR forms with [SupplyParameterFromForm] and FormName</h1>
+<EditForm Model="Model" FormName="lesson-99" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Attendee <InputText @bind-Value="Model!.Name"/>
+    </label>
+    <label>Email <InputText @bind-Value="Model!.Email"/>
+    </label>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+@code {
+    [SupplyParameterFromForm]
+    private Registration? Model { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

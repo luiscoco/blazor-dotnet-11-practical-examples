@@ -1,0 +1,29 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 077</PageTitle>
+<h1>Implement JavaScript modules collocated with Razor components</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button @onclick="Measure">Measure viewport</button>
+<output>@message</output>
+@code {
+    private IJSObjectReference? module;
+    private string message = "";
+    private async Task Measure()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./Components/Home.razor.js");
+        message = await module.InvokeAsync<string>("measure");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+                await module.DisposeAsync();
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

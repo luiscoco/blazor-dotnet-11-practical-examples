@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+24,"Demonstrate @code and code-behind partial classes","Demonstrate @code and code-behind partial classes.",
+[new LessonStep("Add a notebook","The code-behind partial class calculates the new total."),new LessonStep("Compare markup and Home.razor.cs","They are two parts of one component class.")],
+[new SourceSnippet("Components/Home.razor",1,6,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Prompt 024</PageTitle>\n<h1>Demonstrate @@code and code-behind partial classes</h1>\n<p>Basket subtotal: @Total.ToString(\"C\")</p>\n<button @onclick=\"Add\">Add notebook</button>"),new SourceSnippet("Program.cs",1,20,"using Example;\nusing Example.Components;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\nvar app = builder.Build();\nif (!app.Environment.IsDevelopment())\n{\n    app.UseExceptionHandler(\"/error\");\n    app.UseHsts();\n}\n\napp.UseAntiforgery();\napp.MapStaticAssets();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"healthy\", prompt = 24 }));\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\napp.Run();\npublic partial class Program\n{\n}"),new SourceSnippet("Example.csproj",1,10,"<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net11.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Example</RootNamespace>\n    <UserSecretsId>blazor-course-024</UserSecretsId>\n  </PropertyGroup>\n  <ItemGroup/>\n</Project>"),new SourceSnippet("global.json",1,6,"{\n  \"sdk\": {\n    \"version\": \"11.0.100\",\n    \"rollForward\": \"latestFeature\"\n  }\n}"),new SourceSnippet("Components/Home.razor.cs",1,8,"namespace Example.Components;\npublic partial class Home\n{\n    private int quantity = 1;\n    private decimal Total => quantity * 9.5m;\n\n    private void Add() => quantity++;\n}")]);
+}

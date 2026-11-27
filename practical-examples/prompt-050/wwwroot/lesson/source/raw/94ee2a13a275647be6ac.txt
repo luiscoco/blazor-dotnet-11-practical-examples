@@ -1,0 +1,16 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 050</PageTitle>
+<h1>Build an ErrorBoundary component with error recovery</h1>
+<ErrorBoundary @ref="boundary">
+    <ChildContent>
+        <RiskyWidget/>
+    </ChildContent>
+    <ErrorContent>
+        <p role="alert">The widget failed. The rest of the page still works.</p>
+    </ErrorContent>
+</ErrorBoundary>
+<button @onclick="() => boundary?.Recover()">Recover widget</button>
+@code {
+    private ErrorBoundary? boundary;
+}

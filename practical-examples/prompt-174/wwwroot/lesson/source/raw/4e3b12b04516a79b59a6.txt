@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <BasePath />
+        <ResourcePreloader />
+        <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
+        <link rel="stylesheet" href="@Assets["app.css"]" />
+        <link rel="stylesheet" href="@Assets["Example.styles.css"]" />
+        <ImportMap />
+        <link rel="icon" type="image/png" href="favicon.png" />
+        <HeadOutlet />
+        <link rel="stylesheet" href="lesson/lesson.css" />
+    <link rel="stylesheet" href="lesson/syntax.css" /></head>
+
+    <body>
+        <div class="course-shell">
+            <section class="course-playground">
+                <Routes />
+            </section>
+            <aside class="course-reference">
+                <Course.Learning.LessonGuide />
+            </aside>
+        </div>
+        <ReconnectModal />
+        <script src="@Assets["_framework/blazor.web.js"]">
+        </script>
+        <script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module">
+        </script>
+    </body>
+
+</html>

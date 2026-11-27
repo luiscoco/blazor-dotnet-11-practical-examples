@@ -1,0 +1,20 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 209</PageTitle>
+<h1>Measure Interactive Server circuit memory and scalability</h1>
+<button @onclick="Run">Measure rendering workload</button>
+<output>@result</output>
+<ul>@foreach(var item in visible){<li @key="item">@item</li>}</ul>
+@code {
+    private string result = "";
+    private int[] visible = [];
+    private async Task Run()
+    {
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        visible = Enumerable.Range(1, 1000).ToArray();
+        StateHasChanged();
+        await Task.Yield();
+        timer.Stop();
+        result = $"Scheduled 1,000 keyed rows in {timer.Elapsed.TotalMilliseconds:F2} ms; use browser Performance to measure painting.";
+    }
+}

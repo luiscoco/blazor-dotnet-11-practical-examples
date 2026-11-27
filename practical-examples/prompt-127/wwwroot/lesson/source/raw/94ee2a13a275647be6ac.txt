@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 127</PageTitle>
+<h1>Implement bookmarkable UI state through URL query parameters</h1>
+@inject NavigationManager Nav
+<label>Search <input @bind="query"/>
+</label>
+<button @onclick="Apply">Apply bookmarkable filter</button>
+<p>Current filter: @Query</p>
+<ul>@foreach(var s in matches){<li>@s</li>}</ul>
+@code {
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Query { get; set; }
+
+    private string query = "";
+    protected override void OnParametersSet() => query = Query ?? "";
+    private IEnumerable<string> matches => new[]
+    {
+        "Razor",
+        "Forms",
+        "APIs"
+    }.Where(x => x.Contains(Query ?? "", StringComparison.OrdinalIgnoreCase));
+
+    private void Apply() => Nav.NavigateTo(Nav.GetUriWithQueryParameter("q", query));
+}

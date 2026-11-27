@@ -1,0 +1,6 @@
+section {
+  padding-inline: 2rem;
+  border-inline-start: 5px solid #155cc4;
+  margin-block: 1rem;
+  text-align: start;
+}

@@ -1,0 +1,37 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 107</PageTitle>
+<h1>Validate username availability against a remote API</h1>
+@using System.Net.Http.Json
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<EditForm Model="Model" OnValidSubmit="Check">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Username <InputText @bind-Value="Model.UserName"/>
+    </label>
+    <button type="submit">Check against the HTTP API</button>
+</EditForm>
+<section class="lab-evidence">
+    <p>Request: @request</p>
+    <p role="status">@message</p>
+</section>
+<p>Try ada, then a different lowercase username. An availability result does not reserve a name.</p>
+@code {
+    private Registration Model = new();
+    private string request = "", message = "Not checked";
+    private async Task Check()
+    {
+        request = Nav.ToAbsoluteUri("api/usernames/" + Uri.EscapeDataString(Model.UserName)).ToString();
+        using var client = Clients.CreateClient();
+        try
+        {
+            var result = await client.GetFromJsonAsync<UserNameStatus>(request);
+            message = result?.Available == true ? "Available: the server file contains no matching username" : "Taken: the server found this username";
+        }
+        catch (HttpRequestException e)
+        {
+            message = "API request failed: " + e.StatusCode;
+        }
+    }
+}

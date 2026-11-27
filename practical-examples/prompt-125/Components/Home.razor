@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 125</PageTitle>
+<h1>Store user preferences in browser localStorage</h1>
+@inject IJSRuntime JS
+<label>Preferred track <select @bind="track" @bind:after="Save">
+        <option>Razor</option>
+        <option>Forms</option>
+        <option>APIs</option>
+    </select>
+</label>
+<p>Stored using localStorage.</p>
+@code {
+    private string track = "Razor";
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            track = await JS.InvokeAsync<string?>("localStorage.getItem", "track") ?? "Razor";
+            StateHasChanged();
+        }
+    }
+
+    private async Task Save() => await JS.InvokeVoidAsync("localStorage.setItem", "track", track);
+}

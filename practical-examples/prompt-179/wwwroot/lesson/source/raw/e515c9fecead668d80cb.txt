@@ -1,0 +1,14 @@
+@page "/auth-state"
+@using Microsoft.AspNetCore.Components.Authorization
+@inject AuthenticationStateProvider State
+<h1>Authentication state</h1>
+<button @onclick="Read">Refresh display</button>
+<p>@name</p>
+@code {
+    private string name = "";
+    private async Task Read()
+    {
+        var state = await State.GetAuthenticationStateAsync();
+        name = state.User.Identity?.Name ?? "Anonymous";
+    }
+}

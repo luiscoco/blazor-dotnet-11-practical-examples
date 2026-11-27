@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+98,"Implement radio selections using InputRadioGroup","InputRadioGroup coordinates mutually exclusive inputs and binds a strongly typed enum value.",
+[new LessonStep("Choose Online","Exactly one radio is selected and the typed model changes to Online."),new LessonStep("Switch to Onsite","The derived price changes with the selected enum value.")],
+[new SourceSnippet("Components/Home.razor",1,26,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Lesson 098</PageTitle>\n<h1>Implement radio selections using InputRadioGroup</h1>\n<EditForm Model=\"Model\" FormName=\"lesson-98\" OnValidSubmit=\"Save\">\n    <DataAnnotationsValidator/>\n    <ValidationSummary/>\n    <InputRadioGroup @bind-Value=\"Model.Delivery\">\n        <label>\n            <InputRadio Value=\"DeliveryMode.Onsite\"/> Attend onsite</label>\n        <label>\n            <InputRadio Value=\"DeliveryMode.Online\"/> Attend online</label>\n    </InputRadioGroup>\n    <button type=\"submit\">Submit this model</button>\n</EditForm>\n<section class=\"lab-evidence\">\n    <h2>Bound model</h2>\n    <Course.Learning.CodeBlock Code=\"@(System.Text.Json.JsonSerializer.Serialize(Model))\" Language=\"json\" />\n    <p role=\"status\">@message</p>\n</section>\n@code {\n    private Registration Model { get; set; } = new();\n\n    private string message = \"Not submitted\";\n    private void Save() => message = \"Accepted model: \" + System.Text.Json.JsonSerializer.Serialize(Model);\n}"),new SourceSnippet("Registration.cs",1,14,"using System.ComponentModel.DataAnnotations;\n\nnamespace Example;\npublic enum DeliveryMode\n{\n    Onsite,\n    Online\n}\n\npublic class Registration\n{\n    public DeliveryMode Delivery { get; set; } = DeliveryMode.Onsite;\n    public decimal Price => Delivery == DeliveryMode.Onsite ? 39m : 29m;\n}")]);
+}

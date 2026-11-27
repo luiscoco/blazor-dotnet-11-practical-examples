@@ -1,0 +1,27 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 007</PageTitle>
+<h1>Explain and demonstrate the default Blazor project structure</h1>
+<p>Select a file to see its responsibility in the running application.</p>
+<div class="lab-columns">
+    <nav aria-label="Project files">@foreach(var file in files){<button @onclick="()=>selected=file">@file</button>}</nav>
+    <section class="lab-evidence">
+        <h2>@selected</h2>
+        <p>@roles[selected]</p>
+    </section>
+</div>
+<p>Match each file to its implementation in the code panel.</p>
+@code {
+    private string selected = "Program.cs";
+    private string[] files = ["Program.cs", "Example.csproj", "Components/App.razor", "Components/Routes.razor", "Components/Home.razor", "wwwroot/app.css", "Properties/launchSettings.json"];
+    private Dictionary<string, string> roles = new()
+    {
+        ["Program.cs"] = "Registers services and maps endpoints.",
+        ["Example.csproj"] = "Selects the SDK, framework and packages.",
+        ["Components/App.razor"] = "Owns the HTML document and boot script.",
+        ["Components/Routes.razor"] = "Matches URLs to components.",
+        ["Components/Home.razor"] = "Contains this project explorer.",
+        ["wwwroot/app.css"] = "Provides public global styles.",
+        ["Properties/launchSettings.json"] = "Defines local launch settings."
+    };
+}

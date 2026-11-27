@@ -1,0 +1,6 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 027</PageTitle>
+<h1>Demonstrate @@using, @@namespace, and _Imports.razor</h1>
+<SummaryCard/>
+<SummaryCard/>

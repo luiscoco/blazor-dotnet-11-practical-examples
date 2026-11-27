@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 117</PageTitle>
+<h1>Use EnvironmentView to display environment-specific components</h1>
+<EnvironmentView Include="Development,Staging">
+    <article>Pre-production diagnostics are visible.</article>
+</EnvironmentView>
+<EnvironmentView Exclude="Development,Staging">
+    <article>Production workshop booking.</article>
+</EnvironmentView>

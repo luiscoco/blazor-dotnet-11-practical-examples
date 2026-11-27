@@ -1,0 +1,11 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 118</PageTitle>
+<h1>Build a simple feature-flag service</h1>
+@inject FeatureFlags Flags
+<p>Current booking mode: @(Flags.NewCheckout ? "Express checkout" : "Standard checkout")</p>@if(Flags.NewCheckout){<button @onclick="Express">Express booking</button>}else{<button @onclick="Standard">Start booking</button>}<output>@message</output>
+@code {
+    private string message = "";
+    private void Express() => message = "Express booking started";
+    private void Standard() => message = "Standard booking started";
+}

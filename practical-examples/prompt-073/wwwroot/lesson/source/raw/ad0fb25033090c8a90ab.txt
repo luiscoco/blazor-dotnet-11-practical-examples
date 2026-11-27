@@ -1,0 +1,12 @@
+@rendermode InteractiveServer
+<aside class="demo-sidebar">
+    <button @onclick="()=>open=!open" aria-expanded="@open" aria-controls="site-nav">Toggle navigation</button>
+    <nav id="site-nav" hidden="@(!open)">
+        <NavLink href="/" Match="NavLinkMatch.All">Overview</NavLink>
+        <NavLink href="/reports">Reports</NavLink>
+    </nav>
+    <p>Menu state: @(open?"expanded":"collapsed")</p>
+</aside>
+@code {
+    private bool open = true;
+}

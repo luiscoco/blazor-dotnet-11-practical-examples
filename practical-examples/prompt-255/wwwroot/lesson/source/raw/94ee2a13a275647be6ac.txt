@@ -1,0 +1,24 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 255</PageTitle>
+<h1>Deploy containerized Blazor to Azure Container Apps</h1>
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Host
+@inject NavigationManager Nav
+<p class="lab-intro">Build and push the image to your real registry, then use the included deployment script with actual resource names.</p>
+<dl>
+    <dt>Actual host environment</dt>
+    <dd>@Host.EnvironmentName</dd>
+    <dt>Process instance</dt>
+    <dd>@Environment.ProcessId</dd>
+    <dt>Runtime</dt>
+    <dd>@System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</dd>
+    <dt>Application URL</dt>
+    <dd>@Nav.BaseUri</dd>
+    <dt>Server UTC</dt>
+    <dd>@now.ToString("O")</dd>
+</dl>
+<button @onclick="()=>now=DateTimeOffset.UtcNow">Refresh host observation</button>
+<a href="health">Check real health endpoint</a>
+@code {
+    private DateTimeOffset now = DateTimeOffset.UtcNow;
+}

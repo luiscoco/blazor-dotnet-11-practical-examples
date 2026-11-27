@@ -1,0 +1,10 @@
+{
+  "name": "Workshop field catalog",
+  "short_name": "Workshops",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf3fa",
+  "theme_color": "#122a48",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

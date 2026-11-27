@@ -1,0 +1,9 @@
+@namespace Course.Learning
+<pre class="course-code-block @Class" tabindex="0" data-language="@Language"><code class="syntax">@((Microsoft.AspNetCore.Components.MarkupString)markup)</code></pre>
+@code {
+    [Microsoft.AspNetCore.Components.Parameter] public string? Code { get; set; }
+    [Microsoft.AspNetCore.Components.Parameter] public string Language { get; set; } = "text";
+    [Microsoft.AspNetCore.Components.Parameter] public string? Class { get; set; }
+    private string markup = "";
+    protected override void OnParametersSet() => markup = RuntimeCodeColour.Highlight(Code ?? "", Language);
+}

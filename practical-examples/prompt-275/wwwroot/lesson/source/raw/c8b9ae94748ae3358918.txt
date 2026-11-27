@@ -1,0 +1,6 @@
+@namespace Browser
+@using System.Globalization
+<h2>Hydrated culture</h2>
+<p>Culture: @CultureInfo.CurrentCulture.Name</p>
+<p>@(1234.56m.ToString("C"))</p>
+<p>@DateTime.Today.ToString("D")</p>

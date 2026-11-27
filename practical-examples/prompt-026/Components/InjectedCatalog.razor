@@ -1,0 +1,9 @@
+<section class="lab-evidence">
+    <h2>Using [Inject]</h2>
+    <p>Service ID: @Catalog.Id</p>
+    <ul>@foreach(var name in Catalog.All()){<li>@name</li>}</ul>
+</section>
+@code {
+    [Inject]
+    private WorkshopCatalog Catalog { get; set; } = default!;
+}

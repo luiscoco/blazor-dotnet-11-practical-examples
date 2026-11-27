@@ -1,0 +1,39 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 104</PageTitle>
+<h1>Implement field-level validation using EditContext</h1>
+@implements IDisposable
+<EditForm EditContext="context" OnValidSubmit="Save">
+    <label>Notes, maximum 20 characters <InputTextArea @bind-Value="Model.Notes"/>
+    </label>
+    <ValidationMessage For="()=>Model.Notes"/>
+    <button type="submit">Save notes</button>
+</EditForm>
+<section class="lab-evidence">
+    <p>Length: @Model.Notes.Length</p>
+    <p>Custom field errors: @context.GetValidationMessages().Count()</p>
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model = new();
+    private EditContext context = default!;
+    private ValidationMessageStore errors = default!;
+    private string message = "";
+    protected override void OnInitialized()
+    {
+        context = new(Model);
+        errors = new(context);
+        context.OnFieldChanged += Changed;
+    }
+
+    private void Changed(object? sender, FieldChangedEventArgs e)
+    {
+        errors.Clear(e.FieldIdentifier);
+        if (Model.Notes.Length > 20)
+            errors.Add(e.FieldIdentifier, "Keep notes at or below 20 characters.");
+        context.NotifyValidationStateChanged();
+    }
+
+    private void Save() => message = "Notes accepted";
+    public void Dispose() => context.OnFieldChanged -= Changed;
+}

@@ -1,0 +1,29 @@
+@attribute [System.ComponentModel.DisplayName("Directive lifecycle lab")]
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 029</PageTitle>
+<h1>Apply @@attribute, @@implements, and @@inherits</h1>
+@inherits WorkshopBase
+@implements IDisposable
+<p>Base class: @GetType().BaseType?.Name</p>
+<p>Implements IDisposable: @typeof(IDisposable).IsAssignableFrom(GetType())</p>
+<p>Attribute: @((Attribute.GetCustomAttribute(GetType(),typeof(System.ComponentModel.DisplayNameAttribute)) as System.ComponentModel.DisplayNameAttribute)?.DisplayName)</p>
+<p>Session: @SessionName</p>
+<p>Elapsed: @elapsed seconds</p>
+@code {
+    private int elapsed;
+    private System.Threading.Timer? timer;
+    protected override void OnInitialized()
+    {
+        timer = new(_ =>
+        {
+            _ = InvokeAsync(() =>
+            {
+                elapsed++;
+                StateHasChanged();
+            });
+        }, null, 1000, 1000);
+    }
+
+    public void Dispose() => timer?.Dispose();
+}

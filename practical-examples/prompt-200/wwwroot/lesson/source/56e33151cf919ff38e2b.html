@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TickService.cs</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>TickService.cs</h1><p>Prompt 200 · C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/56e33151cf919ff38e2b.txt" download="TickService.cs">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-csharp"><span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.Extensions.Hosting</span><span class="tok-p">;</span>
+
+<span class="tok-k">namespace</span><span class="tok-w"> </span><span class="tok-nn">Example</span><span class="tok-p">;</span>
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">sealed</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nc">TickState</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">Count</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-n">DateTimeOffset</span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">LastTick</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">event</span><span class="tok-w"> </span><span class="tok-n">Action</span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">Changed</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">Tick</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">Count</span><span class="tok-o">++</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">LastTick</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">DateTimeOffset</span><span class="tok-p">.</span><span class="tok-n">UtcNow</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Changed</span><span class="tok-o">?.</span><span class="tok-n">Invoke</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+
+<span class="tok-k">public</span><span class="tok-w"> </span><span class="tok-k">sealed</span><span class="tok-w"> </span><span class="tok-k">class</span><span class="tok-w"> </span><span class="tok-nf">TickService</span><span class="tok-p">(</span><span class="tok-n">TickState</span><span class="tok-w"> </span><span class="tok-n">state</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-n">BackgroundService</span>
+<span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">ExecuteAsync</span><span class="tok-p">(</span><span class="tok-n">CancellationToken</span><span class="tok-w"> </span><span class="tok-n">stoppingToken</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">using</span><span class="tok-w"> </span><span class="tok-nn">var</span><span class="tok-w"> </span><span class="tok-n">timer</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-w"> </span><span class="tok-n">PeriodicTimer</span><span class="tok-p">(</span><span class="tok-n">TimeSpan</span><span class="tok-p">.</span><span class="tok-n">FromSeconds</span><span class="tok-p">(</span><span class="tok-mi">2</span><span class="tok-p">));</span>
+<span class="tok-w">        </span><span class="tok-k">try</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-k">while</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">timer</span><span class="tok-p">.</span><span class="tok-n">WaitForNextTickAsync</span><span class="tok-p">(</span><span class="tok-n">stoppingToken</span><span class="tok-p">))</span>
+<span class="tok-w">                </span><span class="tok-n">state</span><span class="tok-p">.</span><span class="tok-n">Tick</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-k">catch</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">OperationCanceledException</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

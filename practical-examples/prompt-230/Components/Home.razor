@@ -1,0 +1,22 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 230</PageTitle>
+<h1>Build a responsive UI with loading, empty and error states</h1>
+<button @onclick="() => Load(false,false)">Load workshops</button>
+<button @onclick="() => Load(true,false)">Show empty</button>
+<button @onclick="() => Load(false,true)">Show error</button>@if(loading){<p role="status">Loading…</p>}else if(error is not null){<p role="alert">@error</p>}else if(items.Length==0){<p>No workshops found.</p>}else{<div class="grid">@foreach(var item in items){<article>@item</article>}</div>}
+@code {
+    private bool loading;
+    private string? error;
+    private string[] items = [];
+    private async Task Load(bool empty, bool fail)
+    {
+        loading = true;
+        error = null;
+        await Task.Delay(500);
+        items = empty ? [] : ["Razor", "Forms", "APIs"];
+        if (fail)
+            error = "The workshop service is unavailable. Try again.";
+        loading = false;
+    }
+}

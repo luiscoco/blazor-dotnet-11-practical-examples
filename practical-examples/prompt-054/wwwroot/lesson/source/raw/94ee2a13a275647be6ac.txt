@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 054</PageTitle>
+<h1>Configure binding events using @@bind:event</h1>
+<label>Badge name <input @bind="name" @bind:event="oninput"/>
+</label>
+<output>Preview: @name</output>
+@code {
+    private string name = "Ada";
+}

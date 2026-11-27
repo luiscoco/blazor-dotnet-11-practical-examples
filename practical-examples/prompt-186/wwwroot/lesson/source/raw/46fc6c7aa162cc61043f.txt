@@ -1,0 +1,27 @@
+@page "/"
+
+<PageTitle>Lesson 186</PageTitle>
+<h1>Design tenant isolation for a multi-tenant Blazor application</h1>
+@using Microsoft.AspNetCore.Components.Authorization
+<p class="lab-intro">The server derives tenant_id from the authenticated claims. An account without a tenant claim is forbidden.</p>
+<nav>
+    <a href="api/tenant-records">Request tenant records</a> · <a href="api/private">Inspect authenticated identity</a>
+</nav>
+<AuthorizeView>
+    <Authorized Context="member">
+        <section class="lab-evidence">
+            <h2>Authenticated principal</h2>
+            <p>@member.User.Identity?.Name</p>
+            <dl>@foreach(var claim in member.User.Claims.Where(c=>c.Type==System.Security.Claims.ClaimTypes.NameIdentifier||c.Type==System.Security.Claims.ClaimTypes.Role||c.Type=="permission"||c.Type=="tenant_id")){<dt>@claim.Type</dt>
+                <dd>@claim.Value</dd>}</dl>
+
+            <p>Protected content visible to this authenticated account.</p>
+        </section>
+    </Authorized>
+    <NotAuthorized>
+        <p role="status">Anonymous principal. Sign in to compare the authenticated state.</p>
+    </NotAuthorized>
+</AuthorizeView>
+<p>
+    <a href="Account/Manage">Account settings</a> · <a href="Account/Login">Sign in</a>
+</p>

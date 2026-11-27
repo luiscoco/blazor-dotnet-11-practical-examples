@@ -1,0 +1,12 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 140</PageTitle>
+<h1>Integrate Chart.js into a reusable Blazor chart component</h1>
+<p>Each reusable SalesChart owns its Chart.js instance. Change the parameters to update the existing chart.</p>
+<button @onclick="()=>values=[values[0]+1,values[1]+2,values[2]+1]">Add bookings</button>
+<SalesChart Values="values"/>
+<h2>Independent second instance</h2>
+<SalesChart Values="second"/>
+@code {
+    private int[] values = [12, 9, 7], second = [3, 5, 2];
+}

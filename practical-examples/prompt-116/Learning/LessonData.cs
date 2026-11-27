@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+116,"Implement environment-specific configuration and behavior","Environment-specific startup selects suitable diagnostics and error handling. Development details should not be exposed by the production error page.",
+[new LessonStep("Run under Development then Production","The host environment and configured banner differ."),new LessonStep("Inspect environment-specific configuration","The selected environment controls the settings overlay.")],
+[new SourceSnippet("Components/Home.razor",1,8,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Prompt 116</PageTitle>\n<h1>Implement environment-specific configuration and behavior</h1>\n@inject IWebHostEnvironment Environment\n@inject IConfiguration Config\n<p>Environment: @Environment.EnvironmentName</p>\n<p>Banner: @Config[\"Banner\"]</p>"),new SourceSnippet("Program.cs",1,20,"using Example;\nusing Example.Components;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\nvar app = builder.Build();\nif (!app.Environment.IsDevelopment())\n{\n    app.UseExceptionHandler(\"/error\");\n    app.UseHsts();\n}\n\napp.UseAntiforgery();\napp.MapStaticAssets();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"healthy\", prompt = 116 }));\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\napp.Run();\npublic partial class Program\n{\n}"),new SourceSnippet("Example.csproj",1,10,"<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net11.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Example</RootNamespace>\n    <UserSecretsId>blazor-course-116</UserSecretsId>\n  </PropertyGroup>\n  <ItemGroup/>\n</Project>"),new SourceSnippet("global.json",1,6,"{\n  \"sdk\": {\n    \"version\": \"11.0.100\",\n    \"rollForward\": \"latestFeature\"\n  }\n}")]);
+}

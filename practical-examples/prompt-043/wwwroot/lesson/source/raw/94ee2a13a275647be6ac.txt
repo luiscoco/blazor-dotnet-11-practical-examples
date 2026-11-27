@@ -1,0 +1,29 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 043</PageTitle>
+<h1>Demonstrate OnAfterRender and OnAfterRenderAsync</h1>
+<label>Auto-focused field <input @ref="field"/>
+</label>
+<button @onclick="()=>updates++">Rerender: @updates</button>
+<p role="status">@status</p>
+<p>After-render calls: @afterRenders</p>
+<p>Only the first interactive render focuses the field. Later renders do not steal focus.</p>
+@code {
+    private ElementReference field;
+    private int updates, afterRenders;
+    private string status = "Waiting for interactive rendering";
+    protected override void OnAfterRender(bool firstRender)
+    {
+        afterRenders++;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await field.FocusAsync();
+            status = "OnAfterRenderAsync(firstRender: true) focused the actual input";
+            StateHasChanged();
+        }
+    }
+}

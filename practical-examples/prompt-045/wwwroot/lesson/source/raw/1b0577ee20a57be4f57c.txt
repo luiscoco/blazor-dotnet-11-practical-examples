@@ -1,0 +1,22 @@
+<section class="lab-evidence">
+    <h2>Child render snapshot</h2>
+    <p>@Snapshot()</p>
+    <p>Revision bucket: @Revision · Parent tick at this render: @ParentTick</p>
+</section>
+@code {
+    [Parameter]
+    public int Revision { get; set; }
+
+    [Parameter]
+    public int ParentTick { get; set; }
+
+    private int last = -1, renders;
+    private string Snapshot()
+    {
+        renders++;
+        return $"Actual child renders: {renders}";
+    }
+
+    protected override bool ShouldRender() => Revision != last;
+    protected override void OnAfterRender(bool firstRender) => last = Revision;
+}

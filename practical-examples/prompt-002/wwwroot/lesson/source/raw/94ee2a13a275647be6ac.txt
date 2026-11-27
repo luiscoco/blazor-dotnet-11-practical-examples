@@ -1,0 +1,34 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 002</PageTitle>
+<h1>Create a Blazor Web App using the .NET CLI</h1>
+<p>This is the Blazor Web App produced by the CLI. Follow its startup pipeline and prove that a Razor event reaches an interactive renderer.</p>
+<Course.Learning.CodeBlock Code="@("dotnet new blazor -n Example --interactivity Server\ndotnet run")" Language="powershell" />
+<section class="lab-evidence">
+    <dl>
+        <dt>Renderer</dt>
+        <dd>@RendererInfo.Name</dd>
+        <dt>Interactive</dt>
+        <dd>@RendererInfo.IsInteractive</dd>
+        <dt>Events handled</dt>
+        <dd>@events</dd>
+    </dl>
+    <button @onclick="Handle">Handle a Razor event</button>
+    <p role="status">@lastEvent</p>
+</section>
+<h2>Follow the startup path</h2>
+<ol>
+    <li>Program.cs registers Razor components.</li>
+    <li>App.razor provides the HTML document.</li>
+    <li>Routes.razor selects Home.</li>
+    <li>The button updates C# state and rendered HTML.</li>
+</ol>
+@code {
+    private int events;
+    private string lastEvent = "No event handled";
+    private void Handle()
+    {
+        events++;
+        lastEvent = $"Event {events} handled at {DateTimeOffset.UtcNow:O}";
+    }
+}

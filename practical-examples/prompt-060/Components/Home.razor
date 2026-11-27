@@ -1,0 +1,30 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 060</PageTitle>
+<h1>Implement a drag-and-drop task board with Blazor events</h1>
+<div class="grid">
+    <section>
+        <h2>To do</h2>@foreach(var task in tasks.Where(x=>!x.Done)){<article draggable="true" @ondragstart="() => dragged=task">
+            <p>@task.Title</p>
+            <button @onclick="() => task.Done=true">Move to done</button>
+        </article>}</section>
+    <section @ondragover:preventDefault="true" @ondrop="Drop">
+        <h2>Done</h2>@foreach(var task in tasks.Where(x=>x.Done)){<article>@task.Title <button @onclick="() => task.Done=false">Move to do</button>
+        </article>}</section>
+</div>
+@code {
+    private sealed class WorkItem(string title)
+    {
+        public string Title = title;
+        public bool Done;
+    }
+
+    private List<WorkItem> tasks = [new("Prepare slides"), new("Test workshop"), new("Send invitations")];
+    private WorkItem? dragged;
+    private void Drop()
+    {
+        if (dragged is not null)
+            dragged.Done = true;
+        dragged = null;
+    }
+}

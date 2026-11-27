@@ -1,0 +1,9 @@
+@page "/"
+<PageTitle>Prompt 081</PageTitle>
+<h1>Build a content website using static SSR without interactive components</h1>
+<nav>
+    <a href="/">Schedule</a>
+    <a href="/about">About</a>
+</nav>
+<h2>Today’s workshops</h2>
+<p>09:00 Razor · 11:00 Forms · 14:00 APIs</p>

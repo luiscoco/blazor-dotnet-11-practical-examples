@@ -1,0 +1,5 @@
+{
+  "editor.semanticHighlighting.enabled": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.formatOnSave": true
+}

@@ -1,0 +1,9 @@
+@page "/"
+<PageTitle>Prompt 089</PageTitle>
+<h1>Preserve JavaScript-enhanced DOM elements across navigation</h1>
+<nav>
+    <a href="/">Home</a>
+    <a href="/next">Next</a>
+</nav>
+<div id="clock" data-permanent>Clock starting…</div>
+<p>Enhanced navigation preserves the clock element.</p>

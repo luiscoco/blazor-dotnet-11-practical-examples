@@ -1,0 +1,18 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 031</PageTitle>
+<h1>Create a reusable button component with configurable parameters</h1>
+<label>Button text <input @bind="caption" @bind:event="oninput"/>
+</label>
+<label>
+    <input type="checkbox" @bind="disabled"/> Disabled parameter</label>
+<label>
+    <input type="checkbox" @bind="danger"/> Change CSS class parameter</label>
+<section class="lab-evidence">
+    <ActionButton Text="@caption" Disabled="@disabled" CssClass="@(danger?"lab-danger":"button")"/>
+</section>
+<p>This lesson configures a reusable button's presentation. Child click callbacks are introduced in Prompt 033.</p>
+@code {
+    private string caption = "Save draft";
+    private bool disabled, danger;
+}

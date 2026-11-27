@@ -1,0 +1,28 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 094</PageTitle>
+<h1>Implement numeric fields using InputNumber</h1>
+<EditForm Model="Model" FormName="lesson-94" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Quantity (int) <InputNumber @bind-Value="Model.Quantity"/>
+    </label>
+    <ValidationMessage For="()=>Model.Quantity"/>
+    <label>Unit price (decimal) <InputNumber @bind-Value="Model.Price" step="0.01"/>
+    </label>
+    <ValidationMessage For="()=>Model.Price"/>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <p>Calculated total: @(Model.Quantity * Model.Price)</p>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+<p>Total is calculated from the numeric properties. Empty or unparseable numeric input produces field validation feedback.</p>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

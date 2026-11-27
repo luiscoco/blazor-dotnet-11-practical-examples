@@ -1,0 +1,9 @@
+:root {
+  --accent: #145cbd;
+}
+.variable-demo h2 {
+  color: var(--accent);
+}
+.variable-demo article {
+  border-top: 6px solid var(--accent);
+}

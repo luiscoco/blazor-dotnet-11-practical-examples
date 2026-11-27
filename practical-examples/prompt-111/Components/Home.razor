@@ -1,0 +1,19 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 111</PageTitle>
+<h1>Register and inject singleton, scoped and transient services</h1>
+<button @onclick="()=>generation++">Recreate the second component</button>
+<div class="lab-columns">
+    <section>
+        <h2>First component</h2>
+        <LifetimePanel/>
+    </section>
+    <section>
+        <h2>Second component</h2>
+        <LifetimePanel @key="generation"/>
+    </section>
+</div>
+<p>These two children receive the same circuit scope but distinct transient instances.</p>
+@code {
+    private int generation;
+}

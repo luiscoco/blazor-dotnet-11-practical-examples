@@ -1,0 +1,23 @@
+@page "/"
+<PageTitle>Prompt 187</PageTitle>
+<h1>Demonstrate CSRF protection for static SSR forms in .NET 11</h1>
+<EditForm Model="Model" FormName="booking" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <label>Attendee <InputText @bind-Value="Model!.Name"/>
+    </label>
+    <button type="submit">Book</button>
+</EditForm>
+<output>@message</output>
+@code {
+    [SupplyParameterFromForm]
+    private Booking? Model { get; set; }
+
+    protected override void OnInitialized() => Model ??= new();
+    private string message = "";
+    private void Save() => message = "Booking accepted";
+    public class Booking
+    {
+        [Required]
+        public string Name { get; set; } = "";
+    }
+}

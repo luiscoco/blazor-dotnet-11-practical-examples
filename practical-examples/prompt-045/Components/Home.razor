@@ -1,0 +1,10 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 045</PageTitle>
+<h1>Implement conditional rendering using ShouldRender</h1>
+<button @onclick="()=>updates++">Update parent: @updates</button>
+<p>The parent supplies a new ParentTick on every click, but the child permits rendering only when its revision bucket changes.</p>
+<ExpensiveSummary Revision="@(updates/3)" ParentTick="@updates"/>
+@code {
+    private int updates;
+}

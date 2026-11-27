@@ -1,0 +1,18 @@
+<section class="lab-evidence">
+    <dl>
+        <dt>Initialization ID</dt>
+        <dd>@instance</dd>
+        <dt>Created</dt>
+        <dd>@created.ToString("O")</dd>
+        <dt>Renderer</dt>
+        <dd>@RendererInfo.Name</dd>
+        <dt>Interactive</dt>
+        <dd>@RendererInfo.IsInteractive</dd>
+    </dl>
+    <button @onclick="()=>clicks++" disabled="@(!RendererInfo.IsInteractive)">Events: @clicks</button>
+</section>
+@code {
+    private Guid instance = Guid.NewGuid();
+    private DateTimeOffset created = DateTimeOffset.UtcNow;
+    private int clicks;
+}

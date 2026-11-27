@@ -1,0 +1,8 @@
+@page "/orders/{OrderId:int}"
+<h1>Order @OrderId</h1>
+<p>Route constraints require an integer.</p>
+<a href="/">Back</a>
+@code {
+    [Parameter]
+    public int OrderId { get; set; }
+}

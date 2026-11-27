@@ -1,0 +1,21 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 056</PageTitle>
+<h1>Execute post-binding logic using @@bind:after</h1>
+<label>Find a workshop <input @bind="query" @bind:after="Search"/>
+</label>
+<ul>@foreach(var item in results){<li>@item</li>}</ul>
+@code {
+    private string query = "";
+    private string[] results = [];
+    private Task Search()
+    {
+        results = new[]
+        {
+            "Razor",
+            "Forms",
+            "APIs"
+        }.Where(x => x.Contains(query, StringComparison.OrdinalIgnoreCase)).ToArray();
+        return Task.CompletedTask;
+    }
+}

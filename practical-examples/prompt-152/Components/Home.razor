@@ -1,0 +1,32 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 152</PageTitle>
+<h1>Connect a server-side Blazor application to SQL Server</h1>
+@using Microsoft.EntityFrameworkCore
+@inject IConfiguration Configuration
+@inject IDbContextFactory<CatalogDb> Factory
+    <p>Set <code>ConnectionStrings__Catalog</code> to your real SQL Server connection string before starting. Credentials are never displayed here.</p>
+    <p>Connection configured: @(string.IsNullOrWhiteSpace(Configuration.GetConnectionString("Catalog"))?"No":"Yes")</p>
+    <button @onclick="Connect">Check real SQL Server connection</button>
+    <output role="status">@message</output>
+@code {
+    private string message = "Not connected.";
+    private async Task Connect()
+    {
+        if (string.IsNullOrWhiteSpace(Configuration.GetConnectionString("Catalog")))
+        {
+            message = "Configure ConnectionStrings__Catalog and restart.";
+            return;
+        }
+
+        try
+        {
+            await using var db = await Factory.CreateDbContextAsync();
+            message = await db.Database.CanConnectAsync() ? "Connected to real SQL Server." : "SQL Server did not accept the connection.";
+        }
+        catch (Exception ex)
+        {
+            message = "Connection failed: " + ex.GetType().Name;
+        }
+    }
+}

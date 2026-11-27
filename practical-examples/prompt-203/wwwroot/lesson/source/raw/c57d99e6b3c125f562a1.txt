@@ -1,0 +1,13 @@
+<article>Summary version: @Value; renders: @renders</article>
+@code {
+    [Parameter]
+    public int Value { get; set; }
+
+    private int last = -1, renders;
+    protected override bool ShouldRender() => Value != last;
+    protected override void OnAfterRender(bool first)
+    {
+        last = Value;
+        renders++;
+    }
+}

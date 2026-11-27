@@ -1,0 +1,4 @@
+<button @onclick="Fail">Simulate widget failure</button>
+@code {
+    private void Fail() => throw new InvalidOperationException("Training failure");
+}

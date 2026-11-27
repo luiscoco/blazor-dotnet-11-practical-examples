@@ -1,0 +1,12 @@
+<h2>@Title</h2>
+<p>Remaining: @(Seats-booked)</p>
+<button @onclick="() => booked++" disabled="@(booked>=Seats)">Reserve</button>
+@code {
+    [Parameter]
+    public string Title { get; set; } = "";
+
+    [Parameter]
+    public int Seats { get; set; }
+
+    private int booked;
+}

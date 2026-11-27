@@ -1,0 +1,38 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 265</PageTitle>
+<h1>Implement human approval for AI agent tool execution</h1>
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
+@using AGUI.Client
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<ChatPage Agent="agent" Placeholder="Book an accessible forms workshop">
+    <MessageListContent>
+        <BlockRenderer TBlock="FunctionApprovalBlock" Context="block">
+            <article>
+                <h2>Review requested booking</h2>
+                <p>Requested tool: @block.ToolName</p>
+                <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(block.Arguments,new System.Text.Json.JsonSerializerOptions{WriteIndented=true}))" Language="json" />@if(block.Status==ApprovalStatus.Pending){<button @onclick="block.Approve">Approve booking</button>
+                <button @onclick="() => block.Reject()">Reject</button>}</article>
+        </BlockRenderer>
+    </MessageListContent>
+</ChatPage>
+@code {
+    private UIAgent agent = default!;
+    private IChatClient remote = default!;
+    protected override void OnInitialized()
+    {
+        var http = Clients.CreateClient("agent");
+        http.BaseAddress = new Uri(Nav.BaseUri);
+        remote = new AGUIChatClient(new AGUIChatClientOptions(http, "/assistant"));
+        agent = new UIAgent(remote);
+    }
+
+    public void Dispose()
+    {
+        agent.Dispose();
+        remote.Dispose();
+    }
+}

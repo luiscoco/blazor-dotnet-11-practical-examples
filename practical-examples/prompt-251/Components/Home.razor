@@ -1,0 +1,24 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 251</PageTitle>
+<h1>Publish a Blazor Web App to Windows IIS</h1>
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Host
+@inject NavigationManager Nav
+<p class="lab-intro">Publish the app and install the .NET 11 Hosting Bundle on the real IIS host. Confirm web.config and application-pool settings.</p>
+<dl>
+    <dt>Actual host environment</dt>
+    <dd>@Host.EnvironmentName</dd>
+    <dt>Process instance</dt>
+    <dd>@Environment.ProcessId</dd>
+    <dt>Runtime</dt>
+    <dd>@System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</dd>
+    <dt>Application URL</dt>
+    <dd>@Nav.BaseUri</dd>
+    <dt>Server UTC</dt>
+    <dd>@now.ToString("O")</dd>
+</dl>
+<button @onclick="()=>now=DateTimeOffset.UtcNow">Refresh host observation</button>
+<a href="health">Check real health endpoint</a>
+@code {
+    private DateTimeOffset now = DateTimeOffset.UtcNow;
+}

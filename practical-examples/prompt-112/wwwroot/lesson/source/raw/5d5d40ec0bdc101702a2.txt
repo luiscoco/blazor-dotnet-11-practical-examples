@@ -1,0 +1,8 @@
+@inject SingletonStamp Singleton
+@inject ScopedStamp Scoped
+@inject TransientStamp Transient
+<article>
+    <p>Singleton: @Singleton.Id</p>
+    <p>Scoped: @Scoped.Id</p>
+    <p>Transient: @Transient.Id</p>
+</article>

@@ -1,0 +1,30 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 229</PageTitle>
+<h1>Implement optimistic UI updates with rollback on failure</h1>
+<p>Reserved seats: @seats</p>
+<label>
+    <input type="checkbox" @bind="fail"/> Simulate server rejection</label>
+<button @onclick="Reserve" disabled="@saving">Reserve optimistically</button>
+<output>@message</output>
+@code {
+    private int seats;
+    private bool fail, saving;
+    private string message = "";
+    private async Task Reserve()
+    {
+        saving = true;
+        var before = seats;
+        seats++;
+        message = "Saving…";
+        await Task.Delay(800);
+        if (fail)
+        {
+            seats = before;
+            message = "Server rejected the reservation; rolled back.";
+        }
+        else
+            message = "Reservation saved.";
+        saving = false;
+    }
+}

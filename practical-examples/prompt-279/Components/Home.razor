@@ -1,0 +1,37 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 279</PageTitle>
+<h1>Migrate navigation-menu JavaScript to CSP-compatible collocated modules</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<button id="toggle" aria-controls="workshop-nav" aria-expanded="false">Workshop navigation</button>
+<nav id="workshop-nav" hidden>
+    <a href="/">Overview</a>
+    <a href="/details">Details</a>
+</nav>
+@code {
+    private IJSObjectReference? module;
+    protected override async Task OnAfterRenderAsync(bool first)
+    {
+        if (first)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./Components/Home.razor.js");
+            await module.InvokeVoidAsync("attach");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

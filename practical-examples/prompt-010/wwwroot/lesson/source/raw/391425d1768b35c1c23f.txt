@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Example</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Contracts/**;Checks/**"/>
+    <Content Remove="Contracts/**;Checks/**"/>
+    <None Remove="Contracts/**;Checks/**"/>
+    <ProjectReference Include="Contracts/Contracts.csproj"/>
+  </ItemGroup>
+</Project>

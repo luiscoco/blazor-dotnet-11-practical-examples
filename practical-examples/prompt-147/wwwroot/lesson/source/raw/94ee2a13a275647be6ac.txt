@@ -1,0 +1,35 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 147</PageTitle>
+<h1>Configure resilient HTTP requests using retries and backoff</h1>
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<p>One GET encounters two HTTP 503 responses, then succeeds. The configured resilience handler performs retries with backoff.</p>
+<button @onclick="Run" disabled="@busy">Run real HTTP retry probe</button>
+<output role="status">@message</output>
+<Course.Learning.CodeBlock Code="@(response)" Language="json" />
+@code {
+    private bool busy;
+    private string message = "Ready", response = "";
+    private async Task Run()
+    {
+        busy = true;
+        var timer = System.Diagnostics.Stopwatch.StartNew();
+        try
+        {
+            using var c = Clients.CreateClient("products");
+            c.BaseAddress = new Uri(Nav.BaseUri);
+            using var result = await c.GetAsync($"api/retry-probe/{Guid.NewGuid()}");
+            response = await result.Content.ReadAsStringAsync();
+            message = $"Final HTTP {(int)result.StatusCode}; elapsed {timer.ElapsedMilliseconds} ms";
+        }
+        catch (Exception ex)
+        {
+            message = ex.GetType().Name + ": " + ex.Message;
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+}

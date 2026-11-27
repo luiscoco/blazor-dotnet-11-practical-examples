@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Account/Pages/Manage/Passkeys.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Account/Pages/Manage/Passkeys.razor</h1><p>Prompt 180 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/2bd34d5c514666c1708e.txt" download="Passkeys.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-k">@</span><span class="tok-n">page</span><span class="tok-w"> </span><span class="tok-s">&quot;/Account/Manage/Passkeys&quot;</span>
+
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Example.Data</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Identity</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">System.ComponentModel.DataAnnotations</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">System.Buffers.Text</span>
+
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">UserManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">IdentityRedirectManager</span><span class="tok-w"> </span><span class="tok-n">RedirectManager</span>
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>Manage your passkeys<span class="tok-p">&lt;/</span><span class="tok-nt">PageTitle</span><span class="tok-p">&gt;</span>
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>Manage your passkeys<span class="tok-p">&lt;/</span><span class="tok-nt">h3</span><span class="tok-p">&gt;</span>
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">StatusMessage</span> <span class="tok-na">Message</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">message</span>&quot; /&gt;
+
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">currentPasskeys</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Count</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-w"> </span><span class="tok-p">})</span>
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">table</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;table&quot;</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">tbody</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@foreach</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">passkey</span><span class="tok-w"> </span><span class="tok-k">in</span><span class="tok-w"> </span><span class="tok-n">currentPasskeys</span><span class="tok-p">)</span>
+                {
+                <span class="tok-p">&lt;</span><span class="tok-nt">tr</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">td</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span><span class="tok-k">@</span><span class="tok-n">PasskeyAuthenticators</span><span class="tok-p">.</span><span class="tok-n">GetDisplayName</span>(passkey)<span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">small</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;text-muted&quot;</span><span class="tok-p">&gt;</span>Created <span class="tok-k">@</span><span class="tok-n">passkey</span><span class="tok-p">.</span><span class="tok-n">CreatedAt</span><span class="tok-p">.</span><span class="tok-n">UtcDateTime</span><span class="tok-p">.</span><span class="tok-n">ToString</span>(&quot;MMM d, yyyy&quot;) (UTC)<span class="tok-p">&lt;/</span><span class="tok-nt">small</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">td</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;</span><span class="tok-nt">td</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@</span><span class="tok-p">{</span>
+<span class="tok-w">                        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">credentialId</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Base64Url</span><span class="tok-p">.</span><span class="tok-n">EncodeToString</span><span class="tok-p">(</span><span class="tok-n">passkey</span><span class="tok-p">.</span><span class="tok-n">CredentialId</span><span class="tok-p">);</span>
+<span class="tok-w">                        </span><span class="tok-p">}</span>
+                        <span class="tok-p">&lt;</span><span class="tok-nt">form</span> <span class="tok-k">@</span><span class="tok-n">formname</span>=&quot;<span class="tok-k">@</span><span class="tok-p">(</span><span class="tok-s">$&quot;update-passkey-{credentialId}&quot;</span><span class="tok-p">)</span>&quot; <span class="tok-k">@</span><span class="tok-n">onsubmit</span>=&quot;UpdatePasskey&quot; method=&quot;post&quot;&gt;
+                            <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                                <span class="tok-p">&lt;</span><span class="tok-nt">input</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;hidden&quot;</span> <span class="tok-na">name</span><span class="tok-o">=</span><span class="tok-s">&quot;CredentialId&quot;</span> <span class="tok-na">value</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">credentialId</span>&quot; /&gt;
+                                <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span> <span class="tok-na">name</span><span class="tok-o">=</span><span class="tok-s">&quot;Action&quot;</span> <span class="tok-na">value</span><span class="tok-o">=</span><span class="tok-s">&quot;rename&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span> <span class="tok-na">title</span><span class="tok-o">=</span><span class="tok-s">&quot;Rename this passkey&quot;</span><span class="tok-p">&gt;</span>Rename<span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+                                <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span> <span class="tok-na">name</span><span class="tok-o">=</span><span class="tok-s">&quot;Action&quot;</span> <span class="tok-na">value</span><span class="tok-o">=</span><span class="tok-s">&quot;delete&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-danger&quot;</span> <span class="tok-na">title</span><span class="tok-o">=</span><span class="tok-s">&quot;Remove this passkey from your account&quot;</span><span class="tok-p">&gt;</span>Delete<span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+                            <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+                        <span class="tok-p">&lt;/</span><span class="tok-nt">form</span><span class="tok-p">&gt;</span>
+                    <span class="tok-p">&lt;/</span><span class="tok-nt">td</span><span class="tok-p">&gt;</span>
+                <span class="tok-p">&lt;/</span><span class="tok-nt">tr</span><span class="tok-p">&gt;</span>
+                }
+            <span class="tok-p">&lt;/</span><span class="tok-nt">tbody</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">table</span><span class="tok-p">&gt;</span>
+        }
+        else
+        {
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>No passkeys are registered.<span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        }
+
+        <span class="tok-p">&lt;</span><span class="tok-nt">form</span> <span class="tok-k">@</span><span class="tok-n">formname</span>=&quot;add-passkey&quot; <span class="tok-k">@</span><span class="tok-n">onsubmit</span>=&quot;AddPasskey&quot; method=&quot;post&quot;&gt;
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">currentPasskeys</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-n">Count</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-o">&gt;=</span><span class="tok-w"> </span><span class="tok-n">MaxPasskeyCount</span><span class="tok-w"> </span><span class="tok-p">})</span>
+            {
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;text-danger&quot;</span><span class="tok-p">&gt;</span>You have reached the maximum number of allowed passkeys. Please delete one before adding a new one.<span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+            }
+            else
+            {
+            <span class="tok-p">&lt;</span><span class="tok-nt">PasskeySubmit</span> <span class="tok-na">Operation</span><span class="tok-o">=</span><span class="tok-s">&quot;PasskeyOperation.Create&quot;</span> <span class="tok-na">Name</span><span class="tok-o">=</span><span class="tok-s">&quot;Input&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span><span class="tok-p">&gt;</span>Add a new passkey<span class="tok-p">&lt;/</span><span class="tok-nt">PasskeySubmit</span><span class="tok-p">&gt;</span>
+            }
+
+        <span class="tok-p">&lt;/</span><span class="tok-nt">form</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">const</span><span class="tok-w"> </span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">MaxPasskeyCount</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-mi">100</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">message</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">ApplicationUser</span><span class="tok-o">?</span><span class="tok-w"> </span><span class="tok-n">user</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">IList</span><span class="tok-o">&lt;</span><span class="tok-n">UserPasskeyInfo</span><span class="tok-o">&gt;?</span><span class="tok-w"> </span><span class="tok-n">currentPasskeys</span><span class="tok-p">;</span>
+<span class="tok-w">    </span><span class="tok-na">[CascadingParameter]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-n">HttpContext</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-o">!</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromTempData(Name = IdentityRedirectManager.StatusMessageKey)]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromForm]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">Action</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromForm]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">CredentialId</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromForm(FormName = &quot;add-passkey&quot;)]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">PasskeyInputModel</span><span class="tok-w"> </span><span class="tok-n">Input</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">default</span><span class="tok-o">!</span><span class="tok-p">;</span>
+
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnInitializedAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">message</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">Input</span><span class="tok-w"> </span><span class="tok-o">??=</span><span class="tok-w"> </span><span class="tok-k">new</span><span class="tok-p">();</span>
+<span class="tok-w">        </span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetUserAsync</span><span class="tok-p">(</span><span class="tok-n">HttpContext</span><span class="tok-p">.</span><span class="tok-n">User</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-n">currentPasskeys</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">GetPasskeysAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">AddPasskey</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-kt">string</span><span class="tok-p">.</span><span class="tok-n">IsNullOrEmpty</span><span class="tok-p">(</span><span class="tok-n">Input</span><span class="tok-p">.</span><span class="tok-n">Error</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">$&quot;Error: {Input.Error}&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">string</span><span class="tok-p">.</span><span class="tok-n">IsNullOrEmpty</span><span class="tok-p">(</span><span class="tok-n">Input</span><span class="tok-p">.</span><span class="tok-n">CredentialJson</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Error: The browser did not provide a passkey.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">currentPasskeys</span><span class="tok-o">!</span><span class="tok-p">.</span><span class="tok-n">Count</span><span class="tok-w"> </span><span class="tok-o">&gt;=</span><span class="tok-w"> </span><span class="tok-n">MaxPasskeyCount</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Error: You have reached the maximum number of allowed passkeys.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">attestationResult</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-p">.</span><span class="tok-n">PerformPasskeyAttestationAsync</span><span class="tok-p">(</span><span class="tok-n">Input</span><span class="tok-p">.</span><span class="tok-n">CredentialJson</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">attestationResult</span><span class="tok-p">.</span><span class="tok-n">Succeeded</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">$&quot;Error: Could not add the passkey: {attestationResult.Failure.Message}&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-c1">// If the authenticator is known, assign the inferred name</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">PasskeyAuthenticators</span><span class="tok-p">.</span><span class="tok-n">TryGetDefaultDisplayName</span><span class="tok-p">(</span><span class="tok-n">attestationResult</span><span class="tok-p">.</span><span class="tok-n">Passkey</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-k">out</span><span class="tok-w"> </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">defaultName</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">attestationResult</span><span class="tok-p">.</span><span class="tok-n">Passkey</span><span class="tok-p">.</span><span class="tok-n">Name</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">defaultName</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">addPasskeyResult</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">AddOrUpdatePasskeyAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">attestationResult</span><span class="tok-p">.</span><span class="tok-n">Passkey</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">addPasskeyResult</span><span class="tok-p">.</span><span class="tok-n">Succeeded</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Error: The passkey could not be added to your account.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-c1">// If a name was inferred, go back to the passkeys list</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-kt">string</span><span class="tok-p">.</span><span class="tok-n">IsNullOrEmpty</span><span class="tok-p">(</span><span class="tok-n">attestationResult</span><span class="tok-p">.</span><span class="tok-n">Passkey</span><span class="tok-p">.</span><span class="tok-n">Name</span><span class="tok-p">))</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Your passkey was added successfully.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-c1">// For unknown authenticators, prompt the user to enter a name</span>
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">credentialIdBase64Url</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Base64Url</span><span class="tok-p">.</span><span class="tok-n">EncodeToString</span><span class="tok-p">(</span><span class="tok-n">attestationResult</span><span class="tok-p">.</span><span class="tok-n">Passkey</span><span class="tok-p">.</span><span class="tok-n">CredentialId</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">$&quot;Account/Manage/RenamePasskey/{credentialIdBase64Url}&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">UpdatePasskey</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">switch</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">Action</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-k">case</span><span class="tok-w"> </span><span class="tok-s">&quot;rename&quot;</span><span class="tok-p">:</span>
+<span class="tok-w">                </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">$&quot;Account/Manage/RenamePasskey/{CredentialId}&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">                </span><span class="tok-k">break</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-k">case</span><span class="tok-w"> </span><span class="tok-s">&quot;delete&quot;</span><span class="tok-p">:</span>
+<span class="tok-w">                </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-nf">DeletePasskey</span><span class="tok-p">();</span>
+<span class="tok-w">                </span><span class="tok-k">break</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-k">default</span><span class="tok-p">:</span>
+<span class="tok-w">                </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">$&quot;Error: Unknown action &#39;{Action}&#39;.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">                </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">                </span><span class="tok-k">break</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">DeletePasskey</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-w"> </span><span class="tok-k">is</span><span class="tok-w"> </span><span class="tok-k">null</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectTo</span><span class="tok-p">(</span><span class="tok-s">&quot;Account/InvalidUser&quot;</span><span class="tok-p">);</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">byte</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-n">credentialId</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-k">try</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">credentialId</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Base64Url</span><span class="tok-p">.</span><span class="tok-n">DecodeFromChars</span><span class="tok-p">(</span><span class="tok-n">CredentialId</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+<span class="tok-w">        </span><span class="tok-k">catch</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">FormatException</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Error: The specified passkey ID had an invalid format.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">result</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">UserManager</span><span class="tok-p">.</span><span class="tok-n">RemovePasskeyAsync</span><span class="tok-p">(</span><span class="tok-n">user</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">credentialId</span><span class="tok-p">);</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-o">!</span><span class="tok-n">result</span><span class="tok-p">.</span><span class="tok-n">Succeeded</span><span class="tok-p">)</span>
+<span class="tok-w">        </span><span class="tok-p">{</span>
+<span class="tok-w">            </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Error: The passkey could not be deleted.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">            </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">            </span><span class="tok-k">return</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-p">}</span>
+
+<span class="tok-w">        </span><span class="tok-n">IdentityStatusMessage</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-s">&quot;Passkey deleted successfully.&quot;</span><span class="tok-p">;</span>
+<span class="tok-w">        </span><span class="tok-n">RedirectManager</span><span class="tok-p">.</span><span class="tok-n">RedirectToCurrentPage</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

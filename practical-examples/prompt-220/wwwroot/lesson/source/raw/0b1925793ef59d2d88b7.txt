@@ -1,0 +1,19 @@
+<p data-testid="seats">@count / @Capacity</p>
+<button disabled="@(count>=Capacity)" @onclick="Book">Book seat</button>
+@code {
+    [Parameter]
+    public int Capacity { get; set; } = 3;
+
+    [Parameter]
+    public EventCallback<int> Changed { get; set; }
+
+    private int count;
+    private async Task Book()
+    {
+        if (count < Capacity)
+        {
+            count++;
+            await Changed.InvokeAsync(count);
+        }
+    }
+}

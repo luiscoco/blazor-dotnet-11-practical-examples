@@ -1,0 +1,7 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 278</PageTitle>
+<h1>Customize component property injection using IComponentPropertyActivator</h1>
+@inject WorkshopClock Clock
+<p>Injected service timestamp: @Clock.Now</p>
+<p>Inspect the server log for component property activation events.</p>

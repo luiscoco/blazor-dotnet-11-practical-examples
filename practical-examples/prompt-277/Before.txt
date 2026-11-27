@@ -1,0 +1,2 @@
+// BL0010: result is unused
+await JS.InvokeAsync<object>("workshop.setTitle", "Workshop booked");

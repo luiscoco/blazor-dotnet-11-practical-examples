@@ -1,0 +1,13 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 036</PageTitle>
+<h1>Build a generic reusable data-list component</h1>
+<DataList TItem="Product" Items="products">
+    <ItemTemplate Context="product">
+        <strong>@product.Name</strong> <span>@product.Price.ToString("C")</span>
+    </ItemTemplate>
+</DataList>
+@code {
+    private record Product(string Name, decimal Price);
+    private Product[] products = [new("Notebook", 9m), new("Ticket", 39m)];
+}

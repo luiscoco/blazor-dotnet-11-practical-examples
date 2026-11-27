@@ -1,0 +1,21 @@
+@page "/"
+@rendermode InteractiveServer
+@inject CircuitPauseHandler PauseHandler
+<h1>Retained workshop draft</h1>
+<label>Draft <textarea @bind="Draft"/>
+</label>
+<p>@Draft</p>
+<button @onclick="Pause">Request server pause</button>
+<p>@status</p>
+<section class="lab-evidence">
+    <h2>Browser-owned circuit controls</h2>
+    <button type="button" data-circuit-action="pause">Pause circuit</button>
+    <button type="button" data-circuit-action="resume">Resume circuit</button>
+    <p id="circuit-browser-status" role="status">Connected; controls run in the browser</p>
+</section>
+@code {
+    private string status = "";
+    private async Task Pause() => status = await PauseHandler.Pause() ? "Pause requested" : "Circuit unavailable";
+    [PersistentState]
+    public string? Draft { get; set; }
+}

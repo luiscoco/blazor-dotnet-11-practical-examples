@@ -1,0 +1,23 @@
+@inject INativeActions Native
+@inject FieldNotes Notes
+<h1>Windows Forms BlazorWebView</h1>
+<p>Use the Razor editor hosted in a real Windows Forms window.</p>
+<p>@Native.Device</p>
+<label>Note <textarea @bind="note"/>
+</label>
+<button @onclick="Save">Save local note</button>
+<button @onclick="Copy">Copy note</button>
+<output>@message</output>
+@code {
+    private string note = "", message = "";
+    protected override async Task OnInitializedAsync() => note = await Notes.Load();
+    private async Task Save()
+    {
+        await Notes.Save(note);
+        message = "Saved locally";
+    }
+
+    private async Task Copy() => message = await Native.Copy(note);
+    private async Task Pick() => message = await Native.Pick();
+    private async Task Locate() => message = await Native.Locate();
+}

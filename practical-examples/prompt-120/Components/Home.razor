@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 120</PageTitle>
+<h1>Implement structured logging with correlation identifiers</h1>
+@inject ILogger<Home> Log
+    <label>Seats to log <input type="number" @bind="seats" min="1" max="12"/>
+    </label>
+    <button @onclick="Write">Write a structured event</button>
+    <section class="lab-evidence">
+        <h2>Payload sent to the logger</h2>
+        <Course.Learning.CodeBlock Code="@(payload)" Language="json" />
+        <p>Find the same CorrelationId in the server's JSON console log.</p>
+    </section>
+@code {
+    private int seats = 2;
+    private string payload = "No event written";
+    private void Write()
+    {
+        var id = Guid.NewGuid();
+        var time = DateTimeOffset.UtcNow;
+        using var scope = Log.BeginScope(new Dictionary<string, object> { { "CorrelationId", id } });
+        Log.LogInformation("Booking {BookingId} accepted with {Seats} seats at {Time}", id, seats, time);
+        payload = System.Text.Json.JsonSerializer.Serialize(new { CorrelationId = id, Seats = seats, Time = time }, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+    }
+}

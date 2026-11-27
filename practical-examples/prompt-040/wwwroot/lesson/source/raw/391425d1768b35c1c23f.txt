@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Example</RootNamespace>
+    <UserSecretsId>blazor-course-040</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="WorkshopUi/**"/>
+    <Content Remove="WorkshopUi/**"/>
+    <None Remove="WorkshopUi/**"/>
+    <ProjectReference Include="WorkshopUi/WorkshopUi.csproj"/>
+  </ItemGroup>
+</Project>

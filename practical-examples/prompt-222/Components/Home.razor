@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 222</PageTitle>
+<h1>Add keyboard navigation to menus, dialogs and interactive controls</h1>
+@inject IJSRuntime JS
+<button @onclick="Open">Open workshop details</button>
+<dialog id="details" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Workshop details</h2>
+    <p>Three practical sessions.</p>
+    <button @onclick="Close">Close</button>
+</dialog>
+@code {
+    private IJSObjectReference? module;
+    private async Task Open()
+    {
+        module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./dialog.js");
+        await module.InvokeVoidAsync("open");
+    }
+
+    private async Task Close()
+    {
+        if (module is not null)
+            await module.InvokeVoidAsync("close");
+    }
+}

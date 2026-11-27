@@ -1,0 +1,13 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 039</PageTitle>
+<h1>Dynamically render components using DynamicComponent</h1>
+<label>Widget <select @bind="selected">
+        <option value="seats">Seats</option>
+        <option value="sales">Sales</option>
+    </select>
+</label>
+<DynamicComponent Type="@(selected=="seats"?typeof(SeatWidget):typeof(SalesWidget))"/>
+@code {
+    private string selected = "seats";
+}

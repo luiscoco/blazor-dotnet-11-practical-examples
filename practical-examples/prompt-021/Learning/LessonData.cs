@@ -1,0 +1,11 @@
+using System.Collections.Generic;
+namespace Course.Learning;
+public record LessonStep(string Action,string Expected);
+public record SourceSnippet(string File,int FirstLine,int LastLine,string Code);
+public record LessonDefinition(int Number,string Title,string Why,IReadOnlyList<LessonStep> Steps,IReadOnlyList<SourceSnippet> Sources);
+public static class LessonData {
+ public static readonly LessonDefinition Current = new(
+21,"Create Razor components combining HTML and C# expressions","Create Razor components combining HTML and C# expressions.",
+[new LessonStep("Add a ticket","Quantity and the calculated currency total change together."),new LessonStep("Inspect the Razor expressions","C# values directly supply text and calculations.")],
+[new SourceSnippet("Components/Home.razor",1,12,"@page \"/\"\n@rendermode InteractiveServer\n<PageTitle>Prompt 021</PageTitle>\n<h1>Create Razor components combining HTML and C# expressions</h1>\n<h2>@workshop</h2>\n<p>@quantity tickets \u00d7 @price.ToString(\"C\") = @((quantity*price).ToString(\"C\"))</p>\n<button @onclick=\"() => quantity++\">Add ticket</button>\n@code {\n    private string workshop = \"Razor in practice\";\n    private int quantity = 2;\n    private decimal price = 39m;\n}"),new SourceSnippet("Program.cs",1,20,"using Example;\nusing Example.Components;\n\nvar builder = WebApplication.CreateBuilder(args);\nbuilder.Services.AddRazorComponents().AddInteractiveServerComponents();\nvar app = builder.Build();\nif (!app.Environment.IsDevelopment())\n{\n    app.UseExceptionHandler(\"/error\");\n    app.UseHsts();\n}\n\napp.UseAntiforgery();\napp.MapStaticAssets();\napp.MapGet(\"/health\", () => Results.Ok(new { status = \"healthy\", prompt = 21 }));\napp.MapRazorComponents<App>().AddInteractiveServerRenderMode();\napp.Run();\npublic partial class Program\n{\n}"),new SourceSnippet("Example.csproj",1,10,"<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n  <PropertyGroup>\n    <TargetFramework>net11.0</TargetFramework>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <RootNamespace>Example</RootNamespace>\n    <UserSecretsId>blazor-course-021</UserSecretsId>\n  </PropertyGroup>\n  <ItemGroup/>\n</Project>"),new SourceSnippet("global.json",1,6,"{\n  \"sdk\": {\n    \"version\": \"11.0.100\",\n    \"rollForward\": \"latestFeature\"\n  }\n}")]);
+}

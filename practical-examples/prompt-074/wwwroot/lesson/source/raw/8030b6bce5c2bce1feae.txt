@@ -1,0 +1,4 @@
+<article>
+    <h2>Isolated child</h2>
+    <p class="highlight">This text receives the child component’s scoped style.</p>
+</article>

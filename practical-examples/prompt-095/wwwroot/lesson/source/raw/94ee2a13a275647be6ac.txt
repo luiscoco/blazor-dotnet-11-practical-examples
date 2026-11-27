@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 095</PageTitle>
+<h1>Implement dates using InputDate and date-range validation</h1>
+<EditForm Model="Model" FormName="lesson-95" OnValidSubmit="Save">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <label>Start <InputDate @bind-Value="Model.Start"/>
+    </label>
+    <label>End <InputDate @bind-Value="Model.End"/>
+    </label>
+    <ValidationMessage For="()=>Model.End"/>
+    <button type="submit">Submit this model</button>
+</EditForm>
+<section class="lab-evidence">
+    <h2>Bound model</h2>
+    <Course.Learning.CodeBlock Code="@(System.Text.Json.JsonSerializer.Serialize(Model))" Language="json" />
+    <p role="status">@message</p>
+</section>
+@code {
+    private Registration Model { get; set; } = new();
+
+    private string message = "Not submitted";
+    private void Save() => message = "Accepted model: " + System.Text.Json.JsonSerializer.Serialize(Model);
+}

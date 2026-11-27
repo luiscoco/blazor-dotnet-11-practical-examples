@@ -1,0 +1,24 @@
+@inject INativeActions Native
+@inject FieldNotes Notes
+<h1>Native device capabilities</h1>
+<p>Compare the actual native clipboard, file picker, and location results.</p>
+<p>@Native.Device</p>
+<label>Note <textarea @bind="note"/>
+</label>
+<button @onclick="Copy">Copy note</button>
+<button @onclick="Pick">Select native file</button>
+<button @onclick="Locate">Get location</button>
+<output>@message</output>
+@code {
+    private string note = "", message = "";
+    protected override async Task OnInitializedAsync() => note = await Notes.Load();
+    private async Task Save()
+    {
+        await Notes.Save(note);
+        message = "Saved locally";
+    }
+
+    private async Task Copy() => message = await Native.Copy(note);
+    private async Task Pick() => message = await Native.Pick();
+    private async Task Locate() => message = await Native.Locate();
+}

@@ -1,0 +1,38 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 270</PageTitle>
+<h1>Build a live agent dashboard displaying task progress, events and results</h1>
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
+@using AGUI.Client
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<h2>Live workshop planning</h2>
+<p>Agent tool calls and results stream into the activity timeline below.</p>
+<ChatPage Agent="agent" Placeholder="Plan a workshop using three concrete steps">
+    <MessageListContent>
+        <BlockRenderer TBlock="ProgressBlock" Context="block">
+            <article>@if(block.Step is {} step){<h2>@step.Title</h2>
+                <p>Status: @step.Status</p>
+                <time>@step.Time.ToString("T")</time>}else{<p role="status">Receiving task update?</p>}</article>
+        </BlockRenderer>
+    </MessageListContent>
+</ChatPage>
+@code {
+    private UIAgent agent = default!;
+    private IChatClient remote = default!;
+    protected override void OnInitialized()
+    {
+        var http = Clients.CreateClient("agent");
+        http.BaseAddress = new Uri(Nav.BaseUri);
+        remote = new AGUIChatClient(new AGUIChatClientOptions(http, "/assistant"));
+        agent = new UIAgent(remote, o => o.AddGeneratedToolBlocks());
+    }
+
+    public void Dispose()
+    {
+        agent.Dispose();
+        remote.Dispose();
+    }
+}

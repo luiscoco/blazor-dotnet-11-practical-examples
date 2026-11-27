@@ -1,0 +1,19 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 221</PageTitle>
+<h1>Implement accessible components using semantic HTML and ARIA</h1>
+<a href="#booking">Skip to booking</a>
+<section aria-labelledby="booking-title">
+    <h2 id="booking-title">Accessible workshop booking</h2>
+    <form id="booking">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-help"/>
+        <p id="email-help">We will email your ticket.</p>
+        <button type="button" @onclick="Received">Request ticket</button>
+    </form>
+    <p role="status" aria-live="polite">@message</p>
+</section>
+@code {
+    private string message = "";
+    private void Received() => message = "Ticket request received";
+}

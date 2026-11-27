@@ -1,0 +1,27 @@
+@page "/"
+
+<PageTitle>Lesson 182</PageTitle>
+<h1>Implement conditional UI with AuthorizeView</h1>
+@using Microsoft.AspNetCore.Components.Authorization
+<p class="lab-intro">AuthorizeView changes visible content. The protected API and route still enforce authorization independently.</p>
+<nav>
+    <a href="Account/Login">Sign in</a> · <a href="private-workshop">Protected operation</a>
+</nav>
+<AuthorizeView>
+    <Authorized Context="member">
+        <section class="lab-evidence">
+            <h2>Authenticated principal</h2>
+            <p>@member.User.Identity?.Name</p>
+            <dl>@foreach(var claim in member.User.Claims.Where(c=>c.Type==System.Security.Claims.ClaimTypes.NameIdentifier||c.Type==System.Security.Claims.ClaimTypes.Role||c.Type=="permission"||c.Type=="tenant_id")){<dt>@claim.Type</dt>
+                <dd>@claim.Value</dd>}</dl>
+
+            <p>Protected content visible to this authenticated account.</p>
+        </section>
+    </Authorized>
+    <NotAuthorized>
+        <p role="status">Anonymous principal. Sign in to compare the authenticated state.</p>
+    </NotAuthorized>
+</AuthorizeView>
+<p>
+    <a href="Account/Manage">Account settings</a> · <a href="Account/Login">Sign in</a>
+</p>

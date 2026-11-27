@@ -1,0 +1,21 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 169</PageTitle>
+<h1>Handle variable-height items and scroll anchoring</h1>
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+<div style="height:420px;overflow:auto">
+    <Virtualize Items="items" Context="item" AnchorMode="VirtualizeAnchorMode.End">
+        <article @key="item.Id">
+            <strong>@item.Id</strong> @item.Text<details>
+                <summary>Expand details</summary>
+                <p>Longer workshop description with variable-height content.</p>
+            </details>
+        </article>
+    </Virtualize>
+</div>
+<button @onclick="Add">Append event</button>
+@code {
+    private record Item(int Id, string Text);
+    private List<Item> items = Enumerable.Range(1, 10000).Select(i => new Item(i, $"Workshop activity {i}")).ToList();
+    private void Add() => items.Add(new(items.Count + 1, "New workshop event"));
+}

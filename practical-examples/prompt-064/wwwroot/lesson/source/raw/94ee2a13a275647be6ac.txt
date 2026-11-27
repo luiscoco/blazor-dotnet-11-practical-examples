@@ -1,0 +1,16 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 064</PageTitle>
+<h1>Implement programmatic navigation with NavigationManager</h1>
+<nav>
+    <NavLink href="/" Match="NavLinkMatch.All">Catalog</NavLink>
+    <NavLink href="/workshops/1">Razor</NavLink>
+    <NavLink href="/workshops/2">Forms</NavLink>
+</nav>
+<h2>Workshop catalog</h2>
+<p>Choose a workshop to view its constrained route.</p>
+@inject NavigationManager Nav
+<button @onclick="Open">Open next workshop</button>
+@code {
+    private void Open() => Nav.NavigateTo("/workshops/2");
+}

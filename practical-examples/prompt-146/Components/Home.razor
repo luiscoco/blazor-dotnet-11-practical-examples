@@ -1,0 +1,86 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 146</PageTitle>
+<h1>Implement request cancellation and timeouts</h1>
+@implements IDisposable
+@using System.Net.Http.Json
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<button @onclick="Load">Load products</button>
+<button @onclick="Add">Add notebook</button>
+<output>@message</output>
+<ul>@foreach(var p in products){<li>@p.Name · @p.Price.ToString("C") <button @onclick="() => Update(p)">Discount</button>
+        <button @onclick="() => Delete(p)">Delete</button>
+    </li>}</ul>
+<button @onclick="Slow">Start slow request</button>
+<button @onclick="() => pending?.Cancel()">Cancel request</button>
+@code {
+    private Product[] products = [];
+    private string message = "";
+    private HttpClient Client()
+    {
+        var client = Clients.CreateClient("products");
+        client.BaseAddress = new Uri(Nav.BaseUri);
+        return client;
+    }
+
+    private async Task Load()
+    {
+        try
+        {
+            using var client = Client();
+            products = await client.GetFromJsonAsync<Product[]>("api/products") ?? [];
+            message = $"Loaded {products.Length} products";
+        }
+        catch (HttpRequestException ex)
+        {
+            message = ex.Message;
+        }
+    }
+
+    private async Task Add()
+    {
+        using var client = Client();
+        using var response = await client.PostAsJsonAsync("api/products", new ProductInput("New notebook", 9m));
+        message = await response.Content.ReadAsStringAsync();
+        await Load();
+    }
+
+    private async Task Update(Product p)
+    {
+        using var client = Client();
+        using var response = await client.PutAsJsonAsync($"api/products/{p.Id}", new ProductInput(p.Name, p.Price * .9m));
+        response.EnsureSuccessStatusCode();
+        await Load();
+    }
+
+    private async Task Delete(Product p)
+    {
+        using var client = Client();
+        using var response = await client.DeleteAsync($"api/products/{p.Id}");
+        response.EnsureSuccessStatusCode();
+        await Load();
+    }
+
+    private CancellationTokenSource? pending;
+    private async Task Slow()
+    {
+        pending?.Dispose();
+        pending = new(TimeSpan.FromSeconds(3));
+        try
+        {
+            using var client = Client();
+            message = await client.GetStringAsync("api/slow", pending.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            message = "Request canceled or timed out.";
+        }
+    }
+
+    public void Dispose()
+    {
+        pending?.Cancel();
+        pending?.Dispose();
+    }
+}

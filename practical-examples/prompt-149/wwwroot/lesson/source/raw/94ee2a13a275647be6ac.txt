@@ -1,0 +1,48 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 149</PageTitle>
+<h1>Stream large HTTP responses progressively</h1>
+@implements IDisposable
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<button @onclick="Stream">Stream inventory updates</button>
+<button @onclick="() => stop.Cancel()">Stop</button>
+<ul>@foreach(var line in lines){<li>@line</li>}</ul>
+@code {
+    private List<string> lines = [];
+    private CancellationTokenSource stop = new();
+    private async Task Stream()
+    {
+        if (stop.IsCancellationRequested)
+        {
+            stop.Dispose();
+            stop = new();
+        }
+
+        try
+        {
+            using var client = Clients.CreateClient("products");
+            using var response = await client.GetAsync(Nav.ToAbsoluteUri("api/stream"), HttpCompletionOption.ResponseHeadersRead, stop.Token);
+            response.EnsureSuccessStatusCode();
+            await using var stream = await response.Content.ReadAsStreamAsync(stop.Token);
+            using var reader = new StreamReader(stream);
+            while (await reader.ReadLineAsync(stop.Token)is { } line)
+            {
+                if (line.Length > 0)
+                {
+                    lines.Add(line);
+                    StateHasChanged();
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    public void Dispose()
+    {
+        stop.Cancel();
+        stop.Dispose();
+    }
+}

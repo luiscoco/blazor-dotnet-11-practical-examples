@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="480" viewBox="0 0 1600 480" role="img" aria-labelledby="title desc">
+<title id="title">Blazor .NET 11 — 280 practical applications</title><desc id="desc">Build, run and understand modern Blazor applications. Upcoming Udemy course by Luis Coco Enríquez.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#14233f"/><stop offset="1" stop-color="#3b176d"/></linearGradient></defs>
+<rect width="1600" height="480" rx="24" fill="url(#bg)"/><circle cx="1420" cy="80" r="250" fill="#8b5cf6" opacity=".12"/>
+<path d="M1390 170l-70 70 70 70M1460 170l70 70-70 70" fill="none" stroke="#c4b5fd" stroke-width="16" stroke-linecap="round"/>
+<text x="80" y="105" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="4" fill="#c4b5fd">LEARN BY BUILDING</text>
+<text x="80" y="200" font-family="Arial,sans-serif" font-size="76" font-weight="700" fill="white">Blazor .NET 11</text>
+<text x="80" y="272" font-family="Arial,sans-serif" font-size="46" font-weight="700" fill="#e9ddff">280 practical applications</text>
+<text x="80" y="330" font-family="Arial,sans-serif" font-size="27" fill="#dce6fa">Razor · Data · Identity · Real-time · Hybrid · Cloud · AI</text>
+<rect x="80" y="375" width="420" height="46" rx="23" fill="#8b5cf6"/>
+<text x="105" y="406" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="white">Udemy course — coming soon</text>
+<text x="550" y="406" font-family="Arial,sans-serif" font-size="23" fill="#dce6fa">Luis Coco Enríquez</text>
+</svg>

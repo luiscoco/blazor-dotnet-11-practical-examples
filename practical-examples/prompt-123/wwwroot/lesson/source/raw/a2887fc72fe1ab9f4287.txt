@@ -1,0 +1,3 @@
+@inject CartState Cart
+<button @onclick="Cart.Add">Add seat</button>
+<button @onclick="Cart.Clear">Clear basket</button>

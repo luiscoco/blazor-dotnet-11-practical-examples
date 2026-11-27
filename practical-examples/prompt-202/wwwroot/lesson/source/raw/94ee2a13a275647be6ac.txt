@@ -1,0 +1,12 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 202</PageTitle>
+<h1>Optimize component rendering using ShouldRender and @@key</h1>
+<button @onclick="()=>revision++">Parent update: @revision</button>
+<button @onclick="()=>identity++">Replace keyed component</button>
+<p>The revision bucket changes every three parent updates. The key replaces component identity independently.</p>
+<StableSummary @key="identity" Value="@(revision/3)"/>
+<p>Current key: @identity</p>
+@code {
+    private int revision, identity;
+}

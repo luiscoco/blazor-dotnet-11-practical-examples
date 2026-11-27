@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components/Account/Shared/ExternalLoginPicker.razor</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>Components/Account/Shared/ExternalLoginPicker.razor</h1><p>Prompt 160 · Razor / C# · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/b6877144a2e93d39c641.txt" download="ExternalLoginPicker.razor">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-razor"><span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Authentication</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Microsoft.AspNetCore.Identity</span>
+<span class="tok-k">@using</span><span class="tok-w"> </span><span class="tok-nn">Example.Data</span>
+
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-o">&lt;</span><span class="tok-n">ApplicationUser</span><span class="tok-o">&gt;</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span>
+<span class="tok-k">@</span><span class="tok-n">inject</span><span class="tok-w"> </span><span class="tok-n">IdentityRedirectManager</span><span class="tok-w"> </span><span class="tok-n">RedirectManager</span>
+
+<span class="tok-k">@if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">externalLogins</span><span class="tok-p">.</span><span class="tok-n">Length</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-mi">0</span><span class="tok-p">)</span>
+    {
+    <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+            There are no external authentication services configured. See this <span class="tok-p">&lt;</span><span class="tok-nt">a</span> <span class="tok-na">href</span><span class="tok-o">=</span><span class="tok-s">&quot;https://go.microsoft.com/fwlink/?LinkID=532715&quot;</span><span class="tok-p">&gt;</span>article
+                about setting up this ASP.NET application to support logging in via external services<span class="tok-p">&lt;/</span><span class="tok-nt">a</span><span class="tok-p">&gt;</span>.
+        <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+    }
+    else
+    {
+    <span class="tok-p">&lt;</span><span class="tok-nt">form</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;form-horizontal&quot;</span> <span class="tok-na">action</span><span class="tok-o">=</span><span class="tok-s">&quot;Account/PerformExternalLogin&quot;</span> <span class="tok-na">method</span><span class="tok-o">=</span><span class="tok-s">&quot;post&quot;</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+            <span class="tok-p">&lt;</span><span class="tok-nt">input</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;hidden&quot;</span> <span class="tok-na">name</span><span class="tok-o">=</span><span class="tok-s">&quot;ReturnUrl&quot;</span> <span class="tok-na">value</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">ReturnUrl</span>&quot; /&gt;
+            <span class="tok-p">&lt;</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+<span class="tok-k">@foreach</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-kt">var</span><span class="tok-w"> </span><span class="tok-n">provider</span><span class="tok-w"> </span><span class="tok-k">in</span><span class="tok-w"> </span><span class="tok-n">externalLogins</span><span class="tok-p">)</span>
+                {
+                <span class="tok-p">&lt;</span><span class="tok-nt">button</span> <span class="tok-na">type</span><span class="tok-o">=</span><span class="tok-s">&quot;submit&quot;</span> <span class="tok-na">class</span><span class="tok-o">=</span><span class="tok-s">&quot;btn btn-primary&quot;</span> <span class="tok-na">name</span><span class="tok-o">=</span><span class="tok-s">&quot;provider&quot;</span> <span class="tok-na">value</span><span class="tok-o">=</span><span class="tok-s">&quot;</span><span class="tok-k">@</span><span class="tok-n">provider</span><span class="tok-p">.</span><span class="tok-n">Name</span>&quot; title=&quot;Log in using your <span class="tok-k">@</span><span class="tok-n">provider</span><span class="tok-p">.</span><span class="tok-n">DisplayName</span> account&quot;&gt;<span class="tok-k">@</span><span class="tok-n">provider</span><span class="tok-p">.</span><span class="tok-n">DisplayName</span><span class="tok-p">&lt;/</span><span class="tok-nt">button</span><span class="tok-p">&gt;</span>
+                }
+            <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
+        <span class="tok-p">&lt;/</span><span class="tok-nt">div</span><span class="tok-p">&gt;</span>
+    <span class="tok-p">&lt;/</span><span class="tok-nt">form</span><span class="tok-p">&gt;</span>
+    }
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-n">AuthenticationScheme</span><span class="tok-p">[]</span><span class="tok-w"> </span><span class="tok-n">externalLogins</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">[];</span>
+<span class="tok-w">    </span><span class="tok-na">[SupplyParameterFromQuery]</span>
+<span class="tok-w">    </span><span class="tok-k">private</span><span class="tok-w"> </span><span class="tok-kt">string?</span><span class="tok-w"> </span><span class="tok-n">ReturnUrl</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w"> </span><span class="tok-k">get</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-k">set</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-p">}</span>
+
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">async</span><span class="tok-w"> </span><span class="tok-n">Task</span><span class="tok-w"> </span><span class="tok-nf">OnInitializedAsync</span><span class="tok-p">()</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-n">externalLogins</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-k">await</span><span class="tok-w"> </span><span class="tok-n">SignInManager</span><span class="tok-p">.</span><span class="tok-n">GetExternalAuthenticationSchemesAsync</span><span class="tok-p">()).</span><span class="tok-n">ToArray</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
+</code></pre></main><script src="../source-browser.js"></script></body></html>

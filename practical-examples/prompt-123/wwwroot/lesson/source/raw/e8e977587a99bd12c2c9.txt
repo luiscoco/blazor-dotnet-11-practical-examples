@@ -1,0 +1,15 @@
+<article>
+    <h2>@Label</h2>
+    <p>Received parameter: @Value</p>
+    <button @onclick="()=>ValueChanged.InvokeAsync(Value+1)" disabled="@(Value>=12)">Request one more</button>
+</article>
+@code {
+    [Parameter]
+    public string Label { get; set; } = "";
+
+    [Parameter]
+    public int Value { get; set; }
+
+    [Parameter]
+    public EventCallback<int> ValueChanged { get; set; }
+}

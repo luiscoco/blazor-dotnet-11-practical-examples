@@ -1,0 +1,9 @@
+@page "/workshops/{Id:int}"
+<h1>Workshop @Id</h1>
+<p>Razor, forms and APIs in practice.</p>
+<NavLink href="2" RelativeToCurrentUri="true">Next workshop</NavLink>
+<a href="/">Back to catalog</a>
+@code {
+    [Parameter]
+    public int Id { get; set; }
+}

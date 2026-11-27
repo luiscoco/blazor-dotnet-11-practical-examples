@@ -1,0 +1,35 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 264</PageTitle>
+<h1>Render agent tool calls and results as reusable Razor components</h1>
+@implements IDisposable
+@using Microsoft.AspNetCore.Components.AI
+@using Microsoft.Extensions.AI
+@using AGUI.Client
+@inject IHttpClientFactory Clients
+@inject NavigationManager Nav
+<ChatPage Agent="agent" Placeholder="Calculate the budget for 12 seats at €39">
+    <MessageListContent>
+        <BlockRenderer TBlock="BudgetBlock" Context="block">
+            <article>
+                <h2>Workshop budget</h2>@if(block.Budget is {} budget){<p>@budget.Seats seats × @budget.Price.ToString("C") = @budget.Total.ToString("C")</p>}else{<p>Calculating…</p>}</article>
+        </BlockRenderer>
+    </MessageListContent>
+</ChatPage>
+@code {
+    private UIAgent agent = default!;
+    private IChatClient remote = default!;
+    protected override void OnInitialized()
+    {
+        var http = Clients.CreateClient("agent");
+        http.BaseAddress = new Uri(Nav.BaseUri);
+        remote = new AGUIChatClient(new AGUIChatClientOptions(http, "/assistant"));
+        agent = new UIAgent(remote, o => o.AddGeneratedToolBlocks());
+    }
+
+    public void Dispose()
+    {
+        agent.Dispose();
+        remote.Dispose();
+    }
+}

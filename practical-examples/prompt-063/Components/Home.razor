@@ -1,0 +1,19 @@
+@page "/"
+<PageTitle>Prompt 063</PageTitle>
+<h1>Read URL query parameters using [SupplyParameterFromQuery]</h1>
+<form method="get">
+    <label>Search <input name="q" value="@Query"/>
+    </label>
+    <button>Search</button>
+</form>
+<ul>@foreach(var s in results){<li>@s</li>}</ul>
+@code {
+    [SupplyParameterFromQuery(Name = "q")]
+    public string? Query { get; set; }
+    private IEnumerable<string> results => new[]
+    {
+        "Razor basics",
+        "Secure forms",
+        "Web APIs"
+    }.Where(x => x.Contains(Query ?? "", StringComparison.OrdinalIgnoreCase));
+}

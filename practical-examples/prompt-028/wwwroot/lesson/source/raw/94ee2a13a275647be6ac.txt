@@ -1,0 +1,25 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Lesson 028</PageTitle>
+<h1>Implement generic components with @@typeparam</h1>
+<label>New attendee <input @bind="name"/>
+</label>
+<button @onclick="Add">Add a string item</button>
+<h2>ItemList&lt;string&gt;</h2>
+<ItemList TItem="string" Items="names"/>
+<h2>The same component with decimal items</h2>
+<ItemList TItem="decimal" Items="totals"/>
+<p>TItem is checked at compile time; the component is reused with two concrete types.</p>
+@code {
+    private string name = "";
+    private List<string> names = ["Ada", "Grace"];
+    private decimal[] totals = [39m, 78m, 117m];
+    private void Add()
+    {
+        if (!string.IsNullOrWhiteSpace(name))
+        {
+            names.Add(name.Trim());
+            name = "";
+        }
+    }
+}

@@ -1,0 +1,21 @@
+@using Microsoft.AspNetCore.Components.Web
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <base href="/"/>
+        <HeadOutlet/>
+        <link rel="stylesheet" href="lesson/lesson.css"/>
+    <link rel="stylesheet" href="lesson/syntax.css"/></head>
+    <body>
+        <div class="course-shell">
+            <main class="course-playground">
+                <Editor @rendermode="new InteractiveServerRenderMode(false)"/>
+            </main>
+            <aside class="course-reference">
+                <Course.Learning.LessonGuide/>
+            </aside>
+        </div>
+        <script src="_framework/blazor.web.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,42 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 137</PageTitle>
+<h1>Integrate the browser Clipboard API</h1>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<label>Invitation <textarea @bind="invitation"/>
+</label>
+<button @onclick="Copy">Copy invitation</button>
+<output>@message</output>
+@code {
+    private IJSObjectReference? module;
+    private async Task<IJSObjectReference> Module() => module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./browser.js");
+    private string invitation = "Join our Blazor workshop!", message = "";
+    private async Task Copy()
+    {
+        try
+        {
+            await (await Module()).InvokeVoidAsync("copy", invitation);
+            message = "Copied";
+        }
+        catch (JSException ex)
+        {
+            message = "Clipboard unavailable: " + ex.Message;
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (module is not null)
+            {
+                await module.InvokeVoidAsync("dispose");
+                await module.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+        }
+    }
+}

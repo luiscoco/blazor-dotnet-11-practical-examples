@@ -1,0 +1,21 @@
+@page "/"
+<PageTitle>Prompt 129</PageTitle>
+<h1>Implement flash messages using Blazor&#x27;s .NET 11 TempData support</h1>
+<p role="status">@Message</p>
+<EditForm Model="draft" FormName="flash" OnValidSubmit="Save">
+    <button type="submit">Save booking</button>
+</EditForm>
+@code {
+    [SupplyParameterFromTempData]
+    public string? Message { get; set; }
+
+    private object draft = new();
+    [Inject]
+    private NavigationManager Nav { get; set; } = default!;
+
+    private void Save()
+    {
+        Message = "Your booking was saved.";
+        Nav.NavigateTo("/");
+    }
+}

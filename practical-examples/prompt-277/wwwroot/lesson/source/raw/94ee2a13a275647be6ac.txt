@@ -1,0 +1,22 @@
+@page "/"
+@rendermode InteractiveServer
+<PageTitle>Prompt 277</PageTitle>
+<h1>Optimize JavaScript interop by resolving the new BL0010 analyzer warnings</h1>
+@inject IJSRuntime JS
+<button @onclick="Notify">Set document title with void interop</button>
+<output>@message</output>
+@code {
+    private string message = "";
+    private async Task Notify()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("workshop.setTitle", "Workshop booked");
+            message = "Document title updated without allocating an unused result.";
+        }
+        catch (JSException)
+        {
+            message = "Browser module is unavailable.";
+        }
+    }
+}

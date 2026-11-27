@@ -1,0 +1,35 @@
+/* In-app lesson reference. Native <details> works in static SSR and without JS. */
+:root { --course-ink:#132b47; --course-blue:#145cbd; --course-line:#d8e3ee; }
+body { margin:0; }
+.course-shell { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; max-width:1680px; margin:24px auto; padding:0 24px; align-items:start; }
+.course-playground { min-width:0; background:#fff; border:1px solid var(--course-line); border-radius:16px; padding:28px; box-shadow:0 8px 28px #18354f0a; }
+.course-shell .course-playground main { max-width:none; margin:0; padding:0; border:0; box-shadow:none; }
+.course-reference { min-width:0; }
+.course-guide { color:var(--course-ink); background:#f7faff; border:1px solid var(--course-line); border-radius:16px; padding:22px; font:16px/1.6 system-ui,sans-serif; }
+.course-eyebrow { color:var(--course-blue); letter-spacing:.08em; font-size:.78rem; font-weight:750; margin:0 0 10px; }
+.course-guide h2 { font-size:1.3rem; line-height:1.35; margin:0 0 14px; }
+.course-explanation { margin:0 0 18px; }
+.course-section { padding:14px 0; border-top:1px solid var(--course-line); }
+.course-section > summary { cursor:pointer; font-weight:700; padding:3px 0; }
+.course-checks { padding-inline-start:24px; }
+.course-checks li { margin:14px 0; }
+.course-checks li p { color:#405b76; margin:4px 0 0; }
+.course-guide figure { margin:16px 0 0; }
+.course-guide img { display:block; width:100%; height:auto; border-radius:8px; background:#fff; border:1px solid var(--course-line); }
+.course-guide figcaption,.course-hint { color:#4c6681; font-size:.88rem; }
+.course-source { margin:12px 0; border:1px solid #cad9e8; border-radius:8px; overflow:hidden; background:white; }
+.course-source summary { padding:12px; cursor:pointer; overflow-wrap:anywhere; }
+.course-source summary small { display:block; color:#526b86; }
+.course-source pre { background:#112a43; color:#eff6ff; border-radius:0; margin:0; padding:16px; white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.65 Consolas,monospace; max-height:620px; overflow:auto; tab-size:4; }
+.course-guide :focus-visible { outline:3px solid #d79700; outline-offset:3px; }
+.lab-intro { color:#49637d; max-width:80ch; }
+.lab-evidence { background:#eff6ff; border:1px solid #c6dcf7; padding:18px; border-radius:10px; margin:18px 0; }
+.lab-evidence h2 { margin-top:0; }
+.lab-evidence dd { overflow-wrap:anywhere; }
+.lab-value { font:600 1.1rem Consolas,monospace; overflow-wrap:anywhere; }
+.lab-good { color:#116739; font-weight:700; }
+.lab-bad { color:#a62a3c; font-weight:700; }
+.lab-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+.lab-log { max-height:320px; overflow:auto; border-inline-start:4px solid #4283cf; padding:12px 12px 12px 30px; background:#f3f7fd; }
+.lab-code { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media(max-width:1050px) { .course-shell { grid-template-columns:1fr; padding:0 14px; margin:14px auto; } .course-playground { padding:20px; } }
