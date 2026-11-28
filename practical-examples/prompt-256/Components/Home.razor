@@ -4,7 +4,11 @@
 <h1>Configure a scalable Blazor Server deployment with Kubernetes and SignalR</h1>
 @inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Host
 @inject NavigationManager Nav
-<p class="lab-intro">Review the deployment, ingress, affinity, and SignalR configuration before applying to your real cluster.</p>
+<p class="lab-intro">Compare two Kubernetes replicas, then send events through Azure SignalR while the circuit stays attached to its serving pod.</p>
+<p>Serving pod: <strong data-testid="pod-name">@instance</strong></p>
+<p>Circuit events: <strong data-testid="circuit-events">@events</strong></p>
+<button @onclick="()=>events++" disabled="@(!RendererInfo.IsInteractive)">Increment this circuit</button>
+<p>Configured transport: Azure SignalR Service with required server affinity.</p>
 <dl>
     <dt>Actual host environment</dt>
     <dd>@Host.EnvironmentName</dd>
@@ -21,4 +25,7 @@
 <a href="health">Check real health endpoint</a>
 @code {
     private DateTimeOffset now = DateTimeOffset.UtcNow;
+    private string instance = Environment.GetEnvironmentVariable("POD_NAME") ?? Environment.MachineName;
+    private int events;
+    protected override void OnAfterRender(bool firstRender) { if (firstRender) StateHasChanged(); }
 }

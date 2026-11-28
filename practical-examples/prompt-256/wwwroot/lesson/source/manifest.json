@@ -15,7 +15,7 @@
     "file": "Components/Home.razor",
     "url": "94ee2a13a275647be6ac.html",
     "language": "Razor / C#",
-    "sha256": "edebdf1890fadd978c205bc93a7be2db7022b2759ab8954ef57c1d6644594731"
+    "sha256": "d24fde13246cd6cda63dc965053210d605d531694b67c22d99e8539d4207df7e"
   },
   {
     "file": "Components/Routes.razor",
@@ -33,7 +33,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "11cb16b3a964224572b6795dc909121ef9a830dbf040dcb8ef98ab566639064a"
+    "sha256": "d81228d804d3c67ca5062057d6ee76dffe3cbf75a496ae1a024feca9adbd1053"
   },
   {
     "file": "global.json",
@@ -42,10 +42,16 @@
     "sha256": "cb03931434c87ddfd2e74d473b0c23215557cfbd4fd5ccb294e69a6f54f7592e"
   },
   {
+    "file": "kubernetes.recording.yaml",
+    "url": "349fbe651287265ff099.html",
+    "language": "YAML",
+    "sha256": "385526b1e14f5896a4709542fa7c494b647fb27ab18f1794a66e6ee25008b199"
+  },
+  {
     "file": "kubernetes.yaml",
     "url": "e2db87b5982b2194e3ca.html",
     "language": "YAML",
-    "sha256": "8d6eb1fd92e8dc49f743eb6114831c056d4c4bdc98db646d9a7239b74ac1f0e2"
+    "sha256": "0c9b5f30310e241a191b72e80255ed36c6fa48466a9faa6cb2428c9c6aba5531"
   },
   {
     "file": "Learning/CodeBlock.razor",
@@ -75,7 +81,7 @@
     "file": "Program.cs",
     "url": "0b69b473fe937040615d.html",
     "language": "C#",
-    "sha256": "a748c2c19cf499d6d5cbac6aa4184b9ebc88ea012dc2ab6a86a5b1a9fde4c385"
+    "sha256": "9c6c0164bf05c489fa45685e6a4a46cd27e76d90dbb5508ff5ddedf7ec1f5f74"
   },
   {
     "file": "Properties/launchSettings.json",

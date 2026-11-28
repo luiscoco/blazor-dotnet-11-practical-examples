@@ -14,3 +14,9 @@
 </p>
 <BookingCounter Capacity="3"/>
 <BookingForm/>
+@code {
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender) StateHasChanged();
+    }
+}

@@ -13,21 +13,22 @@
 <h1>My workshop projects</h1>
 <label>Project title <input @bind="title" maxlength="120"/>
 </label>
-<button @onclick="Add">Create project</button>
+<button @onclick="Add" disabled="@(!interactive)">Create project</button>
 <QuickGrid Items="rows.AsQueryable()">
     <PropertyColumn Property="p=>p.Id"/>
     <PropertyColumn Property="p=>p.Title"/>
     <TemplateColumn Title="Actions" Context="p">
-        <button @onclick="()=>Edit(p)">Use current title input to rename</button>
-        <button @onclick="()=>Delete(p)">Delete</button>
+        <button @onclick="()=>Edit(p)" disabled="@(!interactive)">Use current title input to rename</button>
+        <button @onclick="()=>Delete(p)" disabled="@(!interactive)">Delete</button>
     </TemplateColumn>
 </QuickGrid>
-<button @onclick="Refresh">Refresh projects</button>
-<button @onclick="Summarize">Ask Azure for a summary</button>
+<button @onclick="Refresh" disabled="@(!interactive)">Refresh projects</button>
+<button @onclick="Summarize" disabled="@(!interactive)">Ask Azure for a summary</button>
 <output>@message</output>
 @code {
     private IJSObjectReference? module;
     private DotNetObjectReference<Workspace>? reference;
+    private bool interactive;
     protected override async Task OnAfterRenderAsync(bool first)
     {
         if (first)
@@ -35,6 +36,8 @@
             reference = DotNetObjectReference.Create(this);
             module = await JS.InvokeAsync<IJSObjectReference>("import", "./workspace.js");
             await module.InvokeVoidAsync("attach", reference);
+            interactive = true;
+            await InvokeAsync(StateHasChanged);
         }
     }
 

@@ -15,7 +15,7 @@
 </section>
 <p>Edit HotReloadMessage and save. A supported Hot Reload edit updates the message while preserving the value and instance. Restart-required edits are reported by dotnet watch.</p>
 @code {
-    private const string HotReloadMessage = "Edit this message while dotnet watch runs";
+    private string HotReloadMessage => "Edit this message while dotnet watch runs";
     private int value = 5;
     private readonly Guid instance = Guid.NewGuid();
     private string result = "Not clicked";

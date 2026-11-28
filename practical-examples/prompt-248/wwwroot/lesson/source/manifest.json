@@ -33,7 +33,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "80653ce6baa43841c56b75c24b24e477589a7cadffc198a61b67606681a1c48f"
+    "sha256": "ac2162c90251011ab74219b53452a631fbf6fb660bdf2630a3bc9d0f73bf09ab"
   },
   {
     "file": "FieldNotes.cs",
@@ -99,6 +99,6 @@
     "file": "wwwroot/index.html",
     "url": "9f25fb37fc2ad6306023.html",
     "language": "HTML",
-    "sha256": "fa12986c16849aaf7458d558d88aac305301abef40a3fe55a9131476ce87b174"
+    "sha256": "ad61fdc5d57f7184d2e7df1c17c35561a0551eb18454014b68c49e524d0d9cd8"
   }
 ]

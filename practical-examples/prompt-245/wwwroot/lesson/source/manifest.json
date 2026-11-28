@@ -21,7 +21,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "5439889544318f23507dcf6578688e4b1d6f4f0807a1b08d7e375dfbd779510d"
+    "sha256": "4da5e7ce9b5ab55fac81c0e7ddc8a7ead43e5f4776c7f2183cd6e2d1d54c203e"
   },
   {
     "file": "FieldNotes.cs",
@@ -63,7 +63,7 @@
     "file": "MauiActions.cs",
     "url": "47a5d5df14d0cbe73b6e.html",
     "language": "C#",
-    "sha256": "b008366b247624fa48de647e5f17529b76730c41154ee6599b52b18846a02957"
+    "sha256": "78ecca78e1df33c1dc12559c3e67f058324020b3b1f89e9c9234e4f0bbc0e7e8"
   },
   {
     "file": "MauiProgram.cs",
@@ -120,6 +120,18 @@
     "sha256": "9a9c243515db14ef60044bf0ac871e86a0a789d42603be922f54721b85ac5f7c"
   },
   {
+    "file": "UploadApi/Program.cs",
+    "url": "04ef5ec78e2162e6237a.html",
+    "language": "C#",
+    "sha256": "2d0d757879943354a5cdc17df9d80b4946bc961cde853d798160ea34d25d26de"
+  },
+  {
+    "file": "UploadApi/UploadApi.csproj",
+    "url": "61ff3f8a8f15b912890a.html",
+    "language": "MSBuild XML",
+    "sha256": "fb651b723d8efc0ff36dcc3bb0af57b79d0a133fe955a3b25c4f00e03bea52ca"
+  },
+  {
     "file": "wwwroot/app.css",
     "url": "c46cc426d9514d007ed4.html",
     "language": "CSS",
@@ -129,6 +141,6 @@
     "file": "wwwroot/index.html",
     "url": "9f25fb37fc2ad6306023.html",
     "language": "HTML",
-    "sha256": "fa12986c16849aaf7458d558d88aac305301abef40a3fe55a9131476ce87b174"
+    "sha256": "ad61fdc5d57f7184d2e7df1c17c35561a0551eb18454014b68c49e524d0d9cd8"
   }
 ]

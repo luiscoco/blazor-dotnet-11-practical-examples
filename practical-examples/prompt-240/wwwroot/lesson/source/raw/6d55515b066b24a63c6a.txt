@@ -17,5 +17,5 @@ self.addEventListener("activate", (e) =>
 );
 self.addEventListener("fetch", (e) => {
   if (e.request.method === "GET" && new URL(e.request.url).origin === location.origin)
-    e.respondWith(caches.match(e.request).then((c) => c || fetch(e.request)));
+    e.respondWith(caches.match(e.request).then((c) => c || (e.request.mode === "navigate" ? caches.match("index.html").then((shell) => shell || fetch(e.request)) : fetch(e.request))));
 });

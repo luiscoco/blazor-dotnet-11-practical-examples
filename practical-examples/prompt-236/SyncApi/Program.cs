@@ -1,8 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddDbContext<SyncDb>(o => o.UseSqlite("Data Source=sync.db"));
-builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins("http://localhost:5336").AllowAnyHeader().AllowAnyMethod()));
+builder.Services.AddDbContext<SyncDb>(o => o.UseSqlite(builder.Configuration.GetConnectionString("Sync") ?? "Data Source=sync.db"));
+var allowedOrigin = builder.Configuration["AllowedOrigin"] ?? "http://localhost:5336";
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(allowedOrigin).AllowAnyHeader().AllowAnyMethod()));
 var app = builder.Build();
 app.UseCors();
 using (var scope = app.Services.CreateScope())

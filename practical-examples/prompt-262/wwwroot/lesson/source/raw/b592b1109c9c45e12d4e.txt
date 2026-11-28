@@ -1,0 +1,55 @@
+@using Microsoft.AspNetCore.Components.AI
+@implements IDisposable
+@inject ILogger<DispatcherConversation> Logger
+<p>Ask Azure OpenAI for a practical Blazor exercise. Streamed updates return through the Blazor dispatcher.</p>
+<section aria-live="polite" aria-label="Conversation">
+    @foreach (var turn in Context.Turns.ToArray())
+    {
+        @foreach (var block in turn.RequestBlocks.Concat(turn.ResponseBlocks).OfType<RichContentBlock>().ToArray())
+        {
+            <article @key="block"><strong>@block.Role</strong><p style="white-space:pre-wrap">@block.RawText</p></article>
+        }
+    }
+</section>
+<label>Workshop question <textarea @bind="question" @bind:event="oninput" maxlength="2000" disabled="@busy" /></label>
+<button @onclick="Send" disabled="@(busy || string.IsNullOrWhiteSpace(question))">Send</button>
+<p role="status">@(busy ? "Receiving Azure response…" : status)</p>
+@code {
+    [CascadingParameter] public AgentContext Context { get; set; } = default!;
+    private readonly List<IDisposable> subscriptions = [];
+    private string question = "", status = "Ready";
+    private bool busy, disposed;
+    protected override void OnInitialized()
+    {
+        subscriptions.Add(Context.RegisterOnTurnAdded(_ => Refresh()));
+        subscriptions.Add(Context.RegisterOnStatusChanged(_ => Refresh()));
+        subscriptions.Add(Context.RegisterOnBlockAdded((_, block) =>
+        {
+            subscriptions.Add(block.OnChanged(Refresh));
+            Refresh();
+        }));
+    }
+    // Providers can yield on worker threads. Every render request must use InvokeAsync.
+    private void Refresh() { if (!disposed) _ = InvokeAsync(StateHasChanged); }
+    private async Task Send()
+    {
+        var message = question; question = ""; busy = true;
+        try
+        {
+            await Context.SendMessageAsync(message);
+            if (Context.Error is { } error) throw error;
+            status = "Completed";
+        }
+        catch (Exception error)
+        {
+            Logger.LogError(error, "The Azure conversation failed.");
+            status = "The response failed. Check the server log and retry.";
+        }
+        finally { busy = false; }
+    }
+    public void Dispose()
+    {
+        disposed = true;
+        foreach (var subscription in subscriptions) subscription.Dispose();
+    }
+}

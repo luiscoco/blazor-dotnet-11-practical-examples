@@ -3,7 +3,7 @@
     "file": ".github/workflows/deploy.yml",
     "url": "28802fbf11c83a2eee09.html",
     "language": "YAML",
-    "sha256": "29b86f3e34e228e2e465a15c7b3819485b12e9b2354a15468e89b1c3bb543aa8"
+    "sha256": "8e2a4c56d03c5336d021ac2012b35231d8aee4982b4ef362c478c590b8b5e673"
   },
   {
     "file": "Components/_Imports.razor",
@@ -21,7 +21,7 @@
     "file": "Components/Home.razor",
     "url": "94ee2a13a275647be6ac.html",
     "language": "Razor / C#",
-    "sha256": "da71a04f039bc4951aa8ca893eed5a24d8e71ce8334e7753db6b96d98aa1ac94"
+    "sha256": "6fb41c39cae8dc917d7ef5c6626d0706b9438f70d5e6ac375e0878c1ed593d42"
   },
   {
     "file": "Components/Routes.razor",
@@ -39,7 +39,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "42827e12dd5f43849879d08a3ca0dc66bf27bfecb8fb7fdf73a56dcb9207b2d5"
+    "sha256": "4e310ca093dfda97a66aeda5c30c83fd7925f87b83916d4e3a0fe2cfe431b265"
   },
   {
     "file": "global.json",
@@ -75,7 +75,7 @@
     "file": "Program.cs",
     "url": "0b69b473fe937040615d.html",
     "language": "C#",
-    "sha256": "256dc762f9920f8bc388f45eaf0d8d9c1eabff1f59c19462ad1743d82d15041a"
+    "sha256": "0c6bd6128aef15bbca6db1f5eba58a102b38232f1c5760dd54b4c69b09bfdc75"
   },
   {
     "file": "Properties/launchSettings.json",

@@ -7,7 +7,7 @@ Module 27: AI-powered Blazor and agentic user interfaces
 ## Run
 
 Prerequisite: .NET SDK 11.0.100 or a later compatible .NET 11 SDK.
-Requires your own real Azure OpenAI deployment. Follow [provider setup](../../docs/PROVIDERS.md). The SDK uses the Azure OpenAI v1 Responses endpoint; provider configuration is explained in PROVIDER.md.
+Requires your own real Azure OpenAI deployment. Follow [provider setup](../../docs/PROVIDERS.md). The SDK uses the Azure OpenAI v1 Responses endpoint; the provided versioned Responses URL is also recorded in PROVIDER.md.
 
 ```powershell
 cd practical-examples/prompt-263

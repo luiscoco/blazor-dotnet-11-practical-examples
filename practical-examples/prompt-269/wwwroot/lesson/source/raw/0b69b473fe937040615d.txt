@@ -28,7 +28,7 @@ builder.Services.AddIdentityCore<ApplicationUser>(options =>
     options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddSignInManager().AddDefaultTokenProviders();
 builder.Services.AddSingleton<IEmailSender<ApplicationUser>, SmtpEmailSender>();
-builder.Services.AddDbContextFactory<ProposalDb>(o => o.UseSqlite("Data Source=proposals.db"));
+builder.Services.AddDbContextFactory<ProposalDb>(o => o.UseSqlite(builder.Configuration.GetConnectionString("Proposals") ?? "Data Source=proposals.db"));
 builder.Services.AddScoped<ProposalService>();
 builder.Services.AddScoped<Microsoft.Extensions.AI.IChatClient>(sp => Foundry.Create(sp.GetRequiredService<IConfiguration>()));
 var app = builder.Build();

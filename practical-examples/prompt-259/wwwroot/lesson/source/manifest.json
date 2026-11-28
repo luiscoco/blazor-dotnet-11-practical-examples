@@ -15,13 +15,19 @@
     "file": "Components/Home.razor",
     "url": "94ee2a13a275647be6ac.html",
     "language": "Razor / C#",
-    "sha256": "6b78eb02a74868dabb53ddb53b434d540ef5abb68c0ae11bc03674822b20741b"
+    "sha256": "938c893afe8b02ef9d4b52c67c06f35b1820ad7bf5fb2f40276c542213fff731"
   },
   {
     "file": "Components/Routes.razor",
     "url": "20a10b3bc34e44bf0647.html",
     "language": "Razor / C#",
     "sha256": "14137f630bd5660ee855f5b19cfe6edfd4e145a17208b1f1195d3a35e0821627"
+  },
+  {
+    "file": "CourseTelemetry.cs",
+    "url": "5c68796faf7248ea8f23.html",
+    "language": "C#",
+    "sha256": "faa630de15258f470189e887b9624ae5956ec15dbdb4c9c95c1520910d825a37"
   },
   {
     "file": "Dockerfile",
@@ -33,7 +39,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "d509c595b1b1965072cc168679a7159919ed7a78e502851ae11225409eef18cb"
+    "sha256": "eb6b39f46c861e12ef49f4df9d6ff18ecb1c8939cf9dcc960c5c30b69b398e46"
   },
   {
     "file": "global.json",
@@ -69,7 +75,7 @@
     "file": "Program.cs",
     "url": "0b69b473fe937040615d.html",
     "language": "C#",
-    "sha256": "9687d116b68093e5160ab5ec75b1271bfba99b719784d651b657b1df7cf471fb"
+    "sha256": "d206ac95126f35a315968869901f1f0e11d0aed74a4284b455b878d871c2992f"
   },
   {
     "file": "Properties/launchSettings.json",

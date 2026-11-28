@@ -27,7 +27,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "1175f7f6261b3e579d788f76504361b0216a5e8ab52ee9db6d65beaab015daae"
+    "sha256": "ea5d69f864f0e0684a130c1ad5faed57e819307c5b0879d30a865077d5365d0d"
   },
   {
     "file": "global.json",
@@ -117,7 +117,7 @@
     "file": "wwwroot/service-worker.published.js",
     "url": "6d55515b066b24a63c6a.html",
     "language": "JavaScript",
-    "sha256": "69ad0eb34d1058e206ee9017fc1a211a4c9ae2cbf684dda874c84777ecd95345"
+    "sha256": "3890753de716696df600f7109a3f024d0681289dd9348f57b3dd55846440f0d3"
   },
   {
     "file": "wwwroot/storage.js",

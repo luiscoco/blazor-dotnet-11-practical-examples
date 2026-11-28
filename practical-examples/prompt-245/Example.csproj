@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
+    <DefaultItemExcludes>$(DefaultItemExcludes);UploadApi/**</DefaultItemExcludes>
     <TargetFrameworks>net11.0-windows10.0.19041.0</TargetFrameworks>
     <TargetFrameworks Condition="'$(EnableAndroid)' == 'true'">net11.0-android</TargetFrameworks>
     <OutputType>Exe</OutputType>

@@ -7,4 +7,7 @@
     <UserSecretsId>blazor-course-258</UserSecretsId>
   </PropertyGroup>
   <ItemGroup/>
+  <ItemGroup>
+    <Content Update="deployment.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,73 @@
+name: Deploy prompt 258 to Azure
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: prompt-258-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: practical-examples/prompt-258
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: 11.0.x
+      - name: Build the real application
+        run: dotnet build Example.csproj -c Release
+      - name: Record deployment provenance
+        env:
+          COMMIT: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path('deployment.json').write_text(json.dumps({
+              'commit': os.environ['COMMIT'],
+              'runId': os.environ['RUN_ID'],
+              'runUrl': 'https://github.com/' + os.environ['REPOSITORY'] + '/actions/runs/' + os.environ['RUN_ID']
+          }))
+          PY
+      - name: Publish deployable files
+        run: dotnet publish Example.csproj -c Release --no-restore -o publish
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: prompt-258-publish
+          path: practical-examples/prompt-258/publish
+      - uses: azure/login@v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: practical-examples/prompt-258/publish
+      - name: Verify the deployed commit
+        env:
+          WEBAPP: ${{ vars.AZURE_WEBAPP_NAME }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          url = 'https://' + os.environ['WEBAPP'] + '.azurewebsites.net/deployment'
+          for attempt in range(30):
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as response:
+                      result = json.load(response)
+                  if result.get('commit') == os.environ['COMMIT']:
+                      print('Verified deployed commit:', result['commit'])
+                      break
+              except Exception:
+                  pass
+              time.sleep(5)
+          else:
+              raise SystemExit('The deployed commit did not match this workflow run')
+          PY

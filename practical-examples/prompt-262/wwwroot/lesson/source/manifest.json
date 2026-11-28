@@ -12,10 +12,22 @@
     "sha256": "d289091ecaf1ea8405204f33e322bb806dd5a4aa912c3e8db48420ea72d98e8c"
   },
   {
+    "file": "Components/ConversationDiagnostics.razor",
+    "url": "274d57b9f2464c7a6ea6.html",
+    "language": "Razor / C#",
+    "sha256": "c4c89f69c0034d2b97dbcc73ecd7f0793bdbd8a354f07b69ef32b4755d32e0eb"
+  },
+  {
+    "file": "Components/DispatcherConversation.razor",
+    "url": "b592b1109c9c45e12d4e.html",
+    "language": "Razor / C#",
+    "sha256": "297761ded67db2d3fd823c6f41cf8f359bedb7da2923cba6d2913bbee3aad262"
+  },
+  {
     "file": "Components/Home.razor",
     "url": "94ee2a13a275647be6ac.html",
     "language": "Razor / C#",
-    "sha256": "c36af1b7e7eb4cc5aa889159d2efee7137464d7f577bf7c41aaa6f5307709999"
+    "sha256": "bdc8f51022259328e327afd52796b7b0b1b6e5f86ac72ca3143191ffad38999a"
   },
   {
     "file": "Components/Routes.razor",

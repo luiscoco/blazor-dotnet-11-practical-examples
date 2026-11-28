@@ -6,5 +6,5 @@
     <RootNamespace>Example</RootNamespace>
     <UserSecretsId>blazor-course-256</UserSecretsId>
   </PropertyGroup>
-  <ItemGroup/>
+  <ItemGroup><PackageReference Include="Microsoft.Azure.SignalR" Version="1.33.1"/></ItemGroup>
 </Project>

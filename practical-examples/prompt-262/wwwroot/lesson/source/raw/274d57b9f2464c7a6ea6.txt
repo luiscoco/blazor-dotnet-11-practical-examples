@@ -1,0 +1,16 @@
+@using Microsoft.AspNetCore.Components.AI
+@implements IDisposable
+@inject ILogger<ConversationDiagnostics> Logger
+@code {
+    [CascadingParameter] public AgentContext Context { get; set; } = default!;
+    private IDisposable? subscription;
+    protected override void OnInitialized()
+    {
+        subscription = Context.RegisterOnStatusChanged(status =>
+        {
+            if (status == ConversationStatus.Error)
+                Logger.LogError(Context.Error, "The conversational UI turn failed.");
+        });
+    }
+    public void Dispose() => subscription?.Dispose();
+}

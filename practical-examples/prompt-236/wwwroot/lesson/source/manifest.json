@@ -27,7 +27,7 @@
     "file": "Example.csproj",
     "url": "391425d1768b35c1c23f.html",
     "language": "MSBuild XML",
-    "sha256": "09f360fd2b00744f8d867a7c94474e2657783d39e6a2f1425b122952c38a3756"
+    "sha256": "c61e44aa7442073038755c1daa548cb19b643f04c0953d28ceacc173519a04ee"
   },
   {
     "file": "global.json",
@@ -75,7 +75,7 @@
     "file": "SyncApi/Program.cs",
     "url": "529aedc9953f63c06685.html",
     "language": "C#",
-    "sha256": "fedc945599ce19640676b3326a488a5779e5b11d6b3acff69ecf2b62991c8d8e"
+    "sha256": "be9e3e73d973e4a6885cb718b0041314ab7823596ee3fcb03423595923263a02"
   },
   {
     "file": "SyncApi/SyncApi.csproj",
@@ -123,7 +123,7 @@
     "file": "wwwroot/service-worker.published.js",
     "url": "6d55515b066b24a63c6a.html",
     "language": "JavaScript",
-    "sha256": "69ad0eb34d1058e206ee9017fc1a211a4c9ae2cbf684dda874c84777ecd95345"
+    "sha256": "3890753de716696df600f7109a3f024d0681289dd9348f57b3dd55846440f0d3"
   },
   {
     "file": "wwwroot/storage.js",

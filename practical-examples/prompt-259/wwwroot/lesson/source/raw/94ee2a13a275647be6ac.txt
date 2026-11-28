@@ -2,23 +2,31 @@
 @rendermode InteractiveServer
 <PageTitle>Lesson 259</PageTitle>
 <h1>Implement OpenTelemetry metrics, logs and distributed tracing</h1>
-@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Host
 @inject NavigationManager Nav
-<p class="lab-intro">Configure your real OTLP collector and inspect traces, logs, and metrics emitted by this host.</p>
-<dl>
-    <dt>Actual host environment</dt>
-    <dd>@Host.EnvironmentName</dd>
-    <dt>Process instance</dt>
-    <dd>@Environment.ProcessId</dd>
-    <dt>Runtime</dt>
-    <dd>@System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription</dd>
-    <dt>Application URL</dt>
-    <dd>@Nav.BaseUri</dd>
-    <dt>Server UTC</dt>
-    <dd>@now.ToString("O")</dd>
-</dl>
-<button @onclick="()=>now=DateTimeOffset.UtcNow">Refresh host observation</button>
-<a href="health">Check real health endpoint</a>
+@inject IConfiguration Configuration
+@inject IHttpClientFactory Clients
+<p>Emit a real HTTP request, structured log, activity, counter, and duration measurement. Follow the returned trace ID in Application Insights.</p>
+<p>Azure Monitor configured: @(configured ? "Yes" : "No — configure APPLICATIONINSIGHTS_CONNECTION_STRING in the server environment.")</p>
+<button @onclick="Observe" disabled="@(!configured || busy || !RendererInfo.IsInteractive)">Emit real telemetry observation</button>
+<output role="status">@message</output>
+<Course.Learning.CodeBlock Code="@(payload)" Language="json" />
 @code {
-    private DateTimeOffset now = DateTimeOffset.UtcNow;
+    private bool configured => !string.IsNullOrWhiteSpace(Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"]);
+    private bool busy;
+    private string payload = "{}", message = "Ready";
+    protected override void OnAfterRender(bool firstRender) { if (firstRender) StateHasChanged(); }
+    private async Task Observe()
+    {
+        busy = true;
+        try
+        {
+            using var client = Clients.CreateClient();
+            var json = await client.GetStringAsync(new Uri(new Uri(Nav.BaseUri), "telemetry/observe"));
+            using var document = System.Text.Json.JsonDocument.Parse(json);
+            payload = System.Text.Json.JsonSerializer.Serialize(document.RootElement, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+            message = "Request completed. Verify this trace ID and its related log and metrics in Application Insights.";
+        }
+        catch (HttpRequestException error) { message = "Telemetry request failed: " + error.GetType().Name; }
+        finally { busy = false; }
+    }
 }

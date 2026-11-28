@@ -3,13 +3,19 @@
     "file": "AppHost/AppHost.csproj",
     "url": "165e7a03536b1ef985df.html",
     "language": "MSBuild XML",
-    "sha256": "42694f34b7b1e624d8f8f6d58b78fb7c5d39daf815df09cf4a7ad8df58ca647a"
+    "sha256": "57de6c5779d9c6fde3f88a4b09d221a958250f269242eddaf72621e582a963b3"
   },
   {
     "file": "AppHost/Program.cs",
     "url": "b4813c9a0b81051f132f.html",
     "language": "C#",
     "sha256": "fd9c7be9b2ca94a86d110db114d059150cdd065b062fc05e1956172c806f29e9"
+  },
+  {
+    "file": "AppHost/Properties/launchSettings.json",
+    "url": "a987e8e8e4c8def77fbf.html",
+    "language": "JSON",
+    "sha256": "29dad7695c737b0d0f6b362e912eed2afe090e43e986fe20f558a56e4fa5892c"
   },
   {
     "file": "Backend/Backend.csproj",

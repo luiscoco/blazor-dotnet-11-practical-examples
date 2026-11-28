@@ -6,9 +6,10 @@
 @using Microsoft.AspNetCore.Components.AI
 @using Microsoft.Extensions.AI
 @inject IChatClient Chat
-<ChatPage Agent="agent" Placeholder="Ask about a Blazor workshop…"/>
+@inject ILoggerFactory Logs
+<AgentBoundary Agent="agent"><DispatcherConversation /></AgentBoundary>
 @code {
     private UIAgent agent = default!;
-    protected override void OnInitialized() => agent = new UIAgent(Chat);
+    protected override void OnInitialized() => agent = new UIAgent(Chat, new ChatOptions { MaxOutputTokens = 400 }, Logs);
     public void Dispose() => agent.Dispose();
 }

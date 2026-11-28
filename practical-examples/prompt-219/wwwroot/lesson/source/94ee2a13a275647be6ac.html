@@ -14,4 +14,10 @@
 <span class="tok-p">&lt;/</span><span class="tok-nt">p</span><span class="tok-p">&gt;</span>
 <span class="tok-p">&lt;</span><span class="tok-nt">BookingCounter</span> <span class="tok-na">Capacity</span><span class="tok-o">=</span><span class="tok-s">&quot;3&quot;</span><span class="tok-p">/&gt;</span>
 <span class="tok-p">&lt;</span><span class="tok-nt">BookingForm</span><span class="tok-p">/&gt;</span>
+<span class="tok-k">@code </span><span class="tok-p">{</span>
+<span class="tok-w">    </span><span class="tok-k">protected</span><span class="tok-w"> </span><span class="tok-k">override</span><span class="tok-w"> </span><span class="tok-k">void</span><span class="tok-w"> </span><span class="tok-nf">OnAfterRender</span><span class="tok-p">(</span><span class="tok-kt">bool</span><span class="tok-w"> </span><span class="tok-n">firstRender</span><span class="tok-p">)</span>
+<span class="tok-w">    </span><span class="tok-p">{</span>
+<span class="tok-w">        </span><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">firstRender</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-n">StateHasChanged</span><span class="tok-p">();</span>
+<span class="tok-w">    </span><span class="tok-p">}</span>
+<span class="tok-p">}</span>
 </code></pre></main><script src="../source-browser.js"></script></body></html>

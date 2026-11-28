@@ -15,6 +15,14 @@ This is a dated local verification record, not a guarantee for every machine or 
 
 No hosted CI result is claimed for the initial publication.
 
+## Recording verification update — 28 November 2026
+
+The recording work exercised real registration and confirmation emails in an owned SMTP testing inbox, password reset, authenticator-code sign-in, virtual WebAuthn passkeys, and Microsoft Entra external sign-in. Passkeys used a browser test authenticator; no physical security-key demonstration is claimed.
+
+All ten PWA examples were published and checked with browser networking offline. The synchronization examples additionally used their SQLite-backed APIs, including a real two-client version conflict and explicit resolution. The Docker app, Redis cache, Aspire frontend/backend orchestration, and real Azure OpenAI examples were exercised separately. The included component and browser test projects were rerun during recording.
+
+Cloud-hosting recordings and the native file-picker upload remain pending. This repository contains source and infographic assets; private recording profiles, demo databases, SMTP inbox credentials, and instructor provider keys are excluded.
+
 ## Public student copy — 27 November 2026
 
 Prompts 001 (server), 005 (hosted WebAssembly) and 261 (Azure OpenAI integration) were rebuilt from the prepared public copy with .NET SDK 11.0.100. All three builds passed with zero warnings and errors. The AI check compiled the integration; it did not call a paid provider.

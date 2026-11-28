@@ -10,6 +10,8 @@ Push-Location -LiteralPath $folder
 try {
     if ($Number -in @(241, 242, 243, 244, 245, 246, 247, 250)) {
         & $dotnet run --framework net11.0-windows10.0.19041.0
+    } elseif ($Number -eq 260) {
+        & $dotnet run --project AppHost/AppHost.csproj --launch-profile course-local
     } else {
         & $dotnet run
     }

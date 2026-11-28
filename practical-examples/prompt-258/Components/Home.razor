@@ -19,6 +19,7 @@
 </dl>
 <button @onclick="()=>now=DateTimeOffset.UtcNow">Refresh host observation</button>
 <a href="health">Check real health endpoint</a>
+<p><a href="deployment">Inspect the commit and GitHub Actions run deployed to this host</a></p>
 @code {
     private DateTimeOffset now = DateTimeOffset.UtcNow;
 }

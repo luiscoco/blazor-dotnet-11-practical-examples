@@ -1,20 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>.github/workflows/deploy.yml</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>.github/workflows/deploy.yml</h1><p>Prompt 258 · YAML · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/28802fbf11c83a2eee09.txt" download="deploy.yml">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-yaml"><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Build and deploy</span>
-<span class="tok-nt">on</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">{</span><span class="tok-nt"> workflow_dispatch</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">{}</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">}</span>
-<span class="tok-nt">permissions</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">{</span><span class="tok-nt"> contents</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nv">read</span><span class="tok-p tok-p-Indicator">,</span><span class="tok-nt"> id-token</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nv">write</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">}</span>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>.github/workflows/deploy.yml</title><link rel="stylesheet" href="../syntax.css"></head><body class="source-viewer"><header><h1>.github/workflows/deploy.yml</h1><p>Prompt 258 · YAML · Complete source file</p></header><main class="source-workspace"><nav><a href="index.html">All source files</a><a href="../../" data-enhance-nav="false">Application</a><a href="raw/28802fbf11c83a2eee09.txt" download="deploy.yml">Download source</a></nav><div class="source-actions"><button id="copy-source" type="button">Copy source</button><label><input id="wrap-lines" type="checkbox"> Wrap long lines</label><span id="copy-status" role="status"></span></div><pre tabindex="0" class="source-code" aria-label="Full source code"><code class="syntax language-yaml"><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Deploy prompt 258 to Azure</span>
+<span class="tok-nt">on</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">workflow_dispatch</span><span class="tok-p">:</span>
+<span class="tok-nt">permissions</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">contents</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">read</span>
+<span class="tok-w">  </span><span class="tok-nt">id-token</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">write</span>
+<span class="tok-nt">concurrency</span><span class="tok-p">:</span>
+<span class="tok-w">  </span><span class="tok-nt">group</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">prompt-258-production</span>
+<span class="tok-w">  </span><span class="tok-nt">cancel-in-progress</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">false</span>
 <span class="tok-nt">jobs</span><span class="tok-p">:</span>
 <span class="tok-w">  </span><span class="tok-nt">deploy</span><span class="tok-p">:</span>
 <span class="tok-w">    </span><span class="tok-nt">runs-on</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">ubuntu-latest</span>
-<span class="tok-w">    </span><span class="tok-nt">environment</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">production</span>
+<span class="tok-w">    </span><span class="tok-nt">defaults</span><span class="tok-p">:</span>
+<span class="tok-w">      </span><span class="tok-nt">run</span><span class="tok-p">:</span>
+<span class="tok-w">        </span><span class="tok-nt">working-directory</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">practical-examples/prompt-258</span>
 <span class="tok-w">    </span><span class="tok-nt">steps</span><span class="tok-p">:</span>
-<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">actions/checkout@v4</span>
-<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">actions/setup-dotnet@v4</span>
-<span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">{</span><span class="tok-nt"> dotnet-version</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nv">11.0.x</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">}</span>
-<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">run</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">dotnet publish -c Release -o publish</span>
-<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">azure/login@v2</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">actions/checkout@v7.0.1</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">actions/setup-dotnet@v6.1.0</span>
+<span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span>
+<span class="tok-w">          </span><span class="tok-nt">dotnet-version</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">11.0.x</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Build the real application</span>
+<span class="tok-w">        </span><span class="tok-nt">run</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">dotnet build Example.csproj -c Release</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Record deployment provenance</span>
+<span class="tok-w">        </span><span class="tok-nt">env</span><span class="tok-p">:</span>
+<span class="tok-w">          </span><span class="tok-nt">COMMIT</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ github.sha }}</span>
+<span class="tok-w">          </span><span class="tok-nt">RUN_ID</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ github.run_id }}</span>
+<span class="tok-w">          </span><span class="tok-nt">REPOSITORY</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ github.repository }}</span>
+<span class="tok-w">        </span><span class="tok-nt">run</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">|</span>
+<span class="tok-w">          </span><span class="tok-no">python3 - &lt;&lt;&#39;PY&#39;</span>
+<span class="tok-w">          </span><span class="tok-no">import json, os</span>
+<span class="tok-w">          </span><span class="tok-no">from pathlib import Path</span>
+<span class="tok-w">          </span><span class="tok-no">Path(&#39;deployment.json&#39;).write_text(json.dumps({</span>
+<span class="tok-w">              </span><span class="tok-no">&#39;commit&#39;: os.environ[&#39;COMMIT&#39;],</span>
+<span class="tok-w">              </span><span class="tok-no">&#39;runId&#39;: os.environ[&#39;RUN_ID&#39;],</span>
+<span class="tok-w">              </span><span class="tok-no">&#39;runUrl&#39;: &#39;https://github.com/&#39; + os.environ[&#39;REPOSITORY&#39;] + &#39;/actions/runs/&#39; + os.environ[&#39;RUN_ID&#39;]</span>
+<span class="tok-w">          </span><span class="tok-no">}))</span>
+<span class="tok-w">          </span><span class="tok-no">PY</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Publish deployable files</span>
+<span class="tok-w">        </span><span class="tok-nt">run</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">dotnet publish Example.csproj -c Release --no-restore -o publish</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">actions/upload-artifact@v7.0.2</span>
+<span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span>
+<span class="tok-w">          </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">prompt-258-publish</span>
+<span class="tok-w">          </span><span class="tok-nt">path</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">practical-examples/prompt-258/publish</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">azure/login@v3.1.0</span>
 <span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span>
 <span class="tok-w">          </span><span class="tok-nt">client-id</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_CLIENT_ID }}</span>
 <span class="tok-w">          </span><span class="tok-nt">tenant-id</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_TENANT_ID }}</span>
 <span class="tok-w">          </span><span class="tok-nt">subscription-id</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_SUBSCRIPTION_ID }}</span>
 <span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">azure/webapps-deploy@v3</span>
-<span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">{</span><span class="tok-nt"> app-name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-s">&quot;${{</span><span class="tok-nv"> </span><span class="tok-s">vars.AZURE_WEBAPP_NAME</span><span class="tok-nv"> </span><span class="tok-s">}}&quot;</span><span class="tok-p tok-p-Indicator">,</span><span class="tok-nt"> package</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-nv">publish</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">}</span>
+<span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span>
+<span class="tok-w">          </span><span class="tok-nt">app-name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_WEBAPP_NAME }}</span>
+<span class="tok-w">          </span><span class="tok-nt">package</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">practical-examples/prompt-258/publish</span>
+<span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Verify the deployed commit</span>
+<span class="tok-w">        </span><span class="tok-nt">env</span><span class="tok-p">:</span>
+<span class="tok-w">          </span><span class="tok-nt">WEBAPP</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_WEBAPP_NAME }}</span>
+<span class="tok-w">          </span><span class="tok-nt">COMMIT</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ github.sha }}</span>
+<span class="tok-w">        </span><span class="tok-nt">run</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">|</span>
+<span class="tok-w">          </span><span class="tok-no">python3 - &lt;&lt;&#39;PY&#39;</span>
+<span class="tok-w">          </span><span class="tok-no">import json, os, time, urllib.request</span>
+<span class="tok-w">          </span><span class="tok-no">url = &#39;https://&#39; + os.environ[&#39;WEBAPP&#39;] + &#39;.azurewebsites.net/deployment&#39;</span>
+<span class="tok-w">          </span><span class="tok-no">for attempt in range(30):</span>
+<span class="tok-w">              </span><span class="tok-no">try:</span>
+<span class="tok-w">                  </span><span class="tok-no">with urllib.request.urlopen(url, timeout=15) as response:</span>
+<span class="tok-w">                      </span><span class="tok-no">result = json.load(response)</span>
+<span class="tok-w">                  </span><span class="tok-no">if result.get(&#39;commit&#39;) == os.environ[&#39;COMMIT&#39;]:</span>
+<span class="tok-w">                      </span><span class="tok-no">print(&#39;Verified deployed commit:&#39;, result[&#39;commit&#39;])</span>
+<span class="tok-w">                      </span><span class="tok-no">break</span>
+<span class="tok-w">              </span><span class="tok-no">except Exception:</span>
+<span class="tok-w">                  </span><span class="tok-no">pass</span>
+<span class="tok-w">              </span><span class="tok-no">time.sleep(5)</span>
+<span class="tok-w">          </span><span class="tok-no">else:</span>
+<span class="tok-w">              </span><span class="tok-no">raise SystemExit(&#39;The deployed commit did not match this workflow run&#39;)</span>
+<span class="tok-w">          </span><span class="tok-no">PY</span>
 </code></pre></main><script src="../source-browser.js"></script></body></html>

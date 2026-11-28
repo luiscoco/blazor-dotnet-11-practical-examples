@@ -27,7 +27,7 @@
     "file": "Components/Home.razor",
     "url": "94ee2a13a275647be6ac.html",
     "language": "Razor / C#",
-    "sha256": "3944241988426f9ebe3db18c871be6d17d14618700b5acbee061f4f750cd620b"
+    "sha256": "4e3e30e4528ba3c0a89e47b32e51a7d9b3627d239ac4abf1d8118618be3b55c2"
   },
   {
     "file": "Components/Routes.razor",
@@ -99,7 +99,7 @@
     "file": "Tests/BrowserTests.cs",
     "url": "07b937fa747454d149d2.html",
     "language": "C#",
-    "sha256": "7573976869b29ab35968fe7630388987f23c5c1669ed34c2aebe3e961e845be9"
+    "sha256": "f45cbf1dabee8dd0a5ba289d27d8ad86898554c8d7651b4b065d6a633750c0df"
   },
   {
     "file": "Tests/Tests.csproj",
