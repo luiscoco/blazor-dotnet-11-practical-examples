@@ -49,15 +49,16 @@ jobs:
       - uses: azure/webapps-deploy@v3
         with:
           app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          resource-group-name: ${{ vars.AZURE_RESOURCE_GROUP }}
           package: practical-examples/prompt-258/publish
       - name: Verify the deployed commit
         env:
-          WEBAPP: ${{ vars.AZURE_WEBAPP_NAME }}
+          WEBAPP_URL: ${{ vars.AZURE_WEBAPP_URL }}
           COMMIT: ${{ github.sha }}
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.request
-          url = 'https://' + os.environ['WEBAPP'] + '.azurewebsites.net/deployment'
+          url = os.environ['WEBAPP_URL'].rstrip('/') + '/deployment'
           for attempt in range(30):
               try:
                   with urllib.request.urlopen(url, timeout=15) as response:

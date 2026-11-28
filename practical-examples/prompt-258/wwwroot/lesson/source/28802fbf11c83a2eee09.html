@@ -49,15 +49,16 @@
 <span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">uses</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">azure/webapps-deploy@v3</span>
 <span class="tok-w">        </span><span class="tok-nt">with</span><span class="tok-p">:</span>
 <span class="tok-w">          </span><span class="tok-nt">app-name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_WEBAPP_NAME }}</span>
+<span class="tok-w">          </span><span class="tok-nt">resource-group-name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_RESOURCE_GROUP }}</span>
 <span class="tok-w">          </span><span class="tok-nt">package</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">practical-examples/prompt-258/publish</span>
 <span class="tok-w">      </span><span class="tok-p tok-p-Indicator">-</span><span class="tok-w"> </span><span class="tok-nt">name</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">Verify the deployed commit</span>
 <span class="tok-w">        </span><span class="tok-nt">env</span><span class="tok-p">:</span>
-<span class="tok-w">          </span><span class="tok-nt">WEBAPP</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_WEBAPP_NAME }}</span>
+<span class="tok-w">          </span><span class="tok-nt">WEBAPP_URL</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ vars.AZURE_WEBAPP_URL }}</span>
 <span class="tok-w">          </span><span class="tok-nt">COMMIT</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-l tok-l-Scalar tok-l-Scalar-Plain">${{ github.sha }}</span>
 <span class="tok-w">        </span><span class="tok-nt">run</span><span class="tok-p">:</span><span class="tok-w"> </span><span class="tok-p tok-p-Indicator">|</span>
 <span class="tok-w">          </span><span class="tok-no">python3 - &lt;&lt;&#39;PY&#39;</span>
 <span class="tok-w">          </span><span class="tok-no">import json, os, time, urllib.request</span>
-<span class="tok-w">          </span><span class="tok-no">url = &#39;https://&#39; + os.environ[&#39;WEBAPP&#39;] + &#39;.azurewebsites.net/deployment&#39;</span>
+<span class="tok-w">          </span><span class="tok-no">url = os.environ[&#39;WEBAPP_URL&#39;].rstrip(&#39;/&#39;) + &#39;/deployment&#39;</span>
 <span class="tok-w">          </span><span class="tok-no">for attempt in range(30):</span>
 <span class="tok-w">              </span><span class="tok-no">try:</span>
 <span class="tok-w">                  </span><span class="tok-no">with urllib.request.urlopen(url, timeout=15) as response:</span>
